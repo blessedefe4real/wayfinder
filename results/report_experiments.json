@@ -1,0 +1,71 @@
+{
+ "report_tables_recomputed": {
+  "odometry": {
+   "n": 10.0,
+   "mean_distance": 90.41553623000001,
+   "std_distance": 3.439594174739104,
+   "mean_time": 141.23999999999998,
+   "std_time": 0.5122499389946245,
+   "covariance": -1.4651831124444383,
+   "correlation": -0.748419843342115
+  },
+  "tracking": {
+   "n": 10.0,
+   "mean_distance": 96.32479509,
+   "std_distance": 4.053868170510096,
+   "mean_time": 82.79999999999998,
+   "std_time": 6.5066120216284595,
+   "covariance": 17.086411553333328,
+   "correlation": 0.5830003821491099
+  }
+ },
+ "report_printed": {
+  "odometry": {
+   "mean_distance": 90.42,
+   "std_distance": 3.44,
+   "mean_time": 141.2,
+   "std_time": 0.51,
+   "covariance": -1.47,
+   "correlation": -0.84
+  },
+  "tracking": {
+   "mean_distance": 96.32,
+   "std_distance": 4.05,
+   "mean_time": 82.8,
+   "std_time": 6.5,
+   "covariance": 17.09,
+   "correlation": 9.77
+  }
+ },
+ "simulation": {
+  "odometry": {
+   "n": 10.0,
+   "mean_distance": 95.10562582292664,
+   "std_distance": 2.7438102942304226,
+   "mean_time": 139.10000000000002,
+   "std_time": 0.15491933384829337,
+   "covariance": -0.2080498347529235,
+   "correlation": -0.44050433089724395,
+   "mean_odometry_drift_mm": 351.77751240482786,
+   "max_odometry_drift_mm": 454.65887231628943,
+   "collisions": 0
+  },
+  "tracking": {
+   "n": 10.0,
+   "mean_distance": 833.9389206013268,
+   "std_distance": 8.114366235529092,
+   "mean_time": 59.69,
+   "std_time": 0.2879236009777592,
+   "covariance": -1.9583235714454732,
+   "correlation": -0.7543885535501175,
+   "mean_odometry_drift_mm": 49.71746886155283,
+   "max_odometry_drift_mm": 63.2122646834647,
+   "collisions": 0
+  }
+ },
+ "notes": [
+  "std is population (N) to match the report's tables; covariance uses N-1 (eq. 10).",
+  "correlation is Pearson r; the report printed 9.77 for tracking, which is outside [-1, 1].",
+  "simulation tracking distance is to the moving blob (stand-off ~ y_a), not to n6."
+ ]
+}

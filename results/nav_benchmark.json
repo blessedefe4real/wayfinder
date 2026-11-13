@@ -1,0 +1,6040 @@
+{
+ "test_seeds": [
+  5000,
+  5199
+ ],
+ "summary": {
+  "Report subsumption": {
+   "episodes": 200,
+   "success_rate": 0.36,
+   "collision_rate": 0.0,
+   "timeout_rate": 0.64,
+   "mean_time_to_goal_s": 18.49027777777778,
+   "mean_path_efficiency": 0.9910129514743343
+  },
+  "Tuned subsumption": {
+   "episodes": 200,
+   "success_rate": 0.705,
+   "collision_rate": 0.005,
+   "timeout_rate": 0.29,
+   "mean_time_to_goal_s": 23.595035460992904,
+   "mean_path_efficiency": 0.8989290737692326
+  },
+  "Learned policy (ES)": {
+   "episodes": 200,
+   "success_rate": 0.81,
+   "collision_rate": 0.095,
+   "timeout_rate": 0.095,
+   "mean_time_to_goal_s": 28.414197530864193,
+   "mean_path_efficiency": 0.8023109579318496
+  }
+ },
+ "episodes": {
+  "Report subsumption": [
+   {
+    "seed": 5000,
+    "return": 6.967661235744462,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1681.777812926077,
+    "straight_line": 5163.925534888103
+   },
+   {
+    "seed": 5001,
+    "return": -8.612983795809589,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 341.2558807207027,
+    "straight_line": 5598.924328703858
+   },
+   {
+    "seed": 5002,
+    "return": -7.186158906872525,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 338.68001174467565,
+    "straight_line": 5816.826003486595
+   },
+   {
+    "seed": 5003,
+    "return": -8.958337957357928,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 155.60735756076798,
+    "straight_line": 4898.60809791428
+   },
+   {
+    "seed": 5004,
+    "return": 62.06730662927178,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.3,
+    "path_length": 4383.718151838103,
+    "straight_line": 4610.11642756517
+   },
+   {
+    "seed": 5005,
+    "return": -9.087194261533497,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 191.15654597883525,
+    "straight_line": 6283.916127110121
+   },
+   {
+    "seed": 5006,
+    "return": 68.78285100323043,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.2,
+    "path_length": 5068.947208802232,
+    "straight_line": 5267.310508086126
+   },
+   {
+    "seed": 5007,
+    "return": 7.806818393173438,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1834.038462473753,
+    "straight_line": 4228.791568880587
+   },
+   {
+    "seed": 5008,
+    "return": 66.70814746191358,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7263.386016864097,
+    "straight_line": 7365.565194470689
+   },
+   {
+    "seed": 5009,
+    "return": 71.31192110050802,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.0,
+    "path_length": 5341.724261383546,
+    "straight_line": 5440.202844654767
+   },
+   {
+    "seed": 5010,
+    "return": 64.49937039614076,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.8,
+    "path_length": 4618.2164663701005,
+    "straight_line": 4848.114186394467
+   },
+   {
+    "seed": 5011,
+    "return": 12.51032897794108,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2366.1848722064246,
+    "straight_line": 4547.5285391969455
+   },
+   {
+    "seed": 5012,
+    "return": 17.431021444212867,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2998.1839327985426,
+    "straight_line": 6212.016266300318
+   },
+   {
+    "seed": 5013,
+    "return": -9.623315414054098,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 220.39292592955857,
+    "straight_line": 6309.1252397031385
+   },
+   {
+    "seed": 5014,
+    "return": 63.67208162220794,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.400000000000002,
+    "path_length": 4530.893563718584,
+    "straight_line": 4760.8272985336225
+   },
+   {
+    "seed": 5015,
+    "return": -0.01883136643583716,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1052.8998495420738,
+    "straight_line": 5025.186639298417
+   },
+   {
+    "seed": 5016,
+    "return": -6.279936507774965,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 577.8679173652766,
+    "straight_line": 5099.423846364593
+   },
+   {
+    "seed": 5017,
+    "return": -4.088280515822795,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1111.9787961954382,
+    "straight_line": 4956.852097584803
+   },
+   {
+    "seed": 5018,
+    "return": 56.01385010602158,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.700000000000001,
+    "path_length": 3810.2863236203348,
+    "straight_line": 4008.168962349415
+   },
+   {
+    "seed": 5019,
+    "return": 1.3742273299939927,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1332.7376628186983,
+    "straight_line": 6824.244569909475
+   },
+   {
+    "seed": 5020,
+    "return": 37.0640480929069,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4700.67935848358,
+    "straight_line": 6331.1399731749825
+   },
+   {
+    "seed": 5021,
+    "return": 71.07690266581514,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.400000000000002,
+    "path_length": 5314.772121030732,
+    "straight_line": 5530.301746705745
+   },
+   {
+    "seed": 5022,
+    "return": -4.906719577845948,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 545.8122136477767,
+    "straight_line": 4446.767982870694
+   },
+   {
+    "seed": 5023,
+    "return": 69.77770994377418,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.0,
+    "path_length": 5254.150753078242,
+    "straight_line": 5479.4674417111355
+   },
+   {
+    "seed": 5024,
+    "return": -4.800342858973026,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 573.7206384248182,
+    "straight_line": 5156.840895129102
+   },
+   {
+    "seed": 5025,
+    "return": -2.5540180138314,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1142.0997601591341,
+    "straight_line": 5668.20932412868
+   },
+   {
+    "seed": 5026,
+    "return": -7.186155802920566,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 401.2275763585011,
+    "straight_line": 6626.794623094929
+   },
+   {
+    "seed": 5027,
+    "return": 1.5281652940511927,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1170.5466671696786,
+    "straight_line": 4156.297855599004
+   },
+   {
+    "seed": 5028,
+    "return": 61.8139553928894,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.7,
+    "path_length": 4413.4045738951145,
+    "straight_line": 4629.058953543337
+   },
+   {
+    "seed": 5029,
+    "return": 67.96919160406055,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.2,
+    "path_length": 5038.068462117858,
+    "straight_line": 5251.600900352511
+   },
+   {
+    "seed": 5030,
+    "return": 56.277046264945554,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.100000000000001,
+    "path_length": 3784.983431375804,
+    "straight_line": 4005.161975724054
+   },
+   {
+    "seed": 5031,
+    "return": 62.20735819821153,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.4,
+    "path_length": 4380.112398549987,
+    "straight_line": 4576.564941036281
+   },
+   {
+    "seed": 5032,
+    "return": 74.04700132302753,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.8,
+    "path_length": 5698.684748229913,
+    "straight_line": 5823.914948208071
+   },
+   {
+    "seed": 5033,
+    "return": -2.2749426173554252,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 850.5485255145956,
+    "straight_line": 4026.6242274167817
+   },
+   {
+    "seed": 5034,
+    "return": 4.190193031000306,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1441.6967050870378,
+    "straight_line": 6170.3985465614505
+   },
+   {
+    "seed": 5035,
+    "return": -4.3510414405998725,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 698.3449280405929,
+    "straight_line": 4004.9048256301858
+   },
+   {
+    "seed": 5036,
+    "return": 64.9028980149518,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.400000000000002,
+    "path_length": 4712.2441623519535,
+    "straight_line": 4896.369635719805
+   },
+   {
+    "seed": 5037,
+    "return": 11.296685204139129,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2131.4851326999374,
+    "straight_line": 6658.804306451662
+   },
+   {
+    "seed": 5038,
+    "return": 84.57818602028362,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.5,
+    "path_length": 6721.051530424896,
+    "straight_line": 6895.2133779705755
+   },
+   {
+    "seed": 5039,
+    "return": -0.7431429141513672,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 935.2475029426167,
+    "straight_line": 4874.2135482894255
+   },
+   {
+    "seed": 5040,
+    "return": -3.1327519117843146,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 759.8353331661987,
+    "straight_line": 4312.14460306553
+   },
+   {
+    "seed": 5041,
+    "return": 11.052034944939892,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2063.453181391674,
+    "straight_line": 6017.979663657936
+   },
+   {
+    "seed": 5042,
+    "return": -9.598219223043063,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 310.91536579982164,
+    "straight_line": 5744.648579362047
+   },
+   {
+    "seed": 5043,
+    "return": 34.20095045984518,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4465.905052545426,
+    "straight_line": 6442.030827712153
+   },
+   {
+    "seed": 5044,
+    "return": 74.79074315184795,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.900000000000002,
+    "path_length": 5701.3079400081815,
+    "straight_line": 5906.050842048216
+   },
+   {
+    "seed": 5045,
+    "return": -11.356040397774771,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 605.6157347136921,
+    "straight_line": 5992.842642468193
+   },
+   {
+    "seed": 5046,
+    "return": 58.56226713638933,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 4019.356777378807,
+    "straight_line": 4236.442671757384
+   },
+   {
+    "seed": 5047,
+    "return": 63.16928517835345,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.0,
+    "path_length": 4501.280274733375,
+    "straight_line": 4711.379994018238
+   },
+   {
+    "seed": 5048,
+    "return": 4.969919973337468,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1530.6183646845589,
+    "straight_line": 4514.421145632212
+   },
+   {
+    "seed": 5049,
+    "return": -10.74204488612113,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 346.0556019370391,
+    "straight_line": 6049.831180670743
+   },
+   {
+    "seed": 5050,
+    "return": 0.1887023075885135,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1234.5680251358986,
+    "straight_line": 5658.973954277083
+   },
+   {
+    "seed": 5051,
+    "return": 63.71106242918742,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.5,
+    "path_length": 4561.392096142741,
+    "straight_line": 4772.117962400229
+   },
+   {
+    "seed": 5052,
+    "return": 6.252207868860945,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2134.3435703564023,
+    "straight_line": 6151.924922552605
+   },
+   {
+    "seed": 5053,
+    "return": -1.245409912991756,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1026.851102378551,
+    "straight_line": 5841.981285077913
+   },
+   {
+    "seed": 5054,
+    "return": 70.03490751832551,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5223.4043081153595,
+    "straight_line": 5421.665634152896
+   },
+   {
+    "seed": 5055,
+    "return": 7.015703893537695,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1895.8169661778152,
+    "straight_line": 4156.615015309118
+   },
+   {
+    "seed": 5056,
+    "return": 27.057037558665776,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3683.268616610521,
+    "straight_line": 5856.049079458714
+   },
+   {
+    "seed": 5057,
+    "return": 1.5784280057489264,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1264.4811735372964,
+    "straight_line": 6239.369734168589
+   },
+   {
+    "seed": 5058,
+    "return": 13.743938466269961,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2337.060909851707,
+    "straight_line": 5618.4165785522155
+   },
+   {
+    "seed": 5059,
+    "return": 69.84147637946676,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5193.123171446287,
+    "straight_line": 5377.591131410384
+   },
+   {
+    "seed": 5060,
+    "return": -1.0510416588664475,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1476.8855925131795,
+    "straight_line": 8828.618856612073
+   },
+   {
+    "seed": 5061,
+    "return": 9.418622207544715,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1950.6412442367523,
+    "straight_line": 5255.43339173161
+   },
+   {
+    "seed": 5062,
+    "return": -0.6048455679472493,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 999.002438926687,
+    "straight_line": 5745.966450223768
+   },
+   {
+    "seed": 5063,
+    "return": -2.098538698647745,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 909.0735551619448,
+    "straight_line": 5069.338621166798
+   },
+   {
+    "seed": 5064,
+    "return": 71.32114883621811,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.900000000000002,
+    "path_length": 5343.806848030479,
+    "straight_line": 5564.861221373486
+   },
+   {
+    "seed": 5065,
+    "return": 17.48339032475032,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2755.130856315006,
+    "straight_line": 4048.9158173315395
+   },
+   {
+    "seed": 5066,
+    "return": 73.45582937417451,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.0,
+    "path_length": 5548.383885677943,
+    "straight_line": 5760.858146863944
+   },
+   {
+    "seed": 5067,
+    "return": 1.5319859676595433,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1174.8712231200232,
+    "straight_line": 4249.420130218414
+   },
+   {
+    "seed": 5068,
+    "return": 12.914459256439335,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2401.7623127389434,
+    "straight_line": 5149.583733962033
+   },
+   {
+    "seed": 5069,
+    "return": 5.426174526532199,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1955.2221348463652,
+    "straight_line": 8444.154360434599
+   },
+   {
+    "seed": 5070,
+    "return": 58.509473134249305,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.2,
+    "path_length": 4020.774463788726,
+    "straight_line": 4254.850236455859
+   },
+   {
+    "seed": 5071,
+    "return": 62.34908498534551,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.8,
+    "path_length": 4381.945044434966,
+    "straight_line": 4597.675155529916
+   },
+   {
+    "seed": 5072,
+    "return": 61.256095197578446,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.0,
+    "path_length": 4296.888861723004,
+    "straight_line": 4503.303047292037
+   },
+   {
+    "seed": 5073,
+    "return": 67.31270258329508,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.900000000000002,
+    "path_length": 4926.418797146574,
+    "straight_line": 5072.063272211224
+   },
+   {
+    "seed": 5074,
+    "return": 60.760689622673965,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.1,
+    "path_length": 4260.278462656265,
+    "straight_line": 4474.358655684583
+   },
+   {
+    "seed": 5075,
+    "return": 69.01374184665646,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.200000000000003,
+    "path_length": 5102.975895297149,
+    "straight_line": 5344.1845048681
+   },
+   {
+    "seed": 5076,
+    "return": 62.40365827517144,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.8,
+    "path_length": 4411.628889073263,
+    "straight_line": 4640.073616909037
+   },
+   {
+    "seed": 5077,
+    "return": 39.362351417017805,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4885.189747472187,
+    "straight_line": 6474.6260042314125
+   },
+   {
+    "seed": 5078,
+    "return": 70.97250390733272,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.200000000000003,
+    "path_length": 5309.6853407273475,
+    "straight_line": 5497.927483505692
+   },
+   {
+    "seed": 5079,
+    "return": 1.25272777239559,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1116.1230828249168,
+    "straight_line": 6084.339822180381
+   },
+   {
+    "seed": 5080,
+    "return": 32.943647435909334,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4290.074393355087,
+    "straight_line": 6657.423120127266
+   },
+   {
+    "seed": 5081,
+    "return": 6.217741399495751,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1752.2074538091767,
+    "straight_line": 5484.579424321749
+   },
+   {
+    "seed": 5082,
+    "return": 8.249868538443314,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1829.7898617550554,
+    "straight_line": 4438.997710557493
+   },
+   {
+    "seed": 5083,
+    "return": 78.80863016720772,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.8,
+    "path_length": 6184.371837367085,
+    "straight_line": 6404.845448156874
+   },
+   {
+    "seed": 5084,
+    "return": 69.15160835909566,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.3,
+    "path_length": 5103.80045398664,
+    "straight_line": 5343.6863865913365
+   },
+   {
+    "seed": 5085,
+    "return": 57.74717084189663,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 3933.134246664701,
+    "straight_line": 4143.127285761795
+   },
+   {
+    "seed": 5086,
+    "return": 14.020999022997403,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2344.0067305173216,
+    "straight_line": 4352.331370414441
+   },
+   {
+    "seed": 5087,
+    "return": 57.60149879744776,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.3,
+    "path_length": 3932.45706502065,
+    "straight_line": 4170.486230909472
+   },
+   {
+    "seed": 5088,
+    "return": 2.864437665577023,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1264.812676312551,
+    "straight_line": 6372.372137570427
+   },
+   {
+    "seed": 5089,
+    "return": 66.04821392669294,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.8,
+    "path_length": 4804.702159000921,
+    "straight_line": 5003.1109257737135
+   },
+   {
+    "seed": 5090,
+    "return": 20.676395947539106,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3056.8587666386516,
+    "straight_line": 5701.988063531852
+   },
+   {
+    "seed": 5091,
+    "return": 13.903354239981077,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2364.5714223882246,
+    "straight_line": 6559.370469638988
+   },
+   {
+    "seed": 5092,
+    "return": 46.198256491826086,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5662.707088410499,
+    "straight_line": 7737.995112442126
+   },
+   {
+    "seed": 5093,
+    "return": 58.427012013960855,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.3,
+    "path_length": 3987.8721641869697,
+    "straight_line": 4205.663529317646
+   },
+   {
+    "seed": 5094,
+    "return": 89.96282243385014,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.5,
+    "path_length": 7261.655042106812,
+    "straight_line": 7458.6783771733035
+   },
+   {
+    "seed": 5095,
+    "return": 1.0199898696505116,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1084.643003154417,
+    "straight_line": 4017.150555601406
+   },
+   {
+    "seed": 5096,
+    "return": 56.46863686447128,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 3814.959633535338,
+    "straight_line": 4057.16574904828
+   },
+   {
+    "seed": 5097,
+    "return": -3.527657628110278,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 750.5903875020302,
+    "straight_line": 5692.403667382475
+   },
+   {
+    "seed": 5098,
+    "return": 6.492828053227368,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1616.5099844057302,
+    "straight_line": 4776.084301176229
+   },
+   {
+    "seed": 5099,
+    "return": 3.443234722678081,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1388.4183826397225,
+    "straight_line": 5542.905186287634
+   },
+   {
+    "seed": 5100,
+    "return": 1.0791159623276279,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1145.3341813416173,
+    "straight_line": 5450.971604642841
+   },
+   {
+    "seed": 5101,
+    "return": 7.138030785093766,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1683.5575852806035,
+    "straight_line": 6739.365434991581
+   },
+   {
+    "seed": 5102,
+    "return": 21.523894999186414,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3115.614370240826,
+    "straight_line": 6642.984795419984
+   },
+   {
+    "seed": 5103,
+    "return": 62.93041995020743,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.0,
+    "path_length": 4472.56656696328,
+    "straight_line": 4681.117964905122
+   },
+   {
+    "seed": 5104,
+    "return": 17.040855679170726,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2728.9457751408454,
+    "straight_line": 5273.663398141802
+   },
+   {
+    "seed": 5105,
+    "return": 65.13884538962031,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.400000000000002,
+    "path_length": 4682.648544640515,
+    "straight_line": 4913.335403932943
+   },
+   {
+    "seed": 5106,
+    "return": 17.395329548337326,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2697.4812405805146,
+    "straight_line": 4368.879872664865
+   },
+   {
+    "seed": 5107,
+    "return": 68.93258189169998,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.700000000000003,
+    "path_length": 5100.387156146652,
+    "straight_line": 5294.322252917382
+   },
+   {
+    "seed": 5108,
+    "return": 34.4915569640826,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4402.641466769967,
+    "straight_line": 5545.504962767048
+   },
+   {
+    "seed": 5109,
+    "return": 33.267205266659275,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4133.272803210518,
+    "straight_line": 6854.795678256258
+   },
+   {
+    "seed": 5110,
+    "return": 56.74687436921024,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.0,
+    "path_length": 3808.499966662333,
+    "straight_line": 4022.9701295992977
+   },
+   {
+    "seed": 5111,
+    "return": 56.242936525631364,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 3783.803307771819,
+    "straight_line": 4007.092363869721
+   },
+   {
+    "seed": 5112,
+    "return": 64.82616049000974,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.1,
+    "path_length": 4648.5267260821,
+    "straight_line": 4866.2236282024105
+   },
+   {
+    "seed": 5113,
+    "return": 4.906785598166208,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1657.052572565569,
+    "straight_line": 8246.540897380064
+   },
+   {
+    "seed": 5114,
+    "return": 71.02202316252203,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.200000000000003,
+    "path_length": 5311.723033593803,
+    "straight_line": 5487.554325688084
+   },
+   {
+    "seed": 5115,
+    "return": 26.577178531492866,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3597.6693972826,
+    "straight_line": 4811.36402144057
+   },
+   {
+    "seed": 5116,
+    "return": 21.5260422409212,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3176.73521776028,
+    "straight_line": 6534.248222716011
+   },
+   {
+    "seed": 5117,
+    "return": -1.9666715995260116,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 842.7772684146756,
+    "straight_line": 5034.634029221791
+   },
+   {
+    "seed": 5118,
+    "return": 34.835508239008156,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4493.4843213457625,
+    "straight_line": 7648.4025754059785
+   },
+   {
+    "seed": 5119,
+    "return": -0.22161324260129175,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1120.8404863578917,
+    "straight_line": 6132.010738227221
+   },
+   {
+    "seed": 5120,
+    "return": 57.638977467981476,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3902.9216340202574,
+    "straight_line": 4137.022427345419
+   },
+   {
+    "seed": 5121,
+    "return": -1.6759973807910113,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1774.5501270098607,
+    "straight_line": 5175.1266076496095
+   },
+   {
+    "seed": 5122,
+    "return": 28.53247551585217,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3804.1704247591742,
+    "straight_line": 5584.3303170862
+   },
+   {
+    "seed": 5123,
+    "return": 10.174707960653853,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2126.8104352499745,
+    "straight_line": 6691.860860993019
+   },
+   {
+    "seed": 5124,
+    "return": 16.890458541715944,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2699.1690831100886,
+    "straight_line": 5556.742346661128
+   },
+   {
+    "seed": 5125,
+    "return": 6.4356512496988145,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1782.3211705780311,
+    "straight_line": 6236.6233684654635
+   },
+   {
+    "seed": 5126,
+    "return": -5.664378254242599,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 542.6340864108552,
+    "straight_line": 5733.576546341774
+   },
+   {
+    "seed": 5127,
+    "return": 59.72708797269109,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.5,
+    "path_length": 4139.247863219313,
+    "straight_line": 4349.6651289476695
+   },
+   {
+    "seed": 5128,
+    "return": 78.1870837337391,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 6030.651750638871,
+    "straight_line": 6263.5381903911375
+   },
+   {
+    "seed": 5129,
+    "return": 82.17126580726881,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.3,
+    "path_length": 6453.218073305137,
+    "straight_line": 6569.236277113566
+   },
+   {
+    "seed": 5130,
+    "return": 31.38602011311084,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4070.7579802067557,
+    "straight_line": 4524.079227111526
+   },
+   {
+    "seed": 5131,
+    "return": 13.115923153905847,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2346.6462051771155,
+    "straight_line": 4582.130577972586
+   },
+   {
+    "seed": 5132,
+    "return": -8.311151463283345,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1272.7985279944037,
+    "straight_line": 4957.903467105346
+   },
+   {
+    "seed": 5133,
+    "return": 56.32516790920988,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.600000000000001,
+    "path_length": 3841.403514070956,
+    "straight_line": 4072.37573632894
+   },
+   {
+    "seed": 5134,
+    "return": -6.502373328936432,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 367.1735389421623,
+    "straight_line": 8891.091554249071
+   },
+   {
+    "seed": 5135,
+    "return": 3.074588228592604,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1379.3843992050276,
+    "straight_line": 4060.238791882874
+   },
+   {
+    "seed": 5136,
+    "return": 70.89324424739048,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.200000000000003,
+    "path_length": 5282.221448058496,
+    "straight_line": 5437.404892924208
+   },
+   {
+    "seed": 5137,
+    "return": -3.3838281040051745,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 821.3921564749076,
+    "straight_line": 5298.277872609855
+   },
+   {
+    "seed": 5138,
+    "return": 23.57571743544408,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3324.2569059364127,
+    "straight_line": 5464.877003391491
+   },
+   {
+    "seed": 5139,
+    "return": 9.25489329302944,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2187.142881367361,
+    "straight_line": 4417.370671282682
+   },
+   {
+    "seed": 5140,
+    "return": 77.89968726452344,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.8,
+    "path_length": 6001.791391625589,
+    "straight_line": 6209.913797603227
+   },
+   {
+    "seed": 5141,
+    "return": 1.8172387034119306,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1236.7637944519618,
+    "straight_line": 4621.627208661484
+   },
+   {
+    "seed": 5142,
+    "return": -0.4468094918249719,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 966.2789538508118,
+    "straight_line": 4195.843159122426
+   },
+   {
+    "seed": 5143,
+    "return": 60.720854142182965,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.5,
+    "path_length": 4232.559099944812,
+    "straight_line": 4469.0884578347905
+   },
+   {
+    "seed": 5144,
+    "return": 8.355291520052903,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1801.385819621453,
+    "straight_line": 4659.791872893884
+   },
+   {
+    "seed": 5145,
+    "return": -0.8591676370460849,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 962.8307680789719,
+    "straight_line": 5393.879225996763
+   },
+   {
+    "seed": 5146,
+    "return": 17.031991053105674,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2670.1182309704536,
+    "straight_line": 4730.303103285545
+   },
+   {
+    "seed": 5147,
+    "return": 29.417318427080055,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3892.755960438897,
+    "straight_line": 6016.77286363845
+   },
+   {
+    "seed": 5148,
+    "return": 4.879599756003127,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1594.202005585444,
+    "straight_line": 4442.153100487118
+   },
+   {
+    "seed": 5149,
+    "return": 63.50796629903212,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 4502.185390710623,
+    "straight_line": 4736.990490492656
+   },
+   {
+    "seed": 5150,
+    "return": -9.438927683631007,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 222.3764721612011,
+    "straight_line": 5861.677285743283
+   },
+   {
+    "seed": 5151,
+    "return": 1.9148222872620162,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1244.9823498660485,
+    "straight_line": 4397.801253012683
+   },
+   {
+    "seed": 5152,
+    "return": 9.155473720763236,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1888.0311430210593,
+    "straight_line": 4865.291141532298
+   },
+   {
+    "seed": 5153,
+    "return": -6.6097898444911385,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 367.57381534664887,
+    "straight_line": 5997.037865949339
+   },
+   {
+    "seed": 5154,
+    "return": -6.913394372171673,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 826.2611150894643,
+    "straight_line": 5655.389286163073
+   },
+   {
+    "seed": 5155,
+    "return": 29.406332163594886,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3956.038094758865,
+    "straight_line": 5923.059117200424
+   },
+   {
+    "seed": 5156,
+    "return": 57.316015547469526,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3872.637628687189,
+    "straight_line": 4106.56323734177
+   },
+   {
+    "seed": 5157,
+    "return": 79.6765623977447,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.1,
+    "path_length": 6211.4372409925345,
+    "straight_line": 6421.992208551465
+   },
+   {
+    "seed": 5158,
+    "return": 20.884910580363407,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3055.9395295063637,
+    "straight_line": 4213.863622738644
+   },
+   {
+    "seed": 5159,
+    "return": 11.113073604805344,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2100.3001451721184,
+    "straight_line": 7323.03587889534
+   },
+   {
+    "seed": 5160,
+    "return": 13.483565199227002,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2544.798291705028,
+    "straight_line": 5674.902726525953
+   },
+   {
+    "seed": 5161,
+    "return": -2.5758177380700724,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 758.6622991178155,
+    "straight_line": 4989.912948711698
+   },
+   {
+    "seed": 5162,
+    "return": 75.68107850022257,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.6,
+    "path_length": 5824.578029924375,
+    "straight_line": 6010.011316760251
+   },
+   {
+    "seed": 5163,
+    "return": 61.347808516509645,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.7,
+    "path_length": 4320.974860382014,
+    "straight_line": 4537.41111529827
+   },
+   {
+    "seed": 5164,
+    "return": 56.92440970578139,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3840.2352365079987,
+    "straight_line": 4050.253694265524
+   },
+   {
+    "seed": 5165,
+    "return": 30.855479987700296,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 4096.8936319971035,
+    "straight_line": 5908.18188176536
+   },
+   {
+    "seed": 5166,
+    "return": 63.620582321561955,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.900000000000002,
+    "path_length": 4563.453918641728,
+    "straight_line": 4786.492948575454
+   },
+   {
+    "seed": 5167,
+    "return": 15.395149585116972,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2514.155788979671,
+    "straight_line": 4534.824880513517
+   },
+   {
+    "seed": 5168,
+    "return": 58.72715350954559,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.5,
+    "path_length": 4021.711277225677,
+    "straight_line": 4256.19865177458
+   },
+   {
+    "seed": 5169,
+    "return": -0.8169441567666679,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1023.2754472850497,
+    "straight_line": 6397.866388178317
+   },
+   {
+    "seed": 5170,
+    "return": -1.6965896350722236,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 816.7402309803539,
+    "straight_line": 4908.228867049985
+   },
+   {
+    "seed": 5171,
+    "return": 11.49928300569551,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2309.9136546805844,
+    "straight_line": 4640.360265241701
+   },
+   {
+    "seed": 5172,
+    "return": 22.85133268110561,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3595.469913428956,
+    "straight_line": 5509.825887192347
+   },
+   {
+    "seed": 5173,
+    "return": 77.4146531037035,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.0,
+    "path_length": 6037.462936248525,
+    "straight_line": 6250.267477150289
+   },
+   {
+    "seed": 5174,
+    "return": 56.78993167158232,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 3837.7202142566625,
+    "straight_line": 4048.5728026938964
+   },
+   {
+    "seed": 5175,
+    "return": 29.081762622746304,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3839.8775305504805,
+    "straight_line": 5476.393294084625
+   },
+   {
+    "seed": 5176,
+    "return": 47.17016743115324,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5343.673583688414,
+    "straight_line": 5432.42883469987
+   },
+   {
+    "seed": 5177,
+    "return": -1.91545760177053,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 912.9650827211794,
+    "straight_line": 5341.542940657876
+   },
+   {
+    "seed": 5178,
+    "return": 27.14910278526894,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3831.7151461918547,
+    "straight_line": 6580.522830813066
+   },
+   {
+    "seed": 5179,
+    "return": 12.954706778775204,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2455.850953472736,
+    "straight_line": 4362.103070485567
+   },
+   {
+    "seed": 5180,
+    "return": 0.759146610000372,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1054.3534252246598,
+    "straight_line": 4055.2514696049698
+   },
+   {
+    "seed": 5181,
+    "return": 84.30696490492117,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.6,
+    "path_length": 6728.8652554101955,
+    "straight_line": 6887.873327549435
+   },
+   {
+    "seed": 5182,
+    "return": 19.632357370716004,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2994.111082305635,
+    "straight_line": 5039.378927350633
+   },
+   {
+    "seed": 5183,
+    "return": 59.58575632239794,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.900000000000002,
+    "path_length": 4142.8431184945,
+    "straight_line": 4369.915631379156
+   },
+   {
+    "seed": 5184,
+    "return": 5.280789296339866,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1594.23237154568,
+    "straight_line": 4591.255974188589
+   },
+   {
+    "seed": 5185,
+    "return": -5.813905059429832,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 487.1879013861963,
+    "straight_line": 6527.623454399558
+   },
+   {
+    "seed": 5186,
+    "return": -2.634607553417032,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 814.9143022088094,
+    "straight_line": 6460.854585286308
+   },
+   {
+    "seed": 5187,
+    "return": 61.572227788759356,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.1,
+    "path_length": 4324.233038860665,
+    "straight_line": 4507.537331735429
+   },
+   {
+    "seed": 5188,
+    "return": 57.43444473293482,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.100000000000001,
+    "path_length": 3900.3096555263783,
+    "straight_line": 4114.755412795524
+   },
+   {
+    "seed": 5189,
+    "return": 71.22267250152683,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5404.155587965715,
+    "straight_line": 5602.67144924996
+   },
+   {
+    "seed": 5190,
+    "return": 12.385548910796773,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2221.1374096249524,
+    "straight_line": 4229.269043511931
+   },
+   {
+    "seed": 5191,
+    "return": 2.745282339972216,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1418.6576621994216,
+    "straight_line": 7723.370521952564
+   },
+   {
+    "seed": 5192,
+    "return": 2.8678631792981406,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1232.817319727032,
+    "straight_line": 5277.2667240878245
+   },
+   {
+    "seed": 5193,
+    "return": 5.452468209707666,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2222.062289107392,
+    "straight_line": 7790.820786119262
+   },
+   {
+    "seed": 5194,
+    "return": 73.46936650153643,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5554.1941633163415,
+    "straight_line": 5750.166529459328
+   },
+   {
+    "seed": 5195,
+    "return": 75.17967753630819,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5790.876996688319,
+    "straight_line": 5987.867148289935
+   },
+   {
+    "seed": 5196,
+    "return": 26.24593382648924,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3598.853957466276,
+    "straight_line": 6383.965067642156
+   },
+   {
+    "seed": 5197,
+    "return": 11.925359583538292,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 2100.45575448973,
+    "straight_line": 4994.427121005349
+   },
+   {
+    "seed": 5198,
+    "return": 76.64675173611835,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5939.512736009357,
+    "straight_line": 6024.7463137043205
+   },
+   {
+    "seed": 5199,
+    "return": 76.059513616505,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8433.381841096203,
+    "straight_line": 8524.770389297695
+   }
+  ],
+  "Tuned subsumption": [
+   {
+    "seed": 5000,
+    "return": 65.28836755545872,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.3,
+    "path_length": 6007.106752949925,
+    "straight_line": 5163.925534888103
+   },
+   {
+    "seed": 5001,
+    "return": 7.738331438881603,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10079.578824459946,
+    "straight_line": 5598.924328703858
+   },
+   {
+    "seed": 5002,
+    "return": 30.7963584806265,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10292.522918700226,
+    "straight_line": 5816.826003486595
+   },
+   {
+    "seed": 5003,
+    "return": 17.869401850891464,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9275.908972977295,
+    "straight_line": 4898.60809791428
+   },
+   {
+    "seed": 5004,
+    "return": 62.06730662927178,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.3,
+    "path_length": 4383.718151838103,
+    "straight_line": 4610.11642756517
+   },
+   {
+    "seed": 5005,
+    "return": 72.50093097453464,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.2,
+    "path_length": 8113.09385687581,
+    "straight_line": 6283.916127110121
+   },
+   {
+    "seed": 5006,
+    "return": 68.78285100323043,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.2,
+    "path_length": 5068.947208802232,
+    "straight_line": 5267.310508086126
+   },
+   {
+    "seed": 5007,
+    "return": 56.592727541921334,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.900000000000002,
+    "path_length": 5105.918300361791,
+    "straight_line": 4228.791568880587
+   },
+   {
+    "seed": 5008,
+    "return": 66.70814746191358,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7263.386016864097,
+    "straight_line": 7365.565194470689
+   },
+   {
+    "seed": 5009,
+    "return": 71.31192110050802,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.0,
+    "path_length": 5341.724261383546,
+    "straight_line": 5440.202844654767
+   },
+   {
+    "seed": 5010,
+    "return": 64.49937039614076,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.8,
+    "path_length": 4618.2164663701005,
+    "straight_line": 4848.114186394467
+   },
+   {
+    "seed": 5011,
+    "return": 57.60401030920152,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.700000000000003,
+    "path_length": 6157.585739043692,
+    "straight_line": 4547.5285391969455
+   },
+   {
+    "seed": 5012,
+    "return": 12.543086312999852,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10134.63117309576,
+    "straight_line": 6212.016266300318
+   },
+   {
+    "seed": 5013,
+    "return": -11.600491274699458,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8705.448956828062,
+    "straight_line": 6309.1252397031385
+   },
+   {
+    "seed": 5014,
+    "return": 63.67208162220794,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.400000000000002,
+    "path_length": 4530.893563718584,
+    "straight_line": 4760.8272985336225
+   },
+   {
+    "seed": 5015,
+    "return": -1.1787805821387334,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9511.144515691989,
+    "straight_line": 5025.186639298417
+   },
+   {
+    "seed": 5016,
+    "return": 43.06545899913094,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6580.665062769732,
+    "straight_line": 5099.423846364593
+   },
+   {
+    "seed": 5017,
+    "return": 8.040006311987216,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8729.988749270038,
+    "straight_line": 4956.852097584803
+   },
+   {
+    "seed": 5018,
+    "return": 56.01385010602158,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.700000000000001,
+    "path_length": 3810.2863236203348,
+    "straight_line": 4008.168962349415
+   },
+   {
+    "seed": 5019,
+    "return": 60.28918040576463,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7774.301545442986,
+    "straight_line": 6824.244569909475
+   },
+   {
+    "seed": 5020,
+    "return": 55.60762762805237,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7510.416759988038,
+    "straight_line": 6331.1399731749825
+   },
+   {
+    "seed": 5021,
+    "return": 71.07690266581514,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.400000000000002,
+    "path_length": 5314.772121030732,
+    "straight_line": 5530.301746705745
+   },
+   {
+    "seed": 5022,
+    "return": 59.59047516150346,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.5,
+    "path_length": 5048.031802129881,
+    "straight_line": 4446.767982870694
+   },
+   {
+    "seed": 5023,
+    "return": 69.77770994377418,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.0,
+    "path_length": 5254.150753078242,
+    "straight_line": 5479.4674417111355
+   },
+   {
+    "seed": 5024,
+    "return": 43.73801169946518,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6155.8538752779805,
+    "straight_line": 5156.840895129102
+   },
+   {
+    "seed": 5025,
+    "return": 71.07038493017558,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.6,
+    "path_length": 6548.268636577921,
+    "straight_line": 5668.20932412868
+   },
+   {
+    "seed": 5026,
+    "return": -6.6848666870334394,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10207.677261810633,
+    "straight_line": 6626.794623094929
+   },
+   {
+    "seed": 5027,
+    "return": 56.97497785299075,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.2,
+    "path_length": 4201.470333539992,
+    "straight_line": 4156.297855599004
+   },
+   {
+    "seed": 5028,
+    "return": 61.8139553928894,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.7,
+    "path_length": 4413.4045738951145,
+    "straight_line": 4629.058953543337
+   },
+   {
+    "seed": 5029,
+    "return": 67.96919160406055,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.2,
+    "path_length": 5038.068462117858,
+    "straight_line": 5251.600900352511
+   },
+   {
+    "seed": 5030,
+    "return": 56.277046264945554,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.100000000000001,
+    "path_length": 3784.983431375804,
+    "straight_line": 4005.161975724054
+   },
+   {
+    "seed": 5031,
+    "return": 62.20735819821153,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.4,
+    "path_length": 4380.112398549987,
+    "straight_line": 4576.564941036281
+   },
+   {
+    "seed": 5032,
+    "return": 74.04700132302753,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.8,
+    "path_length": 5698.684748229913,
+    "straight_line": 5823.914948208071
+   },
+   {
+    "seed": 5033,
+    "return": 0.11700902899963751,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9393.653342863196,
+    "straight_line": 4026.6242274167817
+   },
+   {
+    "seed": 5034,
+    "return": 75.53370488436546,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.900000000000002,
+    "path_length": 6425.763551560938,
+    "straight_line": 6170.3985465614505
+   },
+   {
+    "seed": 5035,
+    "return": 52.19299033024141,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.1,
+    "path_length": 6464.103588493225,
+    "straight_line": 4004.9048256301858
+   },
+   {
+    "seed": 5036,
+    "return": 64.9028980149518,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.400000000000002,
+    "path_length": 4712.2441623519535,
+    "straight_line": 4896.369635719805
+   },
+   {
+    "seed": 5037,
+    "return": 80.62028901021372,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.1,
+    "path_length": 8228.938232196288,
+    "straight_line": 6658.804306451662
+   },
+   {
+    "seed": 5038,
+    "return": 84.57818602028362,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.5,
+    "path_length": 6721.051530424896,
+    "straight_line": 6895.2133779705755
+   },
+   {
+    "seed": 5039,
+    "return": 62.734997003946226,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.5,
+    "path_length": 5709.156709247735,
+    "straight_line": 4874.2135482894255
+   },
+   {
+    "seed": 5040,
+    "return": 57.48220394439598,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.400000000000002,
+    "path_length": 5165.737341911303,
+    "straight_line": 4312.14460306553
+   },
+   {
+    "seed": 5041,
+    "return": 74.53650061591176,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.5,
+    "path_length": 7503.757857037015,
+    "straight_line": 6017.979663657936
+   },
+   {
+    "seed": 5042,
+    "return": -5.724738439721324,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9216.601208297825,
+    "straight_line": 5744.648579362047
+   },
+   {
+    "seed": 5043,
+    "return": 40.40294819604636,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 11700.228325660331,
+    "straight_line": 6442.030827712153
+   },
+   {
+    "seed": 5044,
+    "return": 74.79074315184795,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.900000000000002,
+    "path_length": 5701.3079400081815,
+    "straight_line": 5906.050842048216
+   },
+   {
+    "seed": 5045,
+    "return": 26.130012730304838,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9161.927634567377,
+    "straight_line": 5992.842642468193
+   },
+   {
+    "seed": 5046,
+    "return": 58.56226713638933,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 4019.356777378807,
+    "straight_line": 4236.442671757384
+   },
+   {
+    "seed": 5047,
+    "return": 63.16928517835345,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.0,
+    "path_length": 4501.280274733375,
+    "straight_line": 4711.379994018238
+   },
+   {
+    "seed": 5048,
+    "return": 60.339754681169,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.400000000000002,
+    "path_length": 5103.833513399262,
+    "straight_line": 4514.421145632212
+   },
+   {
+    "seed": 5049,
+    "return": 14.167092942596991,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9156.67976880103,
+    "straight_line": 6049.831180670743
+   },
+   {
+    "seed": 5050,
+    "return": 71.75534356927852,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.0,
+    "path_length": 5736.386109657553,
+    "straight_line": 5658.973954277083
+   },
+   {
+    "seed": 5051,
+    "return": 63.71106242918742,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.5,
+    "path_length": 4561.392096142741,
+    "straight_line": 4772.117962400229
+   },
+   {
+    "seed": 5052,
+    "return": 53.16509336923267,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7172.426753516083,
+    "straight_line": 6151.924922552605
+   },
+   {
+    "seed": 5053,
+    "return": -4.834419229391694,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8346.37390999943,
+    "straight_line": 5841.981285077913
+   },
+   {
+    "seed": 5054,
+    "return": 70.03490751832551,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5223.4043081153595,
+    "straight_line": 5421.665634152896
+   },
+   {
+    "seed": 5055,
+    "return": 54.396692300841806,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.900000000000002,
+    "path_length": 5830.726720356739,
+    "straight_line": 4156.615015309118
+   },
+   {
+    "seed": 5056,
+    "return": 73.12259597000198,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.400000000000002,
+    "path_length": 6459.980460000417,
+    "straight_line": 5856.049079458714
+   },
+   {
+    "seed": 5057,
+    "return": 52.2882551723671,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8500.949621453346,
+    "straight_line": 6239.369734168589
+   },
+   {
+    "seed": 5058,
+    "return": 71.27652929799154,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.5,
+    "path_length": 6607.988747745501,
+    "straight_line": 5618.4165785522155
+   },
+   {
+    "seed": 5059,
+    "return": 69.84147637946676,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5193.123171446287,
+    "straight_line": 5377.591131410384
+   },
+   {
+    "seed": 5060,
+    "return": 74.82666155427707,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 12196.969723914503,
+    "straight_line": 8828.618856612073
+   },
+   {
+    "seed": 5061,
+    "return": 67.33879484328544,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.6,
+    "path_length": 5881.42122790164,
+    "straight_line": 5255.43339173161
+   },
+   {
+    "seed": 5062,
+    "return": 69.59340009743977,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.300000000000004,
+    "path_length": 8052.93205376313,
+    "straight_line": 5745.966450223768
+   },
+   {
+    "seed": 5063,
+    "return": 63.18889481401704,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 34.9,
+    "path_length": 7093.298256970838,
+    "straight_line": 5069.338621166798
+   },
+   {
+    "seed": 5064,
+    "return": 71.32114883621811,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.900000000000002,
+    "path_length": 5343.806848030479,
+    "straight_line": 5564.861221373486
+   },
+   {
+    "seed": 5065,
+    "return": 56.79307479623264,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.8,
+    "path_length": 4262.884727170322,
+    "straight_line": 4048.9158173315395
+   },
+   {
+    "seed": 5066,
+    "return": 73.45582937417451,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.0,
+    "path_length": 5548.383885677943,
+    "straight_line": 5760.858146863944
+   },
+   {
+    "seed": 5067,
+    "return": 57.03860781790184,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.400000000000002,
+    "path_length": 5111.712674684617,
+    "straight_line": 4249.420130218414
+   },
+   {
+    "seed": 5068,
+    "return": 11.849865174279156,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9868.680874628291,
+    "straight_line": 5149.583733962033
+   },
+   {
+    "seed": 5069,
+    "return": 16.452297285335007,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9722.663341544467,
+    "straight_line": 8444.154360434599
+   },
+   {
+    "seed": 5070,
+    "return": 58.509473134249305,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.2,
+    "path_length": 4020.774463788726,
+    "straight_line": 4254.850236455859
+   },
+   {
+    "seed": 5071,
+    "return": 62.34908498534551,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.8,
+    "path_length": 4381.945044434966,
+    "straight_line": 4597.675155529916
+   },
+   {
+    "seed": 5072,
+    "return": 61.256095197578446,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.0,
+    "path_length": 4296.888861723004,
+    "straight_line": 4503.303047292037
+   },
+   {
+    "seed": 5073,
+    "return": 67.31270258329508,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.900000000000002,
+    "path_length": 4926.418797146574,
+    "straight_line": 5072.063272211224
+   },
+   {
+    "seed": 5074,
+    "return": 60.760689622673965,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.1,
+    "path_length": 4260.278462656265,
+    "straight_line": 4474.358655684583
+   },
+   {
+    "seed": 5075,
+    "return": 69.01374184665646,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.200000000000003,
+    "path_length": 5102.975895297149,
+    "straight_line": 5344.1845048681
+   },
+   {
+    "seed": 5076,
+    "return": 62.40365827517144,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.8,
+    "path_length": 4411.628889073263,
+    "straight_line": 4640.073616909037
+   },
+   {
+    "seed": 5077,
+    "return": 76.6024900267943,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 32.5,
+    "path_length": 7332.924463462727,
+    "straight_line": 6474.6260042314125
+   },
+   {
+    "seed": 5078,
+    "return": 70.97250390733272,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.200000000000003,
+    "path_length": 5309.6853407273475,
+    "straight_line": 5497.927483505692
+   },
+   {
+    "seed": 5079,
+    "return": 52.08374879083641,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7061.73647200486,
+    "straight_line": 6084.339822180381
+   },
+   {
+    "seed": 5080,
+    "return": 79.30119988828466,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.4,
+    "path_length": 7570.994432289235,
+    "straight_line": 6657.423120127266
+   },
+   {
+    "seed": 5081,
+    "return": 38.390274400091805,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10614.82343977489,
+    "straight_line": 5484.579424321749
+   },
+   {
+    "seed": 5082,
+    "return": 7.544172365472742,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9781.487704047537,
+    "straight_line": 4438.997710557493
+   },
+   {
+    "seed": 5083,
+    "return": 78.80863016720772,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.8,
+    "path_length": 6184.371837367085,
+    "straight_line": 6404.845448156874
+   },
+   {
+    "seed": 5084,
+    "return": 69.15160835909566,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.3,
+    "path_length": 5103.80045398664,
+    "straight_line": 5343.6863865913365
+   },
+   {
+    "seed": 5085,
+    "return": 57.74717084189663,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 3933.134246664701,
+    "straight_line": 4143.127285761795
+   },
+   {
+    "seed": 5086,
+    "return": 57.955987368850245,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.400000000000002,
+    "path_length": 4925.274373752329,
+    "straight_line": 4352.331370414441
+   },
+   {
+    "seed": 5087,
+    "return": 57.60149879744776,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.3,
+    "path_length": 3932.45706502065,
+    "straight_line": 4170.486230909472
+   },
+   {
+    "seed": 5088,
+    "return": 36.286105086569314,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7193.953596008149,
+    "straight_line": 6372.372137570427
+   },
+   {
+    "seed": 5089,
+    "return": 66.04821392669294,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.8,
+    "path_length": 4804.702159000921,
+    "straight_line": 5003.1109257737135
+   },
+   {
+    "seed": 5090,
+    "return": 72.28236665013523,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.0,
+    "path_length": 6370.497703680874,
+    "straight_line": 5701.988063531852
+   },
+   {
+    "seed": 5091,
+    "return": 56.93997435250054,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7262.199583750383,
+    "straight_line": 6559.370469638988
+   },
+   {
+    "seed": 5092,
+    "return": 86.53020734223696,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 39.800000000000004,
+    "path_length": 9220.461536836883,
+    "straight_line": 7737.995112442126
+   },
+   {
+    "seed": 5093,
+    "return": 58.427012013960855,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.3,
+    "path_length": 3987.8721641869697,
+    "straight_line": 4205.663529317646
+   },
+   {
+    "seed": 5094,
+    "return": 89.96282243385014,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.5,
+    "path_length": 7261.655042106812,
+    "straight_line": 7458.6783771733035
+   },
+   {
+    "seed": 5095,
+    "return": 47.34584617348562,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 35.9,
+    "path_length": 6111.893196548988,
+    "straight_line": 4017.150555601406
+   },
+   {
+    "seed": 5096,
+    "return": 56.46863686447128,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.700000000000001,
+    "path_length": 3814.959633535338,
+    "straight_line": 4057.16574904828
+   },
+   {
+    "seed": 5097,
+    "return": 68.17230412485145,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.2,
+    "path_length": 7783.994746288868,
+    "straight_line": 5692.403667382475
+   },
+   {
+    "seed": 5098,
+    "return": 3.658875342369102,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9088.924557692617,
+    "straight_line": 4776.084301176229
+   },
+   {
+    "seed": 5099,
+    "return": 67.32422694254434,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 41.1,
+    "path_length": 8028.981671721512,
+    "straight_line": 5542.905186287634
+   },
+   {
+    "seed": 5100,
+    "return": 70.16164720433984,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.8,
+    "path_length": 5525.09749386349,
+    "straight_line": 5450.971604642841
+   },
+   {
+    "seed": 5101,
+    "return": 82.32866037743904,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.6,
+    "path_length": 6995.052180636258,
+    "straight_line": 6739.365434991581
+   },
+   {
+    "seed": 5102,
+    "return": 58.494064441832045,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7604.544001981872,
+    "straight_line": 6642.984795419984
+   },
+   {
+    "seed": 5103,
+    "return": 62.93041995020743,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.0,
+    "path_length": 4472.56656696328,
+    "straight_line": 4681.117964905122
+   },
+   {
+    "seed": 5104,
+    "return": 18.47297691746573,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9744.731254804941,
+    "straight_line": 5273.663398141802
+   },
+   {
+    "seed": 5105,
+    "return": 65.13884538962031,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.400000000000002,
+    "path_length": 4682.648544640515,
+    "straight_line": 4913.335403932943
+   },
+   {
+    "seed": 5106,
+    "return": 58.84876235737922,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.1,
+    "path_length": 4447.04940311073,
+    "straight_line": 4368.879872664865
+   },
+   {
+    "seed": 5107,
+    "return": 68.93258189169998,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.700000000000003,
+    "path_length": 5100.387156146652,
+    "straight_line": 5294.322252917382
+   },
+   {
+    "seed": 5108,
+    "return": 69.92602494334118,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.8,
+    "path_length": 5673.385422102825,
+    "straight_line": 5545.504962767048
+   },
+   {
+    "seed": 5109,
+    "return": 16.298849237793064,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 34.1,
+    "path_length": 7002.215682193746,
+    "straight_line": 6854.795678256258
+   },
+   {
+    "seed": 5110,
+    "return": 56.74687436921024,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.0,
+    "path_length": 3808.499966662333,
+    "straight_line": 4022.9701295992977
+   },
+   {
+    "seed": 5111,
+    "return": 56.242936525631364,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 3783.803307771819,
+    "straight_line": 4007.092363869721
+   },
+   {
+    "seed": 5112,
+    "return": 64.82616049000974,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.1,
+    "path_length": 4648.5267260821,
+    "straight_line": 4866.2236282024105
+   },
+   {
+    "seed": 5113,
+    "return": 92.29579832232847,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 40.1,
+    "path_length": 9434.135900969148,
+    "straight_line": 8246.540897380064
+   },
+   {
+    "seed": 5114,
+    "return": 71.02202316252203,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.200000000000003,
+    "path_length": 5311.723033593803,
+    "straight_line": 5487.554325688084
+   },
+   {
+    "seed": 5115,
+    "return": 60.60451873097357,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.0,
+    "path_length": 5499.059930685919,
+    "straight_line": 4811.36402144057
+   },
+   {
+    "seed": 5116,
+    "return": 78.5137074093284,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.400000000000002,
+    "path_length": 7386.813703485045,
+    "straight_line": 6534.248222716011
+   },
+   {
+    "seed": 5117,
+    "return": 61.671489119341715,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.900000000000002,
+    "path_length": 6012.113789511224,
+    "straight_line": 5034.634029221791
+   },
+   {
+    "seed": 5118,
+    "return": 90.29097940071685,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.300000000000004,
+    "path_length": 8627.309170912387,
+    "straight_line": 7648.4025754059785
+   },
+   {
+    "seed": 5119,
+    "return": 29.412894551116256,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10646.119528284322,
+    "straight_line": 6132.010738227221
+   },
+   {
+    "seed": 5120,
+    "return": 57.638977467981476,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3902.9216340202574,
+    "straight_line": 4137.022427345419
+   },
+   {
+    "seed": 5121,
+    "return": 1.8205468901825732,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8941.92893194665,
+    "straight_line": 5175.1266076496095
+   },
+   {
+    "seed": 5122,
+    "return": 48.343311303136296,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6302.618959787903,
+    "straight_line": 5584.3303170862
+   },
+   {
+    "seed": 5123,
+    "return": 80.95877284610627,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.8,
+    "path_length": 6870.693186389877,
+    "straight_line": 6691.860860993019
+   },
+   {
+    "seed": 5124,
+    "return": 21.486861383224568,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10135.172223098936,
+    "straight_line": 5556.742346661128
+   },
+   {
+    "seed": 5125,
+    "return": 73.94592261830802,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 43.300000000000004,
+    "path_length": 8685.721034756614,
+    "straight_line": 6236.6233684654635
+   },
+   {
+    "seed": 5126,
+    "return": 70.48804331995247,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.0,
+    "path_length": 7087.562311112214,
+    "straight_line": 5733.576546341774
+   },
+   {
+    "seed": 5127,
+    "return": 59.72708797269109,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.5,
+    "path_length": 4139.247863219313,
+    "straight_line": 4349.6651289476695
+   },
+   {
+    "seed": 5128,
+    "return": 78.1870837337391,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 6030.651750638871,
+    "straight_line": 6263.5381903911375
+   },
+   {
+    "seed": 5129,
+    "return": 82.17126580726881,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.3,
+    "path_length": 6453.218073305137,
+    "straight_line": 6569.236277113566
+   },
+   {
+    "seed": 5130,
+    "return": 58.87026353582696,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.400000000000002,
+    "path_length": 4772.528438496423,
+    "straight_line": 4524.079227111526
+   },
+   {
+    "seed": 5131,
+    "return": 60.13502509035451,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.6,
+    "path_length": 6042.702950595783,
+    "straight_line": 4582.130577972586
+   },
+   {
+    "seed": 5132,
+    "return": -7.0428623147859835,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9183.576147880207,
+    "straight_line": 4957.903467105346
+   },
+   {
+    "seed": 5133,
+    "return": 56.32516790920988,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.600000000000001,
+    "path_length": 3841.403514070956,
+    "straight_line": 4072.37573632894
+   },
+   {
+    "seed": 5134,
+    "return": 80.71865217805671,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9851.176922411,
+    "straight_line": 8891.091554249071
+   },
+   {
+    "seed": 5135,
+    "return": -5.194371877138347,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7496.97257240383,
+    "straight_line": 4060.238791882874
+   },
+   {
+    "seed": 5136,
+    "return": 70.89324424739048,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.200000000000003,
+    "path_length": 5282.221448058496,
+    "straight_line": 5437.404892924208
+   },
+   {
+    "seed": 5137,
+    "return": -10.45136090634971,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9307.364370046995,
+    "straight_line": 5298.277872609855
+   },
+   {
+    "seed": 5138,
+    "return": 70.31906723032151,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5612.518363608753,
+    "straight_line": 5464.877003391491
+   },
+   {
+    "seed": 5139,
+    "return": 6.98400782654616,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9450.590015324411,
+    "straight_line": 4417.370671282682
+   },
+   {
+    "seed": 5140,
+    "return": 77.89968726452344,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.8,
+    "path_length": 6001.791391625589,
+    "straight_line": 6209.913797603227
+   },
+   {
+    "seed": 5141,
+    "return": 60.87626740987757,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.8,
+    "path_length": 5493.331114713727,
+    "straight_line": 4621.627208661484
+   },
+   {
+    "seed": 5142,
+    "return": 57.22115406867911,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.700000000000003,
+    "path_length": 4777.757588225307,
+    "straight_line": 4195.843159122426
+   },
+   {
+    "seed": 5143,
+    "return": 60.720854142182965,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.5,
+    "path_length": 4232.559099944812,
+    "straight_line": 4469.0884578347905
+   },
+   {
+    "seed": 5144,
+    "return": -3.0446250125413354,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10053.047392910265,
+    "straight_line": 4659.791872893884
+   },
+   {
+    "seed": 5145,
+    "return": 69.24879023279931,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.8,
+    "path_length": 6005.602518833575,
+    "straight_line": 5393.879225996763
+   },
+   {
+    "seed": 5146,
+    "return": 58.07522384138041,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 46.2,
+    "path_length": 8871.796525850385,
+    "straight_line": 4730.303103285545
+   },
+   {
+    "seed": 5147,
+    "return": 72.93149411477677,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.900000000000002,
+    "path_length": 6848.586212154813,
+    "straight_line": 6016.77286363845
+   },
+   {
+    "seed": 5148,
+    "return": 58.37970819687867,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.0,
+    "path_length": 5797.276259587062,
+    "straight_line": 4442.153100487118
+   },
+   {
+    "seed": 5149,
+    "return": 63.50796629903212,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 4502.185390710623,
+    "straight_line": 4736.990490492656
+   },
+   {
+    "seed": 5150,
+    "return": -12.003214645487212,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8767.443543769861,
+    "straight_line": 5861.677285743283
+   },
+   {
+    "seed": 5151,
+    "return": 56.19122087364045,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.200000000000003,
+    "path_length": 6406.7654346147065,
+    "straight_line": 4397.801253012683
+   },
+   {
+    "seed": 5152,
+    "return": 22.29183755299274,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9690.12621445104,
+    "straight_line": 4865.291141532298
+   },
+   {
+    "seed": 5153,
+    "return": 46.42134716012736,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7737.162624478844,
+    "straight_line": 5997.037865949339
+   },
+   {
+    "seed": 5154,
+    "return": -7.951451031368097,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8742.363903276313,
+    "straight_line": 5655.389286163073
+   },
+   {
+    "seed": 5155,
+    "return": 70.57551951650444,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 41.900000000000006,
+    "path_length": 8444.274875820696,
+    "straight_line": 5923.059117200424
+   },
+   {
+    "seed": 5156,
+    "return": 57.316015547469526,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3872.637628687189,
+    "straight_line": 4106.56323734177
+   },
+   {
+    "seed": 5157,
+    "return": 79.6765623977447,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.1,
+    "path_length": 6211.4372409925345,
+    "straight_line": 6421.992208551465
+   },
+   {
+    "seed": 5158,
+    "return": 56.05626772162988,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.700000000000003,
+    "path_length": 4832.44451210357,
+    "straight_line": 4213.863622738644
+   },
+   {
+    "seed": 5159,
+    "return": 32.44083694193435,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10709.161170526077,
+    "straight_line": 7323.03587889534
+   },
+   {
+    "seed": 5160,
+    "return": 66.40177225780266,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 44.7,
+    "path_length": 8505.783443987868,
+    "straight_line": 5674.902726525953
+   },
+   {
+    "seed": 5161,
+    "return": 65.27369521292388,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.5,
+    "path_length": 5041.300174835187,
+    "straight_line": 4989.912948711698
+   },
+   {
+    "seed": 5162,
+    "return": 75.68107850022257,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.6,
+    "path_length": 5824.578029924375,
+    "straight_line": 6010.011316760251
+   },
+   {
+    "seed": 5163,
+    "return": 61.347808516509645,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.7,
+    "path_length": 4320.974860382014,
+    "straight_line": 4537.41111529827
+   },
+   {
+    "seed": 5164,
+    "return": 56.92440970578139,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.700000000000001,
+    "path_length": 3840.2352365079987,
+    "straight_line": 4050.253694265524
+   },
+   {
+    "seed": 5165,
+    "return": 73.00254366753421,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 35.5,
+    "path_length": 7806.133716688973,
+    "straight_line": 5908.18188176536
+   },
+   {
+    "seed": 5166,
+    "return": 63.620582321561955,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.900000000000002,
+    "path_length": 4563.453918641728,
+    "straight_line": 4786.492948575454
+   },
+   {
+    "seed": 5167,
+    "return": 60.37768854667251,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.1,
+    "path_length": 5555.564952064202,
+    "straight_line": 4534.824880513517
+   },
+   {
+    "seed": 5168,
+    "return": 58.72715350954559,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.5,
+    "path_length": 4021.711277225677,
+    "straight_line": 4256.19865177458
+   },
+   {
+    "seed": 5169,
+    "return": 21.86786166631995,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6272.680417830386,
+    "straight_line": 6397.866388178317
+   },
+   {
+    "seed": 5170,
+    "return": 64.4691767507946,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.700000000000003,
+    "path_length": 4956.622874101302,
+    "straight_line": 4908.228867049985
+   },
+   {
+    "seed": 5171,
+    "return": 61.551364656441315,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.5,
+    "path_length": 5284.802130574703,
+    "straight_line": 4640.360265241701
+   },
+   {
+    "seed": 5172,
+    "return": 27.45366969707734,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10702.633264195512,
+    "straight_line": 5509.825887192347
+   },
+   {
+    "seed": 5173,
+    "return": 77.4146531037035,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.0,
+    "path_length": 6037.462936248525,
+    "straight_line": 6250.267477150289
+   },
+   {
+    "seed": 5174,
+    "return": 56.78993167158232,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.3,
+    "path_length": 3837.7202142566625,
+    "straight_line": 4048.5728026938964
+   },
+   {
+    "seed": 5175,
+    "return": 69.97104551319232,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.0,
+    "path_length": 6191.3504942230265,
+    "straight_line": 5476.393294084625
+   },
+   {
+    "seed": 5176,
+    "return": 47.17016743115324,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5343.673583688414,
+    "straight_line": 5432.42883469987
+   },
+   {
+    "seed": 5177,
+    "return": 43.45352516818328,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9768.014093355847,
+    "straight_line": 5341.542940657876
+   },
+   {
+    "seed": 5178,
+    "return": 24.136783569734035,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10318.851675937376,
+    "straight_line": 6580.522830813066
+   },
+   {
+    "seed": 5179,
+    "return": 10.87548952325815,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9663.545545026976,
+    "straight_line": 4362.103070485567
+   },
+   {
+    "seed": 5180,
+    "return": 55.732931006624256,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.700000000000003,
+    "path_length": 4628.120374138976,
+    "straight_line": 4055.2514696049698
+   },
+   {
+    "seed": 5181,
+    "return": 84.30696490492117,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.6,
+    "path_length": 6728.8652554101955,
+    "straight_line": 6887.873327549435
+   },
+   {
+    "seed": 5182,
+    "return": 66.10894965503287,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.5,
+    "path_length": 5190.918428694032,
+    "straight_line": 5039.378927350633
+   },
+   {
+    "seed": 5183,
+    "return": 59.58575632239794,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.900000000000002,
+    "path_length": 4142.8431184945,
+    "straight_line": 4369.915631379156
+   },
+   {
+    "seed": 5184,
+    "return": 57.93243204272255,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.6,
+    "path_length": 6308.535764471182,
+    "straight_line": 4591.255974188589
+   },
+   {
+    "seed": 5185,
+    "return": 49.117028724600274,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7477.636974666004,
+    "straight_line": 6527.623454399558
+   },
+   {
+    "seed": 5186,
+    "return": 76.9413043435661,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.2,
+    "path_length": 7658.010200288441,
+    "straight_line": 6460.854585286308
+   },
+   {
+    "seed": 5187,
+    "return": 61.572227788759356,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.1,
+    "path_length": 4324.233038860665,
+    "straight_line": 4507.537331735429
+   },
+   {
+    "seed": 5188,
+    "return": 57.43444473293482,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.100000000000001,
+    "path_length": 3900.3096555263783,
+    "straight_line": 4114.755412795524
+   },
+   {
+    "seed": 5189,
+    "return": 71.22267250152683,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5404.155587965715,
+    "straight_line": 5602.67144924996
+   },
+   {
+    "seed": 5190,
+    "return": 57.505064413861234,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.200000000000003,
+    "path_length": 4837.358005330252,
+    "straight_line": 4229.269043511931
+   },
+   {
+    "seed": 5191,
+    "return": 67.10430326182413,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 12055.566155238857,
+    "straight_line": 7723.370521952564
+   },
+   {
+    "seed": 5192,
+    "return": 61.39626611133595,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 35.300000000000004,
+    "path_length": 7181.495088593173,
+    "straight_line": 5277.2667240878245
+   },
+   {
+    "seed": 5193,
+    "return": 7.494251907542683,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9307.672284478062,
+    "straight_line": 7790.820786119262
+   },
+   {
+    "seed": 5194,
+    "return": 73.46936650153643,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5554.1941633163415,
+    "straight_line": 5750.166529459328
+   },
+   {
+    "seed": 5195,
+    "return": 75.17967753630819,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5790.876996688319,
+    "straight_line": 5987.867148289935
+   },
+   {
+    "seed": 5196,
+    "return": 54.59521962633499,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 7152.786685025642,
+    "straight_line": 6383.965067642156
+   },
+   {
+    "seed": 5197,
+    "return": 65.72384497976235,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.1,
+    "path_length": 5040.82651656959,
+    "straight_line": 4994.427121005349
+   },
+   {
+    "seed": 5198,
+    "return": 76.64675173611835,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 5939.512736009357,
+    "straight_line": 6024.7463137043205
+   },
+   {
+    "seed": 5199,
+    "return": 76.059513616505,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8433.381841096203,
+    "straight_line": 8524.770389297695
+   }
+  ],
+  "Learned policy (ES)": [
+   {
+    "seed": 5000,
+    "return": 66.81755278479717,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.6,
+    "path_length": 5894.433034291769,
+    "straight_line": 5163.925534888103
+   },
+   {
+    "seed": 5001,
+    "return": -2.972077162415797,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 17.7,
+    "path_length": 3572.314813167358,
+    "straight_line": 5598.924328703858
+   },
+   {
+    "seed": 5002,
+    "return": -17.11922873896439,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 475.0638521907715,
+    "straight_line": 5816.826003486595
+   },
+   {
+    "seed": 5003,
+    "return": 60.972809419255626,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.8,
+    "path_length": 7028.857832623504,
+    "straight_line": 4898.60809791428
+   },
+   {
+    "seed": 5004,
+    "return": 61.46460641782129,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.3,
+    "path_length": 4529.014030992954,
+    "straight_line": 4610.11642756517
+   },
+   {
+    "seed": 5005,
+    "return": 72.77697478723772,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.0,
+    "path_length": 6653.371238482293,
+    "straight_line": 6283.916127110121
+   },
+   {
+    "seed": 5006,
+    "return": 68.18903681631332,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.700000000000003,
+    "path_length": 5569.224529112297,
+    "straight_line": 5267.310508086126
+   },
+   {
+    "seed": 5007,
+    "return": 57.55853860898854,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.400000000000002,
+    "path_length": 4485.772089116012,
+    "straight_line": 4228.791568880587
+   },
+   {
+    "seed": 5008,
+    "return": 87.8319559142682,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.0,
+    "path_length": 8292.60296981772,
+    "straight_line": 7365.565194470689
+   },
+   {
+    "seed": 5009,
+    "return": 69.25040527361156,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.1,
+    "path_length": 5593.925511675299,
+    "straight_line": 5440.202844654767
+   },
+   {
+    "seed": 5010,
+    "return": 63.215902724244586,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.400000000000002,
+    "path_length": 5383.618876134961,
+    "straight_line": 4848.114186394467
+   },
+   {
+    "seed": 5011,
+    "return": 59.828079132567865,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.8,
+    "path_length": 5244.081349295937,
+    "straight_line": 4547.5285391969455
+   },
+   {
+    "seed": 5012,
+    "return": 69.24455099758737,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.6,
+    "path_length": 7759.990861975379,
+    "straight_line": 6212.016266300318
+   },
+   {
+    "seed": 5013,
+    "return": -1.1053839923773745,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5156.5279348879685,
+    "straight_line": 6309.1252397031385
+   },
+   {
+    "seed": 5014,
+    "return": 62.6085506546487,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.900000000000002,
+    "path_length": 5666.108330122093,
+    "straight_line": 4760.8272985336225
+   },
+   {
+    "seed": 5015,
+    "return": -7.052919728107419,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 26.6,
+    "path_length": 3177.6197574914654,
+    "straight_line": 5025.186639298417
+   },
+   {
+    "seed": 5016,
+    "return": 65.84570386578986,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.6,
+    "path_length": 6636.738674539788,
+    "straight_line": 5099.423846364593
+   },
+   {
+    "seed": 5017,
+    "return": 57.711025072956716,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 32.1,
+    "path_length": 7465.427842431938,
+    "straight_line": 4956.852097584803
+   },
+   {
+    "seed": 5018,
+    "return": 55.59235602305465,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.200000000000001,
+    "path_length": 3942.952979807922,
+    "straight_line": 4008.168962349415
+   },
+   {
+    "seed": 5019,
+    "return": 59.9238224448863,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 11235.987433274951,
+    "straight_line": 6824.244569909475
+   },
+   {
+    "seed": 5020,
+    "return": 57.15793824772694,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10444.62025964797,
+    "straight_line": 6331.1399731749825
+   },
+   {
+    "seed": 5021,
+    "return": 69.60958622333703,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.400000000000002,
+    "path_length": 6089.892774550446,
+    "straight_line": 5530.301746705745
+   },
+   {
+    "seed": 5022,
+    "return": 57.459263128253696,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.900000000000002,
+    "path_length": 5822.375038230484,
+    "straight_line": 4446.767982870694
+   },
+   {
+    "seed": 5023,
+    "return": 70.15768398302635,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.0,
+    "path_length": 6597.732933246714,
+    "straight_line": 5479.4674417111355
+   },
+   {
+    "seed": 5024,
+    "return": 1.6596395528605823,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 3732.6873620226074,
+    "straight_line": 5156.840895129102
+   },
+   {
+    "seed": 5025,
+    "return": 72.13129894036754,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.1,
+    "path_length": 6836.20539191241,
+    "straight_line": 5668.20932412868
+   },
+   {
+    "seed": 5026,
+    "return": -10.708739879428117,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 9797.89735456964,
+    "straight_line": 6626.794623094929
+   },
+   {
+    "seed": 5027,
+    "return": 57.37211149441608,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.200000000000003,
+    "path_length": 4725.535609883536,
+    "straight_line": 4156.297855599004
+   },
+   {
+    "seed": 5028,
+    "return": 61.27778446770883,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.5,
+    "path_length": 5849.834212180699,
+    "straight_line": 4629.058953543337
+   },
+   {
+    "seed": 5029,
+    "return": 65.97089864136797,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.5,
+    "path_length": 5528.626279524924,
+    "straight_line": 5251.600900352511
+   },
+   {
+    "seed": 5030,
+    "return": 55.86994624593116,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.1,
+    "path_length": 4503.879398538113,
+    "straight_line": 4005.161975724054
+   },
+   {
+    "seed": 5031,
+    "return": 60.652126771014736,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.5,
+    "path_length": 5843.00711033939,
+    "straight_line": 4576.564941036281
+   },
+   {
+    "seed": 5032,
+    "return": 74.31847698926207,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.1,
+    "path_length": 6616.707899753995,
+    "straight_line": 5823.914948208071
+   },
+   {
+    "seed": 5033,
+    "return": 55.53130910302981,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.400000000000002,
+    "path_length": 5146.088045504166,
+    "straight_line": 4026.6242274167817
+   },
+   {
+    "seed": 5034,
+    "return": 76.11132510642523,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.900000000000002,
+    "path_length": 6755.473994753718,
+    "straight_line": 6170.3985465614505
+   },
+   {
+    "seed": 5035,
+    "return": -12.276327202608158,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 4.3,
+    "path_length": 1061.1178938743365,
+    "straight_line": 4004.9048256301858
+   },
+   {
+    "seed": 5036,
+    "return": 62.84490731765568,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 30.6,
+    "path_length": 5917.604771054368,
+    "straight_line": 4896.369635719805
+   },
+   {
+    "seed": 5037,
+    "return": 80.95981750333212,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 43.5,
+    "path_length": 9054.341490796181,
+    "straight_line": 6658.804306451662
+   },
+   {
+    "seed": 5038,
+    "return": 80.13034364439491,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.5,
+    "path_length": 7938.452612792351,
+    "straight_line": 6895.2133779705755
+   },
+   {
+    "seed": 5039,
+    "return": 64.81129752488476,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.8,
+    "path_length": 4989.516870823765,
+    "straight_line": 4874.2135482894255
+   },
+   {
+    "seed": 5040,
+    "return": 57.849405407101685,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.3,
+    "path_length": 5060.962341889568,
+    "straight_line": 4312.14460306553
+   },
+   {
+    "seed": 5041,
+    "return": 74.48888170500297,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 34.9,
+    "path_length": 7540.272734058213,
+    "straight_line": 6017.979663657936
+   },
+   {
+    "seed": 5042,
+    "return": -2.4624004804267763,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 1079.0714438568289,
+    "straight_line": 5744.648579362047
+   },
+   {
+    "seed": 5043,
+    "return": 77.42046279680349,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.400000000000002,
+    "path_length": 6696.535237574044,
+    "straight_line": 6442.030827712153
+   },
+   {
+    "seed": 5044,
+    "return": 73.88123192715292,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.1,
+    "path_length": 6664.527525277328,
+    "straight_line": 5906.050842048216
+   },
+   {
+    "seed": 5045,
+    "return": 68.35363883635434,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.6,
+    "path_length": 8627.625840610119,
+    "straight_line": 5992.842642468193
+   },
+   {
+    "seed": 5046,
+    "return": 56.892912567543966,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.200000000000003,
+    "path_length": 5058.008832029623,
+    "straight_line": 4236.442671757384
+   },
+   {
+    "seed": 5047,
+    "return": 62.81051382529962,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.2,
+    "path_length": 4580.696177305268,
+    "straight_line": 4711.379994018238
+   },
+   {
+    "seed": 5048,
+    "return": 59.34757993641121,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.6,
+    "path_length": 5830.876975486459,
+    "straight_line": 4514.421145632212
+   },
+   {
+    "seed": 5049,
+    "return": -6.221418912181122,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6049.893739823638,
+    "straight_line": 6049.831180670743
+   },
+   {
+    "seed": 5050,
+    "return": 70.43821074784498,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.900000000000002,
+    "path_length": 6463.819883814902,
+    "straight_line": 5658.973954277083
+   },
+   {
+    "seed": 5051,
+    "return": 62.74996519168916,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.3,
+    "path_length": 5902.424650596246,
+    "straight_line": 4772.117962400229
+   },
+   {
+    "seed": 5052,
+    "return": 74.94332837272006,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.5,
+    "path_length": 7216.252592236069,
+    "straight_line": 6151.924922552605
+   },
+   {
+    "seed": 5053,
+    "return": 0.9451830612294254,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6620.20809704362,
+    "straight_line": 5841.981285077913
+   },
+   {
+    "seed": 5054,
+    "return": 67.02053992867292,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 54.1,
+    "path_length": 9853.837728468854,
+    "straight_line": 5421.665634152896
+   },
+   {
+    "seed": 5055,
+    "return": 56.49889728964183,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.900000000000002,
+    "path_length": 4811.634807693793,
+    "straight_line": 4156.615015309118
+   },
+   {
+    "seed": 5056,
+    "return": 71.89414934038079,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.8,
+    "path_length": 7453.215786183047,
+    "straight_line": 5856.049079458714
+   },
+   {
+    "seed": 5057,
+    "return": 12.75980473535644,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 17.400000000000002,
+    "path_length": 4276.606484552857,
+    "straight_line": 6239.369734168589
+   },
+   {
+    "seed": 5058,
+    "return": 70.14296014869699,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.8,
+    "path_length": 7078.874339213242,
+    "straight_line": 5618.4165785522155
+   },
+   {
+    "seed": 5059,
+    "return": 67.00856798519224,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.1,
+    "path_length": 6930.875602454993,
+    "straight_line": 5377.591131410384
+   },
+   {
+    "seed": 5060,
+    "return": 99.14671242292471,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 47.300000000000004,
+    "path_length": 10636.43595751093,
+    "straight_line": 8828.618856612073
+   },
+   {
+    "seed": 5061,
+    "return": 65.84556105747617,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 42.6,
+    "path_length": 8570.000950874226,
+    "straight_line": 5255.43339173161
+   },
+   {
+    "seed": 5062,
+    "return": 71.18434207573756,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.7,
+    "path_length": 7597.475890943731,
+    "straight_line": 5745.966450223768
+   },
+   {
+    "seed": 5063,
+    "return": 65.54454254287006,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 30.5,
+    "path_length": 6646.593864093028,
+    "straight_line": 5069.338621166798
+   },
+   {
+    "seed": 5064,
+    "return": 69.49103558702562,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.2,
+    "path_length": 7265.719002519067,
+    "straight_line": 5564.861221373486
+   },
+   {
+    "seed": 5065,
+    "return": 56.41775884302948,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.900000000000002,
+    "path_length": 4985.692488145714,
+    "straight_line": 4048.9158173315395
+   },
+   {
+    "seed": 5066,
+    "return": 72.1796704981044,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.700000000000003,
+    "path_length": 6323.652721768566,
+    "straight_line": 5760.858146863944
+   },
+   {
+    "seed": 5067,
+    "return": 56.966758134709245,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.400000000000002,
+    "path_length": 4917.441057958351,
+    "straight_line": 4249.420130218414
+   },
+   {
+    "seed": 5068,
+    "return": -1.9043279679658482,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 19.900000000000002,
+    "path_length": 3867.4440974719782,
+    "straight_line": 5149.583733962033
+   },
+   {
+    "seed": 5069,
+    "return": 78.31674981230044,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 11031.923449257361,
+    "straight_line": 8444.154360434599
+   },
+   {
+    "seed": 5070,
+    "return": 58.308579994959665,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.6,
+    "path_length": 5012.973906399842,
+    "straight_line": 4254.850236455859
+   },
+   {
+    "seed": 5071,
+    "return": 60.8428710619399,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.3,
+    "path_length": 5431.456963138696,
+    "straight_line": 4597.675155529916
+   },
+   {
+    "seed": 5072,
+    "return": 60.02140246230796,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.200000000000003,
+    "path_length": 5232.291376011492,
+    "straight_line": 4503.303047292037
+   },
+   {
+    "seed": 5073,
+    "return": 64.801072239485,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.700000000000003,
+    "path_length": 5392.969460502791,
+    "straight_line": 5072.063272211224
+   },
+   {
+    "seed": 5074,
+    "return": 60.126554554950545,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.400000000000002,
+    "path_length": 5473.518511136983,
+    "straight_line": 4474.358655684583
+   },
+   {
+    "seed": 5075,
+    "return": 68.95116194635014,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.5,
+    "path_length": 5197.056000278462,
+    "straight_line": 5344.1845048681
+   },
+   {
+    "seed": 5076,
+    "return": 62.23993038246583,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.5,
+    "path_length": 4446.449990495933,
+    "straight_line": 4640.073616909037
+   },
+   {
+    "seed": 5077,
+    "return": 77.30514855468641,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 34.800000000000004,
+    "path_length": 7930.369780887682,
+    "straight_line": 6474.6260042314125
+   },
+   {
+    "seed": 5078,
+    "return": 69.01416824434372,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.0,
+    "path_length": 5578.979914995953,
+    "straight_line": 5497.927483505692
+   },
+   {
+    "seed": 5079,
+    "return": 73.10462255820433,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.900000000000002,
+    "path_length": 7054.33489997725,
+    "straight_line": 6084.339822180381
+   },
+   {
+    "seed": 5080,
+    "return": 19.972756765557726,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 29.3,
+    "path_length": 5982.7945505653315,
+    "straight_line": 6657.423120127266
+   },
+   {
+    "seed": 5081,
+    "return": 69.91165730661963,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.8,
+    "path_length": 6557.55032273922,
+    "straight_line": 5484.579424321749
+   },
+   {
+    "seed": 5082,
+    "return": 14.869435268165937,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6266.104387586354,
+    "straight_line": 4438.997710557493
+   },
+   {
+    "seed": 5083,
+    "return": 78.740527214542,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.0,
+    "path_length": 7407.746873792262,
+    "straight_line": 6404.845448156874
+   },
+   {
+    "seed": 5084,
+    "return": 68.11836650977563,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.400000000000002,
+    "path_length": 6077.25003360439,
+    "straight_line": 5343.6863865913365
+   },
+   {
+    "seed": 5085,
+    "return": 55.60479740695119,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 30.0,
+    "path_length": 5544.703200394783,
+    "straight_line": 4143.127285761795
+   },
+   {
+    "seed": 5086,
+    "return": 58.189739907728274,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.0,
+    "path_length": 5258.001899896203,
+    "straight_line": 4352.331370414441
+   },
+   {
+    "seed": 5087,
+    "return": 56.747524666178776,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.7,
+    "path_length": 4595.250784639982,
+    "straight_line": 4170.486230909472
+   },
+   {
+    "seed": 5088,
+    "return": 74.51880148377217,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.5,
+    "path_length": 8038.238508529206,
+    "straight_line": 6372.372137570427
+   },
+   {
+    "seed": 5089,
+    "return": 65.32265661240113,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.200000000000003,
+    "path_length": 6000.496396110582,
+    "straight_line": 5003.1109257737135
+   },
+   {
+    "seed": 5090,
+    "return": 72.73326842682863,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.6,
+    "path_length": 7118.55347585417,
+    "straight_line": 5701.988063531852
+   },
+   {
+    "seed": 5091,
+    "return": 77.82291851180798,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 42.6,
+    "path_length": 8824.175527862122,
+    "straight_line": 6559.370469638988
+   },
+   {
+    "seed": 5092,
+    "return": 87.81882149066924,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.9,
+    "path_length": 8999.268391721005,
+    "straight_line": 7737.995112442126
+   },
+   {
+    "seed": 5093,
+    "return": 57.55185860675245,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.100000000000001,
+    "path_length": 4211.64340592955,
+    "straight_line": 4205.663529317646
+   },
+   {
+    "seed": 5094,
+    "return": 89.31502897608547,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.0,
+    "path_length": 7400.851639434329,
+    "straight_line": 7458.6783771733035
+   },
+   {
+    "seed": 5095,
+    "return": 6.359827605118248,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 41.1,
+    "path_length": 7855.301839324002,
+    "straight_line": 4017.150555601406
+   },
+   {
+    "seed": 5096,
+    "return": 55.86170551136618,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.8,
+    "path_length": 4782.9194362672015,
+    "straight_line": 4057.16574904828
+   },
+   {
+    "seed": 5097,
+    "return": -1.6214773267946434,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 26.0,
+    "path_length": 4047.2765937774393,
+    "straight_line": 5692.403667382475
+   },
+   {
+    "seed": 5098,
+    "return": 60.83988844628439,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.0,
+    "path_length": 6529.58706272136,
+    "straight_line": 4776.084301176229
+   },
+   {
+    "seed": 5099,
+    "return": 69.28325995806571,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.4,
+    "path_length": 8141.006274276262,
+    "straight_line": 5542.905186287634
+   },
+   {
+    "seed": 5100,
+    "return": 68.72164129593702,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.3,
+    "path_length": 5672.925818045145,
+    "straight_line": 5450.971604642841
+   },
+   {
+    "seed": 5101,
+    "return": 81.09310759683082,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.5,
+    "path_length": 6844.271483222923,
+    "straight_line": 6739.365434991581
+   },
+   {
+    "seed": 5102,
+    "return": 79.86576737710213,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.5,
+    "path_length": 7661.499427048944,
+    "straight_line": 6642.984795419984
+   },
+   {
+    "seed": 5103,
+    "return": 62.50827297716462,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.6,
+    "path_length": 4550.103582916456,
+    "straight_line": 4681.117964905122
+   },
+   {
+    "seed": 5104,
+    "return": 3.3913208115915907,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 28.5,
+    "path_length": 4847.240892990589,
+    "straight_line": 5273.663398141802
+   },
+   {
+    "seed": 5105,
+    "return": 64.32334669722691,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.6,
+    "path_length": 4866.595600537571,
+    "straight_line": 4913.335403932943
+   },
+   {
+    "seed": 5106,
+    "return": 58.38989054110992,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.8,
+    "path_length": 5325.293982417811,
+    "straight_line": 4368.879872664865
+   },
+   {
+    "seed": 5107,
+    "return": 67.75384179507151,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.8,
+    "path_length": 6018.033476357176,
+    "straight_line": 5294.322252917382
+   },
+   {
+    "seed": 5108,
+    "return": 65.37875461925202,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.9,
+    "path_length": 6824.230070363323,
+    "straight_line": 5545.504962767048
+   },
+   {
+    "seed": 5109,
+    "return": 19.457059236659166,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 16.6,
+    "path_length": 4426.829099816989,
+    "straight_line": 6854.795678256258
+   },
+   {
+    "seed": 5110,
+    "return": 56.33880521966863,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.6,
+    "path_length": 4826.1260121509595,
+    "straight_line": 4022.9701295992977
+   },
+   {
+    "seed": 5111,
+    "return": 56.17606451546354,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 14.200000000000001,
+    "path_length": 3825.763950636656,
+    "straight_line": 4007.092363869721
+   },
+   {
+    "seed": 5112,
+    "return": 64.1205313891188,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.400000000000002,
+    "path_length": 5252.877598046358,
+    "straight_line": 4866.2236282024105
+   },
+   {
+    "seed": 5113,
+    "return": 93.00761430053547,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 46.300000000000004,
+    "path_length": 9660.135141274459,
+    "straight_line": 8246.540897380064
+   },
+   {
+    "seed": 5114,
+    "return": 69.90634509896434,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.5,
+    "path_length": 7451.530747582882,
+    "straight_line": 5487.554325688084
+   },
+   {
+    "seed": 5115,
+    "return": 10.832659918877397,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 40.900000000000006,
+    "path_length": 7728.384040634693,
+    "straight_line": 4811.36402144057
+   },
+   {
+    "seed": 5116,
+    "return": 78.83594765635985,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 32.800000000000004,
+    "path_length": 7786.766738717348,
+    "straight_line": 6534.248222716011
+   },
+   {
+    "seed": 5117,
+    "return": 64.72590413662553,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 28.5,
+    "path_length": 6507.202639954299,
+    "straight_line": 5034.634029221791
+   },
+   {
+    "seed": 5118,
+    "return": 88.96383647212144,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 41.7,
+    "path_length": 8707.945079992081,
+    "straight_line": 7648.4025754059785
+   },
+   {
+    "seed": 5119,
+    "return": 71.50668124604044,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 53.7,
+    "path_length": 9907.169097660404,
+    "straight_line": 6132.010738227221
+   },
+   {
+    "seed": 5120,
+    "return": 57.198121387012065,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 15.200000000000001,
+    "path_length": 4239.044979316224,
+    "straight_line": 4137.022427345419
+   },
+   {
+    "seed": 5121,
+    "return": 65.76867459100441,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.8,
+    "path_length": 6819.631814070315,
+    "straight_line": 5175.1266076496095
+   },
+   {
+    "seed": 5122,
+    "return": 69.91572108952586,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 32.800000000000004,
+    "path_length": 6819.261049799552,
+    "straight_line": 5584.3303170862
+   },
+   {
+    "seed": 5123,
+    "return": 79.2767223700975,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.400000000000002,
+    "path_length": 6992.39171746785,
+    "straight_line": 6691.860860993019
+   },
+   {
+    "seed": 5124,
+    "return": 12.788432559287294,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 16.6,
+    "path_length": 4068.4331250044806,
+    "straight_line": 5556.742346661128
+   },
+   {
+    "seed": 5125,
+    "return": 76.26776534647115,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.7,
+    "path_length": 8042.990019506762,
+    "straight_line": 6236.6233684654635
+   },
+   {
+    "seed": 5126,
+    "return": 66.9193561582587,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.5,
+    "path_length": 6754.530835559171,
+    "straight_line": 5733.576546341774
+   },
+   {
+    "seed": 5127,
+    "return": 59.704950664701265,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.2,
+    "path_length": 4292.8061021484355,
+    "straight_line": 4349.6651289476695
+   },
+   {
+    "seed": 5128,
+    "return": 77.76392800527367,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.900000000000002,
+    "path_length": 6106.5560895447925,
+    "straight_line": 6263.5381903911375
+   },
+   {
+    "seed": 5129,
+    "return": 78.87637261012452,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 42.7,
+    "path_length": 9185.597395889825,
+    "straight_line": 6569.236277113566
+   },
+   {
+    "seed": 5130,
+    "return": 58.66654701305232,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.700000000000003,
+    "path_length": 6165.540304714286,
+    "straight_line": 4524.079227111526
+   },
+   {
+    "seed": 5131,
+    "return": 58.664173806683195,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 33.7,
+    "path_length": 6818.671364979459,
+    "straight_line": 4582.130577972586
+   },
+   {
+    "seed": 5132,
+    "return": 62.47154155755277,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.700000000000003,
+    "path_length": 6946.025623717221,
+    "straight_line": 4957.903467105346
+   },
+   {
+    "seed": 5133,
+    "return": 55.3905196662016,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.8,
+    "path_length": 5158.984417735615,
+    "straight_line": 4072.37573632894
+   },
+   {
+    "seed": 5134,
+    "return": 82.1148682571784,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 10648.81288173498,
+    "straight_line": 8891.091554249071
+   },
+   {
+    "seed": 5135,
+    "return": 56.147699261116806,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.8,
+    "path_length": 4694.8573995486695,
+    "straight_line": 4060.238791882874
+   },
+   {
+    "seed": 5136,
+    "return": 68.00205115597312,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.900000000000002,
+    "path_length": 6714.565554671099,
+    "straight_line": 5437.404892924208
+   },
+   {
+    "seed": 5137,
+    "return": 66.6770369730281,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 41.7,
+    "path_length": 8151.014730828674,
+    "straight_line": 5298.277872609855
+   },
+   {
+    "seed": 5138,
+    "return": 70.21628711422017,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.3,
+    "path_length": 6660.727950222884,
+    "straight_line": 5464.877003391491
+   },
+   {
+    "seed": 5139,
+    "return": -1.4211257726119584,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 29.400000000000002,
+    "path_length": 3909.1491310294477,
+    "straight_line": 4417.370671282682
+   },
+   {
+    "seed": 5140,
+    "return": 77.18578351266763,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.5,
+    "path_length": 6696.132639825063,
+    "straight_line": 6209.913797603227
+   },
+   {
+    "seed": 5141,
+    "return": 59.53123187683771,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 35.9,
+    "path_length": 7162.545627837319,
+    "straight_line": 4621.627208661484
+   },
+   {
+    "seed": 5142,
+    "return": 57.73000025866257,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 17.0,
+    "path_length": 4248.634405254665,
+    "straight_line": 4195.843159122426
+   },
+   {
+    "seed": 5143,
+    "return": 59.54389875296245,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.3,
+    "path_length": 6444.07361497594,
+    "straight_line": 4469.0884578347905
+   },
+   {
+    "seed": 5144,
+    "return": 55.8977758385799,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.200000000000003,
+    "path_length": 5966.656104601846,
+    "straight_line": 4659.791872893884
+   },
+   {
+    "seed": 5145,
+    "return": 68.97247962788379,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.0,
+    "path_length": 5927.54453887501,
+    "straight_line": 5393.879225996763
+   },
+   {
+    "seed": 5146,
+    "return": 4.288452391227288,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6556.043126678922,
+    "straight_line": 4730.303103285545
+   },
+   {
+    "seed": 5147,
+    "return": 73.29823588722057,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.800000000000004,
+    "path_length": 8042.970500086451,
+    "straight_line": 6016.77286363845
+   },
+   {
+    "seed": 5148,
+    "return": 59.31143681571015,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.7,
+    "path_length": 5025.1193697115705,
+    "straight_line": 4442.153100487118
+   },
+   {
+    "seed": 5149,
+    "return": 63.37980731706626,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 16.1,
+    "path_length": 4536.785848687174,
+    "straight_line": 4736.990490492656
+   },
+   {
+    "seed": 5150,
+    "return": 65.87660029102462,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 43.400000000000006,
+    "path_length": 9101.49527745035,
+    "straight_line": 5861.677285743283
+   },
+   {
+    "seed": 5151,
+    "return": 58.593818892213065,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.5,
+    "path_length": 4797.1692896974355,
+    "straight_line": 4397.801253012683
+   },
+   {
+    "seed": 5152,
+    "return": 6.756070286130434,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 29.400000000000002,
+    "path_length": 4281.380989632695,
+    "straight_line": 4865.291141532298
+   },
+   {
+    "seed": 5153,
+    "return": -4.885455834396039,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 13.4,
+    "path_length": 2125.3013208400534,
+    "straight_line": 5997.037865949339
+   },
+   {
+    "seed": 5154,
+    "return": 14.487709104181587,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5939.649272337601,
+    "straight_line": 5655.389286163073
+   },
+   {
+    "seed": 5155,
+    "return": 72.84379287422557,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 24.5,
+    "path_length": 6224.260307196005,
+    "straight_line": 5923.059117200424
+   },
+   {
+    "seed": 5156,
+    "return": 54.5052925283788,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 38.900000000000006,
+    "path_length": 6777.282412241293,
+    "straight_line": 4106.56323734177
+   },
+   {
+    "seed": 5157,
+    "return": 78.29732505234925,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.4,
+    "path_length": 7774.729004332329,
+    "straight_line": 6421.992208551465
+   },
+   {
+    "seed": 5158,
+    "return": 56.52286308964459,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.8,
+    "path_length": 4593.210520756855,
+    "straight_line": 4213.863622738644
+   },
+   {
+    "seed": 5159,
+    "return": 22.66643708647378,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 28.900000000000002,
+    "path_length": 5466.665072849737,
+    "straight_line": 7323.03587889534
+   },
+   {
+    "seed": 5160,
+    "return": 70.83391681772375,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 42.300000000000004,
+    "path_length": 8755.698111544029,
+    "straight_line": 5674.902726525953
+   },
+   {
+    "seed": 5161,
+    "return": 64.65235569288033,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.0,
+    "path_length": 5783.607186799004,
+    "straight_line": 4989.912948711698
+   },
+   {
+    "seed": 5162,
+    "return": 74.61877522358199,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.0,
+    "path_length": 6412.805580580364,
+    "straight_line": 6010.011316760251
+   },
+   {
+    "seed": 5163,
+    "return": 60.32613312985136,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 18.400000000000002,
+    "path_length": 4642.585239230535,
+    "straight_line": 4537.41111529827
+   },
+   {
+    "seed": 5164,
+    "return": 56.842533090709864,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 13.9,
+    "path_length": 3873.641408839764,
+    "straight_line": 4050.253694265524
+   },
+   {
+    "seed": 5165,
+    "return": 74.23205627937912,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 35.6,
+    "path_length": 8345.205186774127,
+    "straight_line": 5908.18188176536
+   },
+   {
+    "seed": 5166,
+    "return": 61.67598863007562,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 32.800000000000004,
+    "path_length": 6615.685942913509,
+    "straight_line": 4786.492948575454
+   },
+   {
+    "seed": 5167,
+    "return": -3.0817031314172625,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 5185.657279725683,
+    "straight_line": 4534.824880513517
+   },
+   {
+    "seed": 5168,
+    "return": 57.20176056481914,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.1,
+    "path_length": 5781.573756782944,
+    "straight_line": 4256.19865177458
+   },
+   {
+    "seed": 5169,
+    "return": 77.02577225152216,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 39.6,
+    "path_length": 8998.12479517681,
+    "straight_line": 6397.866388178317
+   },
+   {
+    "seed": 5170,
+    "return": 63.62861906657659,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.900000000000002,
+    "path_length": 4901.398334066251,
+    "straight_line": 4908.228867049985
+   },
+   {
+    "seed": 5171,
+    "return": 61.2586016659142,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 25.700000000000003,
+    "path_length": 6236.418515083858,
+    "straight_line": 4640.360265241701
+   },
+   {
+    "seed": 5172,
+    "return": 26.962354873092764,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 6249.6508494198415,
+    "straight_line": 5509.825887192347
+   },
+   {
+    "seed": 5173,
+    "return": 77.16114134865066,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 23.6,
+    "path_length": 6202.53651460356,
+    "straight_line": 6250.267477150289
+   },
+   {
+    "seed": 5174,
+    "return": 54.80777385451296,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 20.8,
+    "path_length": 4462.321650676513,
+    "straight_line": 4048.5728026938964
+   },
+   {
+    "seed": 5175,
+    "return": 69.7226332732694,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 36.800000000000004,
+    "path_length": 7726.422022374499,
+    "straight_line": 5476.393294084625
+   },
+   {
+    "seed": 5176,
+    "return": 70.01346782863664,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 29.200000000000003,
+    "path_length": 6846.873231665633,
+    "straight_line": 5432.42883469987
+   },
+   {
+    "seed": 5177,
+    "return": -9.52317579437696,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 6.800000000000001,
+    "path_length": 1432.1372320108758,
+    "straight_line": 5341.542940657876
+   },
+   {
+    "seed": 5178,
+    "return": 80.31281153954345,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.1,
+    "path_length": 6797.869554642909,
+    "straight_line": 6580.522830813066
+   },
+   {
+    "seed": 5179,
+    "return": -0.8101363475983625,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 24.5,
+    "path_length": 4730.6024779874415,
+    "straight_line": 4362.103070485567
+   },
+   {
+    "seed": 5180,
+    "return": 55.52060841404425,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.400000000000002,
+    "path_length": 5991.3290884619255,
+    "straight_line": 4055.2514696049698
+   },
+   {
+    "seed": 5181,
+    "return": 81.82162166089854,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 54.800000000000004,
+    "path_length": 10750.878960771202,
+    "straight_line": 6887.873327549435
+   },
+   {
+    "seed": 5182,
+    "return": 65.65967123135599,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.8,
+    "path_length": 6269.416223465974,
+    "straight_line": 5039.378927350633
+   },
+   {
+    "seed": 5183,
+    "return": 59.34101167057826,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.6,
+    "path_length": 5000.810148845355,
+    "straight_line": 4369.915631379156
+   },
+   {
+    "seed": 5184,
+    "return": 59.0970895928155,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 19.6,
+    "path_length": 4834.373957939671,
+    "straight_line": 4591.255974188589
+   },
+   {
+    "seed": 5185,
+    "return": 76.10144703579832,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 34.300000000000004,
+    "path_length": 7039.77092519305,
+    "straight_line": 6527.623454399558
+   },
+   {
+    "seed": 5186,
+    "return": 79.78426275289667,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 26.400000000000002,
+    "path_length": 6652.934491529397,
+    "straight_line": 6460.854585286308
+   },
+   {
+    "seed": 5187,
+    "return": 60.925498119843695,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 27.200000000000003,
+    "path_length": 5881.601000850716,
+    "straight_line": 4507.537331735429
+   },
+   {
+    "seed": 5188,
+    "return": 56.03966652062719,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 31.3,
+    "path_length": 6136.31859927547,
+    "straight_line": 4114.755412795524
+   },
+   {
+    "seed": 5189,
+    "return": 69.46285877846935,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 34.6,
+    "path_length": 6806.072021391338,
+    "straight_line": 5602.67144924996
+   },
+   {
+    "seed": 5190,
+    "return": 56.664994469420456,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.5,
+    "path_length": 5108.790921705671,
+    "straight_line": 4229.269043511931
+   },
+   {
+    "seed": 5191,
+    "return": 68.93067584199389,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 12300.59814311545,
+    "straight_line": 7723.370521952564
+   },
+   {
+    "seed": 5192,
+    "return": 45.33721901319347,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 8734.28986687109,
+    "straight_line": 5277.2667240878245
+   },
+   {
+    "seed": 5193,
+    "return": 90.21919793716046,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 49.0,
+    "path_length": 10633.746481427432,
+    "straight_line": 7790.820786119262
+   },
+   {
+    "seed": 5194,
+    "return": 71.56402036535752,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 39.5,
+    "path_length": 7356.163091730341,
+    "straight_line": 5750.166529459328
+   },
+   {
+    "seed": 5195,
+    "return": 74.64370478962331,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 21.5,
+    "path_length": 5921.761161718635,
+    "straight_line": 5987.867148289935
+   },
+   {
+    "seed": 5196,
+    "return": 14.006298090507943,
+    "success": false,
+    "collision": true,
+    "timeout": false,
+    "time": 24.400000000000002,
+    "path_length": 4760.515813375036,
+    "straight_line": 6383.965067642156
+   },
+   {
+    "seed": 5197,
+    "return": 64.91080983519656,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 22.700000000000003,
+    "path_length": 5301.93021677139,
+    "straight_line": 4994.427121005349
+   },
+   {
+    "seed": 5198,
+    "return": 74.35452593866978,
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "time": 37.2,
+    "path_length": 7302.239731734249,
+    "straight_line": 6024.7463137043205
+   },
+   {
+    "seed": 5199,
+    "return": 78.10988531484965,
+    "success": false,
+    "collision": false,
+    "timeout": true,
+    "time": 60.0,
+    "path_length": 11288.20655814034,
+    "straight_line": 8524.770389297695
+   }
+  ]
+ }
+}

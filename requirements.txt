@@ -1,0 +1,4 @@
+numpy>=1.24
+matplotlib>=3.7
+gymnasium>=0.29   # optional: NavEnv is a standard Gymnasium env
+pytest>=7
