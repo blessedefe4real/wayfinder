@@ -90,10 +90,11 @@ class MLPPolicy:
 def run_episode(env: NavEnv, controller, seed: int):
     obs, _ = env.reset(seed=seed)
     controller.reset(env)
-    total, info = 0.0, {}
+    total, info, min_clear = 0.0, {}, np.inf
     while True:
         obs, r, term, trunc, info = env.step(controller.act(env, obs))
         total += r
+        min_clear = min(min_clear, info["clearance"])
         if term or trunc:
             break
     path = np.array(env.path)
@@ -104,6 +105,7 @@ def run_episode(env: NavEnv, controller, seed: int):
         "collision": bool(info["collision"]),
         "timeout": bool(not info["success"] and not info["collision"]),
         "time": info["time"],
+        "min_clearance": float(min_clear),
         "path_length": float(np.linalg.norm(np.diff(path, axis=0), axis=1).sum()),
         "straight_line": float(np.linalg.norm(env.goal - env.start)),
     }

@@ -11,6 +11,7 @@ MUTED = "#6b6a63"
 GRID = "#e4e3dd"
 # categorical slots 1-3 (validated all-pairs for colour-vision deficiency)
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+YELLOW, MAGENTA = "#eda100", "#e87ba4"   # slots 4-5 (adjacent-pair validated; bars only)
 OBSTACLE = "#b9b8b0"
 
 
