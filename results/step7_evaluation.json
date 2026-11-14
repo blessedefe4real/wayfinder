@@ -1,0 +1,128 @@
+{
+ "summary": {
+  "held_out": {
+   "None (hard mission)": {
+    "v0.6 (step 6)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 93.82246619710767
+    },
+    "v0.7 (self-calibrating)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 94.3591711196361
+    },
+    "v0.7 from uncalibrated odometry": {
+     "runs": 20,
+     "mission_success": 0.95,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 99.62101862068663
+    }
+   },
+   "Furniture moved 0.5 m (passable)": {
+    "v0.6 (step 6)": {
+     "runs": 20,
+     "mission_success": 0.85,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 85.96177594995198
+    },
+    "v0.7 (self-calibrating)": {
+     "runs": 20,
+     "mission_success": 0.75,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 80.10242598161184
+    },
+    "v0.7 from uncalibrated odometry": {
+     "runs": 20,
+     "mission_success": 0.95,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 80.00288059512435
+    }
+   },
+   "Blocked waypoint (bin 12 cm from n5)": {
+    "v0.6 (step 6)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 353.85939625614594
+    },
+    "v0.7 (self-calibrating)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 354.1710231878504
+    },
+    "v0.7 from uncalibrated odometry": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 355.2319332622318
+    }
+   },
+   "All step-5 stresses, furniture passable": {
+    "v0.6 (step 6)": {
+     "runs": 20,
+     "mission_success": 0.8,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 77.72465489976236
+    },
+    "v0.7 (self-calibrating)": {
+     "runs": 20,
+     "mission_success": 0.75,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 75.21519253614399
+    },
+    "v0.7 from uncalibrated odometry": {
+     "runs": 20,
+     "mission_success": 0.75,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 83.51113991027744
+    }
+   },
+   "Unseen wheels only": {
+    "v0.6 (step 6)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 93.08026776082508
+    },
+    "v0.7 (self-calibrating)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 95.53430900654422
+    },
+    "v0.7 from uncalibrated odometry": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 97.8445340844078
+    }
+   }
+  }
+ },
+ "held_out_runs": [
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319
+ ]
+}

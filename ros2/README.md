@@ -17,16 +17,20 @@
 
 ## Before driving a real robot
 
-1. **Calibrate odometry on your floor.** Log calibration drives with ground truth
-   (motion capture or a surveyed track), then refit with
-   `wayfinder/ml/odometry_learning.py` and save to `models/odometry_<floor>.npz`.
+1. **No odometry calibration lab needed (step 7).** The bridge runs
+   `WAYFINDER_V7_RAW`, which starts from raw encoder odometry and learns the wheel
+   errors itself while driving, using MCL against your map. In simulation this
+   matched the lab-calibrated stack (93% vs 93% of held-out missions). If you do have
+   motion capture, `wayfinder/ml/odometry_learning.py` can still fit a lab model.
 2. **Map your room.** MCL and the person-vs-furniture test need walls and furniture as
    segments / circles: replace `report_map()` in the node.
 3. **Fine-tune the CNN on real camera frames** of your target. It was trained only on
    rendered 64x48 frames.
-4. **The bridge runs the step-6 stack** (`WAYFINDER_V6` in `wayfinder/mission.py`): the
-   swept-path safety envelope, safe give-up on blocked waypoints, map maintenance and
-   robust MCL.
+4. **The bridge runs the step-7 stack** (`WAYFINDER_V7_RAW` in `wayfinder/mission.py`):
+   step 6's swept-path safety envelope, safe give-up on blocked waypoints, map
+   maintenance and robust MCL, plus self-calibration from raw odometry. Watch the
+   learned parameters (`controller.calib.params`): the scrub term should settle near a
+   small negative number within a few minutes of driving.
 5. Start slowly, with the e-stop in reach. RosAria stops the robot if `cmd_vel` goes
    quiet for 600 ms, so a crashed node stops the robot.
 

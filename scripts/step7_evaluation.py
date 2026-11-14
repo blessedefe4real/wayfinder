@@ -94,10 +94,13 @@ def figure(out):
     ax.set_xlim(0, 135); ax.set_xticks(range(0, 101, 20)); ax.grid(axis="y", visible=False)
     ax.set_xlabel("missions completed, % of 20 held-out runs (300-319)")
     ax.set_title("Step 7: self-calibration on held-out runs")
-    ax.legend(loc="lower right", fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=8.5)
     fig.tight_layout()
     fig.savefig("results/step7_evaluation.png", dpi=150)
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot-only" in sys.argv:
+        figure(json.load(open("results/step7_evaluation.json"))["summary"])
+    else:
+        main()

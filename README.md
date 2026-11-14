@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 79 tests: eqs (1)-(11), report tables, simulator, steps 2-6
+pytest                                    # 85 tests: eqs (1)-(11), report tables, simulator, steps 2-7
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -38,6 +38,8 @@ python scripts/step4_tracking.py          # step 4: detection + closed-loop trac
 python scripts/step5_mission.py           # step 5: full mission, ablations, stress test (~8 min)
 python scripts/step6_evaluation.py        # step 6: 400 missions on held-out runs (~65 min, resumable)
 python scripts/step6_map_figure.py 200    # step 6: what map maintenance did in one run
+python scripts/step7_evaluation.py        # step 7: 300 missions on held-out runs (~50 min, resumable)
+python scripts/step7_calibration.py       # step 7: did the robot learn its wheels? (~15 min)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -346,6 +348,68 @@ Step 5's stress test left two gaps: **no obstacle avoidance on the last 0.4 m to
   - The guard assumes the robot can always spin on the spot, which is true for the round P3-DX, not for a rectangular robot.
   - All of this is still simulation.
 
+## Step 7: the robot calibrates itself ✅
+
+**The problem.** Since step 3 the motion model has come from *calibration drives with ground truth*: on a real robot that means a motion-capture lab, and the calibration goes stale as soon as the floor, tyres or load change. Step 6's robust MCL only *tolerates* wheel errors it wasn't calibrated for.
+
+**The idea: self-supervised learning.** The robot already knows where it is from sonar and the map (MCL). Every 3 s, when localisation is confident, it compares how far the encoders say it moved and turned with what MCL says actually happened, and updates a small correction model on top of whatever motion model it started with (`wayfinder/ml/online_calibration.py`). Every term is a physical error, so the learned values can be checked against the truth:
+
+$$\Delta\theta = k_\omega\,\Delta\theta_{enc} + k_s\,\Delta\theta_{enc}\,|\omega| + k_b\,\Delta x_{enc}, \qquad \Delta x = k_v\,\Delta x_{enc}$$
+
+- **turn scale** $k_\omega$;
+- **turn-rate scrub** $k_s$ (equals −scrub coefficient in the simulator);
+- **heading drift from unequal wheel sizes** $k_b$, in rad per mm;
+- **forward scale** $k_v$.
+
+They're estimated by a Kalman filter over the parameters: recursive least squares with a prior and slow forgetting, so a changing floor is tracked.
+
+**How it was developed (tuning runs 100-109), including what went wrong:**
+- The first mission tests showed self-calibration **hurting** (moved furniture 80% → 50%). A unit test with a *perfect teacher* (true poses instead of MCL) then exposed a real bug. A 3 s window can turn more than 180°, and comparing *wrapped* heading changes turned a large turn into a small one the other way. With the fix and a perfect teacher, it recovers the simulator's physics almost exactly (scrub −0.0347 vs true −0.035; drift −1.70×10⁻⁵ vs −1.82×10⁻⁵).
+- **Self-supervision is only as good as its teacher.** When furniture has moved, MCL's pose is biased by the stale map, and learning from it corrupts odometry. v0.7 therefore learns only from windows where the sonar **agrees with the map** (≥ 80% of informative beams within tolerance).
+- "Adaptive noise" (shrinking MCL's extra motion noise as calibration converges) was tried and **dropped**: it gives up the robustness margin step 6 showed is needed.
+
+The design was frozen (commit `97fefd2`) before evaluation on **new held-out runs 300-319**.
+
+### Did it learn the wheels? Held-out runs 300-309
+
+One hard mission with self-calibration on (no ground truth anywhere). Then a *different* 13 m drive with the same wheels, dead-reckoned with no sonar and no map:
+
+![calibration](results/step7_calibration.png)
+
+| Motion model (median end error, 10 runs) | Wheels as calibrated | **Unseen wheels** (2.4× the scale error, 1.75× the scrub) |
+|---|---|---|
+| Raw odometry | 605 mm | 450 mm |
+| Lab-calibrated (steps 3-6) | 113 mm | **948 mm**: a stale calibration is worse than none |
+| **Self-calibrated from raw odometry** | 107 mm | **74 mm** |
+| Self-calibrated from the lab model | 77 mm | 132 mm |
+
+Learned from raw odometry in one mission, against the true physics:
+
+| Parameter | Wheels as calibrated: learned / true | Unseen wheels: learned / true |
+|---|---|---|
+| scrub $k_s$ | −0.019 ± 0.004 / −0.020 | −0.037 ± 0.003 / −0.035 |
+| wheel-size drift $k_b$ (rad/mm) | 8.8 ± 2 × 10⁻⁶ / 7.6 × 10⁻⁶ | −1.6 ± 0.2 × 10⁻⁵ / −1.8 × 10⁻⁵ |
+
+### Does it help the mission? Held-out runs 300-319, 300 missions, no collisions
+
+![step 7](results/step7_evaluation.png)
+
+| Stack | Hard | Moved furniture | Blocked waypoint | All stresses | Unseen wheels | **Pooled (95% CI)** |
+|---|---|---|---|---|---|---|
+| v0.6 (lab-calibrated) | 100% | 85% | 100% | 80% | 100% | **93%** (86-97%) |
+| v0.7 (lab + self-calibration) | 100% | 75% | 100% | 75% | 100% | **90%** (82-95%) |
+| **v0.7 from uncalibrated odometry** | 95% | 95% | 100% | 75% | 100% | **93%** (86-97%) |
+
+**What this shows, honestly:**
+- **The robot genuinely learns its own wheels**, without ground truth, from one mission. On a new drive, dead reckoning is 6× better than raw odometry (74 vs 450 mm), and the learned scrub and wheel-size drift match the true values.
+- **Lab calibration goes stale; self-calibration doesn't.** When the wheels change, the lab model becomes *worse than raw odometry* (948 mm), while self-calibration adapts.
+- **Mission success doesn't measurably change.** The three stacks are statistically indistinguishable (Fisher p = 0.6-1.0). Step 6's robust MCL already hides wheel errors well enough that they aren't what limits the mission, so I don't claim a success-rate gain.
+- **The practical win: no lab needed.** Starting from **raw, uncalibrated odometry**, v0.7 matches the lab-calibrated stack (93% vs 93%). On a real P3-DX this removes the hardest setup step (motion capture), so the ROS 2 bridge now runs this stack by default.
+- **Limits:**
+  - It needs a reasonably correct map to learn from (that's the gate).
+  - It learns about 30 windows per mission, so the first minutes run on the starting model.
+  - The correction model only has the four physical terms above; anything else, such as a sticking wheel, isn't modelled.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -357,7 +421,8 @@ Step 5's stress test left two gaps: **no obstacle avoidance on the last 0.4 m to
 | 4 ✅ | **Seeing the target**: rendered camera, NumPy CNN detector, Kalman bearing tracker with gating | Tracking "hampered by sensor and recognition limits": hard-condition success 10% → 100% |
 | 5 ✅ | **Integration**: one hardware-agnostic mission controller with every step plugged in, ablations, stress test, ROS 2 bridge (untested on hardware) | Hard mission: report stack 0% → Wayfinder 100% |
 | 6 ✅ | **Safety and an up-to-date map**: swept-path safety envelope, safe give-up on blocked waypoints, sonar evidence-grid map maintenance, robust (augmented) MCL | Held-out: blocked waypoint 0% → 100%, moved furniture 30% → 85%, all stresses 10% → 85%; 49 collisions → 0 |
-| next | **Online self-calibration** of the motion model (learn wheel errors while driving, instead of only tolerating them); **full SLAM** (map from scratch, not just maintenance); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | Robust MCL trades 10 points on moved furniture for robustness; a map is still needed to start |
+| 7 ✅ | **Self-calibration**: the motion model is learned online, self-supervised by MCL; no ground truth or lab needed | Lab calibration goes stale (948 mm when wheels change) → 74 mm; uncalibrated start matches lab-calibrated (93% vs 93%) |
+| next | **Full SLAM** (build the map from scratch, so neither a map nor a lab is needed); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | A map is still needed to start (and to calibrate against) |
 
 ## Layout
 
@@ -367,7 +432,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             79 tests: report equations and tables, simulator, steps 2-6 (incl. gradient checks)
+tests/             85 tests: report equations and tables, simulator, steps 2-7 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)
