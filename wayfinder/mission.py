@@ -68,10 +68,12 @@ WAYFINDER_GUARD = StackConfig(name="v0.6: safety guard only", final_guard=True)
 WAYFINDER_MAP = StackConfig(name="v0.6: guard + map maintenance", final_guard=True, map_maintenance=True)
 WAYFINDER_V6 = StackConfig(name="Wayfinder v0.6 (guard + map + robust MCL)", final_guard=True,
                            map_maintenance=True, robust_mcl=True)
+# step 7 (design frozen after tuning runs 100-109): learn only while the sonar agrees
+# with the map; adaptive noise was tried and dropped (it gives up step 6's robustness)
 WAYFINDER_V7 = StackConfig(name="Wayfinder v0.7 (+ self-calibration)", final_guard=True, map_maintenance=True,
-                           robust_mcl=True, online_calibration="lab", adaptive_noise=True)
+                           robust_mcl=True, online_calibration="lab", calib_map_gate=True)
 WAYFINDER_V7_RAW = StackConfig(name="v0.7 from uncalibrated odometry", final_guard=True, map_maintenance=True,
-                               robust_mcl=True, online_calibration="raw", adaptive_noise=True)
+                               robust_mcl=True, online_calibration="raw", calib_map_gate=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
