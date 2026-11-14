@@ -1,0 +1,1288 @@
+{
+ "summary": {
+  "Report conditions": {
+   "Report stack": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 415.9794420242104,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 206.68
+   },
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.48504408639153,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 138.23999999999998
+   }
+  },
+  "Hard mission": {
+   "Report stack": {
+    "route_completed": 0.0,
+    "true_error_at_n5_mean_mm": null,
+    "mission_success": 0.0,
+    "collisions": 0,
+    "mission_time_mean_s": null
+   },
+   "Wayfinder without MCL": {
+    "route_completed": 0.0,
+    "true_error_at_n5_mean_mm": null,
+    "mission_success": 0.0,
+    "collisions": 10,
+    "mission_time_mean_s": null
+   },
+   "Wayfinder without learned navigation": {
+    "route_completed": 0.0,
+    "true_error_at_n5_mean_mm": null,
+    "mission_success": 0.0,
+    "collisions": 0,
+    "mission_time_mean_s": null
+   },
+   "Wayfinder without CNN": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.39188202048686,
+    "mission_success": 0.3,
+    "collisions": 1,
+    "mission_time_mean_s": 250.16666666666666
+   },
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.39188202048686,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 196.22
+   }
+  },
+  "Stress: Camera: 66 deg lens, mounted 4 deg off": {
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.39188202048686,
+    "mission_success": 0.9,
+    "collisions": 0,
+    "mission_time_mean_s": 172.3
+   }
+  },
+  "Stress: Sonar: 3x noise, 5% dropouts": {
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.63015615534529,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 173.21
+   }
+  },
+  "Stress: Wheels: new scale errors, 1.75x scrub": {
+   "Wayfinder (all steps)": {
+    "route_completed": 0.9,
+    "true_error_at_n5_mean_mm": 111.14572933619874,
+    "mission_success": 0.8,
+    "collisions": 1,
+    "mission_time_mean_s": 190.875
+   }
+  },
+  "Stress: Light: 1.6x harsher than training": {
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.39188202048686,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 185.20999999999998
+   }
+  },
+  "Stress: Map out of date: furniture moved 0.5 m": {
+   "Wayfinder (all steps)": {
+    "route_completed": 0.7,
+    "true_error_at_n5_mean_mm": 106.98162108598879,
+    "mission_success": 0.2,
+    "collisions": 4,
+    "mission_time_mean_s": 266.7
+   }
+  },
+  "Stress: All of the above": {
+   "Wayfinder (all steps)": {
+    "route_completed": 0.4,
+    "true_error_at_n5_mean_mm": 1338.667533466788,
+    "mission_success": 0.2,
+    "collisions": 8,
+    "mission_time_mean_s": 185.7
+   }
+  },
+  "Stress: None (hard mission as tested)": {
+   "Wayfinder (all steps)": {
+    "route_completed": 1.0,
+    "true_error_at_n5_mean_mm": 96.39188202048686,
+    "mission_success": 1.0,
+    "collisions": 0,
+    "mission_time_mean_s": 196.22
+   }
+  }
+ },
+ "runs": {
+  "Report conditions": {
+   "Report stack": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 403.3934627512253,
+     "success": true,
+     "collided": false,
+     "time_s": 206.5,
+     "track_time_s": 67.40000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 432.86604784293064,
+     "success": true,
+     "collided": false,
+     "time_s": 206.3,
+     "track_time_s": 67.30000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 435.1547193071146,
+     "success": true,
+     "collided": false,
+     "time_s": 206.7,
+     "track_time_s": 67.40000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 536.7854813411508,
+     "success": true,
+     "collided": false,
+     "time_s": 207.3,
+     "track_time_s": 68.00000000000364
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 471.1339384706848,
+     "success": true,
+     "collided": false,
+     "time_s": 206.5,
+     "track_time_s": 67.20000000000363
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 420.28218959411834,
+     "success": true,
+     "collided": false,
+     "time_s": 206.7,
+     "track_time_s": 67.40000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 390.8642478462276,
+     "success": true,
+     "collided": false,
+     "time_s": 206.5,
+     "track_time_s": 67.10000000000363
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 267.56649488139925,
+     "success": true,
+     "collided": false,
+     "time_s": 206.5,
+     "track_time_s": 67.30000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 397.14955491413554,
+     "success": true,
+     "collided": false,
+     "time_s": 206.7,
+     "track_time_s": 67.30000000000362
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 404.5982832931169,
+     "success": true,
+     "collided": false,
+     "time_s": 207.1,
+     "track_time_s": 67.70000000000363
+    }
+   ],
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.15429164062296,
+     "success": true,
+     "collided": false,
+     "time_s": 138.9,
+     "track_time_s": 67.99999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.08284881076341,
+     "success": true,
+     "collided": false,
+     "time_s": 138.0,
+     "track_time_s": 67.39999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 101.44092069127706,
+     "success": true,
+     "collided": false,
+     "time_s": 138.2,
+     "track_time_s": 67.59999999999972
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 95.35325108239593,
+     "success": true,
+     "collided": false,
+     "time_s": 138.0,
+     "track_time_s": 67.29999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 90.3965691701868,
+     "success": true,
+     "collided": false,
+     "time_s": 137.9,
+     "track_time_s": 67.39999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 93.69355300503587,
+     "success": true,
+     "collided": false,
+     "time_s": 138.9,
+     "track_time_s": 68.09999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 93.69181014941572,
+     "success": true,
+     "collided": false,
+     "time_s": 138.2,
+     "track_time_s": 67.49999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 92.73173769951403,
+     "success": true,
+     "collided": false,
+     "time_s": 137.9,
+     "track_time_s": 67.29999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.66945219293868,
+     "success": true,
+     "collided": false,
+     "time_s": 137.8,
+     "track_time_s": 67.39999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 94.63600642176488,
+     "success": true,
+     "collided": false,
+     "time_s": 138.6,
+     "track_time_s": 67.89999999999974
+    }
+   ]
+  },
+  "Hard mission": {
+   "Report stack": [
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    }
+   ],
+   "Wayfinder without MCL": [
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 182.7,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 460.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 167.1,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 81.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 92.2,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 352.9,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 173.5,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 258.8,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 162.2,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 90.1,
+     "track_time_s": null
+    }
+   ],
+   "Wayfinder without learned navigation": [
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": null
+    }
+   ],
+   "Wayfinder without CNN": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.53504435486472,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 428.7999999999998
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.19390378799586,
+     "success": true,
+     "collided": false,
+     "time_s": 266.4,
+     "track_time_s": 195.29999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.65605638586847,
+     "success": true,
+     "collided": false,
+     "time_s": 337.9,
+     "track_time_s": 267.1999999999997
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.0026732618982,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 429.2999999999997
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.2005051977946,
+     "success": true,
+     "collided": false,
+     "time_s": 146.2,
+     "track_time_s": 74.89999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 85.47953949517348,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 429.2999999999997
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.28418379095787,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 428.89999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.6601459110737,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 429.09999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.43578785847176,
+     "success": false,
+     "collided": true,
+     "time_s": 239.5,
+     "track_time_s": 168.59999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.47098016076995,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 428.9999999999998
+    }
+   ],
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.53504435486472,
+     "success": true,
+     "collided": false,
+     "time_s": 192.9,
+     "track_time_s": 121.69999999999978
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.19390378799586,
+     "success": true,
+     "collided": false,
+     "time_s": 158.9,
+     "track_time_s": 87.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.65605638586847,
+     "success": true,
+     "collided": false,
+     "time_s": 261.1,
+     "track_time_s": 190.39999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.0026732618982,
+     "success": true,
+     "collided": false,
+     "time_s": 138.6,
+     "track_time_s": 67.89999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.2005051977946,
+     "success": true,
+     "collided": false,
+     "time_s": 159.1,
+     "track_time_s": 87.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 85.47953949517348,
+     "success": true,
+     "collided": false,
+     "time_s": 222.9,
+     "track_time_s": 152.19999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.28418379095787,
+     "success": true,
+     "collided": false,
+     "time_s": 139.0,
+     "track_time_s": 67.89999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.6601459110737,
+     "success": true,
+     "collided": false,
+     "time_s": 235.2,
+     "track_time_s": 164.29999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.43578785847176,
+     "success": true,
+     "collided": false,
+     "time_s": 237.1,
+     "track_time_s": 166.19999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.47098016076995,
+     "success": true,
+     "collided": false,
+     "time_s": 217.4,
+     "track_time_s": 146.39999999999975
+    }
+   ]
+  },
+  "Stress: Camera: 66 deg lens, mounted 4 deg off": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.53504435486472,
+     "success": true,
+     "collided": false,
+     "time_s": 173.7,
+     "track_time_s": 102.49999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.19390378799586,
+     "success": true,
+     "collided": false,
+     "time_s": 161.3,
+     "track_time_s": 90.19999999999978
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.65605638586847,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 429.2999999999997
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.0026732618982,
+     "success": true,
+     "collided": false,
+     "time_s": 179.8,
+     "track_time_s": 109.09999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.2005051977946,
+     "success": true,
+     "collided": false,
+     "time_s": 159.5,
+     "track_time_s": 88.19999999999978
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 85.47953949517348,
+     "success": true,
+     "collided": false,
+     "time_s": 160.7,
+     "track_time_s": 89.99999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.28418379095787,
+     "success": true,
+     "collided": false,
+     "time_s": 161.4,
+     "track_time_s": 90.29999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.6601459110737,
+     "success": true,
+     "collided": false,
+     "time_s": 219.9,
+     "track_time_s": 148.99999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.43578785847176,
+     "success": true,
+     "collided": false,
+     "time_s": 160.0,
+     "track_time_s": 89.09999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.47098016076995,
+     "success": true,
+     "collided": false,
+     "time_s": 174.4,
+     "track_time_s": 103.39999999999976
+    }
+   ]
+  },
+  "Stress: Sonar: 3x noise, 5% dropouts": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.93937345625955,
+     "success": true,
+     "collided": false,
+     "time_s": 187.0,
+     "track_time_s": 115.99999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.30901374755182,
+     "success": true,
+     "collided": false,
+     "time_s": 175.1,
+     "track_time_s": 103.59999999999978
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 99.3317408994021,
+     "success": true,
+     "collided": false,
+     "time_s": 160.8,
+     "track_time_s": 89.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.12320550246191,
+     "success": true,
+     "collided": false,
+     "time_s": 190.2,
+     "track_time_s": 119.29999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 93.57383417196856,
+     "success": true,
+     "collided": false,
+     "time_s": 157.6,
+     "track_time_s": 86.89999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 94.30646663507005,
+     "success": true,
+     "collided": false,
+     "time_s": 172.4,
+     "track_time_s": 101.69999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.1190586765157,
+     "success": true,
+     "collided": false,
+     "time_s": 184.3,
+     "track_time_s": 112.89999999999979
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.83598811097521,
+     "success": true,
+     "collided": false,
+     "time_s": 189.4,
+     "track_time_s": 118.49999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 93.62475474007941,
+     "success": true,
+     "collided": false,
+     "time_s": 177.0,
+     "track_time_s": 106.09999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.13812561316843,
+     "success": true,
+     "collided": false,
+     "time_s": 138.3,
+     "track_time_s": 67.39999999999976
+    }
+   ]
+  },
+  "Stress: Wheels: new scale errors, 1.75x scrub": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 93.94615270955319,
+     "success": true,
+     "collided": false,
+     "time_s": 207.0,
+     "track_time_s": 135.0999999999998
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 107.51783314970886,
+     "success": true,
+     "collided": false,
+     "time_s": 225.5,
+     "track_time_s": 153.99999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 94.57419704917193,
+     "success": true,
+     "collided": false,
+     "time_s": 211.0,
+     "track_time_s": 139.49999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 83.46556399171179,
+     "success": true,
+     "collided": false,
+     "time_s": 139.5,
+     "track_time_s": 67.19999999999983
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 77.72703907947142,
+     "success": true,
+     "collided": false,
+     "time_s": 161.5,
+     "track_time_s": 89.29999999999983
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 144.92086118513112,
+     "success": true,
+     "collided": false,
+     "time_s": 223.1,
+     "track_time_s": 150.69999999999982
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 78.92066453250469,
+     "success": true,
+     "collided": false,
+     "time_s": 212.8,
+     "track_time_s": 140.79999999999984
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 227.07561838090444,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 9.999999999957083
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 120.6,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 92.16363394763128,
+     "success": true,
+     "collided": false,
+     "time_s": 146.6,
+     "track_time_s": 74.6999999999998
+    }
+   ]
+  },
+  "Stress: Light: 1.6x harsher than training": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.53504435486472,
+     "success": true,
+     "collided": false,
+     "time_s": 260.8,
+     "track_time_s": 189.5999999999998
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.19390378799586,
+     "success": true,
+     "collided": false,
+     "time_s": 138.2,
+     "track_time_s": 67.09999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.65605638586847,
+     "success": true,
+     "collided": false,
+     "time_s": 261.8,
+     "track_time_s": 191.09999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.0026732618982,
+     "success": true,
+     "collided": false,
+     "time_s": 145.0,
+     "track_time_s": 74.29999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.2005051977946,
+     "success": true,
+     "collided": false,
+     "time_s": 159.8,
+     "track_time_s": 88.49999999999979
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 85.47953949517348,
+     "success": true,
+     "collided": false,
+     "time_s": 220.5,
+     "track_time_s": 149.79999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.28418379095787,
+     "success": true,
+     "collided": false,
+     "time_s": 165.9,
+     "track_time_s": 94.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.6601459110737,
+     "success": true,
+     "collided": false,
+     "time_s": 138.6,
+     "track_time_s": 67.69999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.43578785847176,
+     "success": true,
+     "collided": false,
+     "time_s": 144.5,
+     "track_time_s": 73.59999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.47098016076995,
+     "success": true,
+     "collided": false,
+     "time_s": 217.0,
+     "track_time_s": 145.99999999999977
+    }
+   ]
+  },
+  "Stress: Map out of date: furniture moved 0.5 m": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 108.84717986945793,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 431.0999999999996
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 96.98378001267898,
+     "success": true,
+     "collided": false,
+     "time_s": 171.6,
+     "track_time_s": 101.5999999999997
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 81.1,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 81.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 129.6761059628625,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 429.09999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 123.16179786098935,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 430.29999999999967
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 86.76972121933339,
+     "success": true,
+     "collided": false,
+     "time_s": 361.8,
+     "track_time_s": 292.5999999999997
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 81.1,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 92.14300889999048,
+     "success": false,
+     "collided": true,
+     "time_s": 139.7,
+     "track_time_s": 69.19999999999972
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 111.28975377660907,
+     "success": false,
+     "collided": false,
+     "time_s": 500.0,
+     "track_time_s": 430.99999999999966
+    }
+   ]
+  },
+  "Stress: All of the above": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 88.4,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 92.5,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 1226.4295835064,
+     "success": false,
+     "collided": true,
+     "time_s": 181.7,
+     "track_time_s": 108.49999999999987
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 79.8,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 86.4,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 1916.2398780324547,
+     "success": true,
+     "collided": false,
+     "time_s": 175.7,
+     "track_time_s": 98.20000000000012
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 1280.923306182233,
+     "success": true,
+     "collided": false,
+     "time_s": 195.7,
+     "track_time_s": 112.10000000000046
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 78.0,
+     "track_time_s": null
+    },
+    {
+     "route_done": false,
+     "true_error_at_n5_mm": null,
+     "success": false,
+     "collided": true,
+     "time_s": 98.9,
+     "track_time_s": null
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 931.0773661460648,
+     "success": false,
+     "collided": true,
+     "time_s": 162.2,
+     "track_time_s": 86.10000000000004
+    }
+   ]
+  },
+  "Stress: None (hard mission as tested)": {
+   "Wayfinder (all steps)": [
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 102.53504435486472,
+     "success": true,
+     "collided": false,
+     "time_s": 192.9,
+     "track_time_s": 121.69999999999978
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 98.19390378799586,
+     "success": true,
+     "collided": false,
+     "time_s": 158.9,
+     "track_time_s": 87.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 103.65605638586847,
+     "success": true,
+     "collided": false,
+     "time_s": 261.1,
+     "track_time_s": 190.39999999999975
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 88.0026732618982,
+     "success": true,
+     "collided": false,
+     "time_s": 138.6,
+     "track_time_s": 67.89999999999974
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 89.2005051977946,
+     "success": true,
+     "collided": false,
+     "time_s": 159.1,
+     "track_time_s": 87.79999999999977
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 85.47953949517348,
+     "success": true,
+     "collided": false,
+     "time_s": 222.9,
+     "track_time_s": 152.19999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 104.28418379095787,
+     "success": true,
+     "collided": false,
+     "time_s": 139.0,
+     "track_time_s": 67.89999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.6601459110737,
+     "success": true,
+     "collided": false,
+     "time_s": 235.2,
+     "track_time_s": 164.29999999999973
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.43578785847176,
+     "success": true,
+     "collided": false,
+     "time_s": 237.1,
+     "track_time_s": 166.19999999999976
+    },
+    {
+     "route_done": true,
+     "true_error_at_n5_mm": 97.47098016076995,
+     "success": true,
+     "collided": false,
+     "time_s": 217.4,
+     "track_time_s": 146.39999999999975
+    }
+   ]
+  }
+ }
+}

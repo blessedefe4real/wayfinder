@@ -1,0 +1,35 @@
+# Wayfinder on a real Pioneer P3-DX (ROS 2)
+
+`wayfinder_bridge.py` runs the step-5 `MissionController` on a robot through ROS 2.
+
+> **Status: untested on hardware.** It was written against RosAria / ros2aria topic
+> conventions without access to ROS 2 or a robot. The conversions it uses
+> (`wayfinder/ros_conversions.py`) are unit-tested; the node itself is not.
+
+## Topics (parameters, with defaults)
+
+| Parameter | Default | Type | Used for |
+|---|---|---|---|
+| `sonar_topic` | `/sonar_pointcloud2` | sensor_msgs/PointCloud2 | 8 front sonar ranges (binned by beam angle) |
+| `odom_topic` | `/pose` | nav_msgs/Odometry | wheel speeds from the twist (motion model input) |
+| `image_topic` | `/camera/image_raw` | sensor_msgs/Image (rgb8/bgr8) | CNN target detection (resized to 64x48) |
+| `cmd_topic` | `/cmd_vel` | geometry_msgs/Twist | wheel speeds -> linear.x, angular.z |
+
+## Before driving a real robot
+
+1. **Calibrate odometry on your floor.** Log calibration drives with ground truth
+   (motion capture or a surveyed track), then refit with
+   `wayfinder/ml/odometry_learning.py` and save to `models/odometry_<floor>.npz`.
+2. **Map your room.** MCL and the person-vs-furniture test need walls and furniture as
+   segments / circles: replace `report_map()` in the node.
+3. **Fine-tune the CNN on real camera frames** of your target. It was trained only on
+   rendered 64x48 frames.
+4. **Mind the known gap:** the final 0.4 m to each waypoint has no obstacle avoidance
+   (see the step-5 stress test in the main README).
+5. Start slowly, with the e-stop in reach. RosAria stops the robot if `cmd_vel` goes
+   quiet for 600 ms, so a crashed node stops the robot.
+
+```bash
+pip install -e /path/to/wayfinder     # needs numpy only
+python3 ros2/wayfinder_bridge.py --ros-args -p image_topic:=/your/camera/image_raw
+```

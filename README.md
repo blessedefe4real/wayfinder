@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 58 tests: eqs (1)-(11), report tables, simulator, steps 2-4
+pytest                                    # 68 tests: eqs (1)-(11), report tables, simulator, steps 2-5
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -35,6 +35,7 @@ python scripts/benchmark_navigation.py    # 5 controllers x 200 unseen rooms    
 python scripts/step3_localisation.py      # step 3: learn odometry, MCL, route tests (~1 min)
 python scripts/train_target_cnn.py        # step 4: render 22k frames, train the CNN (~12 min)
 python scripts/step4_tracking.py          # step 4: detection + closed-loop tracking (~3 min)
+python scripts/step5_mission.py           # step 5: full mission, ablations, stress test (~8 min)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -228,6 +229,75 @@ No controller collided in any run.
 - **The Kalman controller fixes a control flaw that has nothing to do with vision.** CNN + eq. 5's four failures on the report route weren't detection errors. With the person in the centre third, eq. (5) never makes small corrections; it drifts beside a red bin, and eq. (4)'s "stop if anything is in front" sees the bin and stops the robot for good, 1.3 m short of the person. Proportional steering turns the bin out of the front sonars and carries on.
 - **Caveats.** The frames are rendered, not real camera images: the CNN would need fine-tuning on real frames (sim-to-real, step 5). Neither tracking controller has an avoidance layer (true of the report's tracking phase too), and the Kalman controller passes within about 5 cm of a bin on the report route. Pairing tracking with step 2's safe navigation is the obvious next join.
 
+## Step 5: the whole mission, all together ✅
+
+Steps 1-4 each fixed one weakness in isolation. Step 5 runs **the report's whole mission in one go**: from the origin through n1…n5 by waypoints, then follow the person to n6 and stop in front of them. **Every component is plugged in at once**, and the stack is then put through conditions none of its learned parts ever saw.
+
+**Architecture.** A controller only ever receives an `Observation` (8 sonar ranges, wheel-encoder speeds, a camera frame) and returns two wheel speeds (`wayfinder/interface.py`). The simulator (`SimRobot`) and the ROS 2 bridge both implement that interface, so the same `MissionController` (`wayfinder/mission.py`) runs on either. Each component is a switch:
+
+| Component | Report stack | Wayfinder |
+|---|---|---|
+| Localisation | raw odometry | MCL + learned odometry (step 3) |
+| Navigation | subsumption (eqs. 1-3, 6-8) | v2 learned policy with sonar memory (step 2), eqs. 1-3 for the last 0.4 m |
+| Target detection | colour threshold | CNN (step 4) |
+| Tracking | eq. 5 thirds | Kalman tracker, track confirmation and loss (step 4) |
+
+**What integration needed** (each found by diagnosing a failure on tuning runs 100-109; the test runs 0-9 weren't used for any choice):
+- **Track confirmation and loss.** One false CNN detection on a red bin, while searching, could lock the tracker onto the bin. A track now needs 5 consistent frames to start, and is dropped after 5 s without support.
+- **Telling the person from furniture.** The robot stops in front of the person when a sonar echo towards them is *closer than the map predicts*. Furniture is in the map; the person isn't. Without this test, a chair beside the person's path froze the robot (the eq. 4 deadlock again).
+- **Safety first.** When anything is within 350 mm of the body, the learned policy has full control until the robot is clear, even if the person briefly leaves the camera's view (the Kalman filter predicts where they went). Otherwise it steers only while the person stays within ±25° of straight ahead.
+- **Searching sensibly.** When the person is lost, go to where they were last heading (the furthest point along that bearing that the map says is free, given up after 8 s), then look around. Spinning on the spot failed whenever a bin hid the card from that exact spot.
+
+### Results: 10 test runs per row
+
+**Report conditions:** default floor, studio light, no look-alikes, no extra obstacles (the report's own setting). **Hard mission:** realistic floor (step 3), varied light and three red look-alike bins (step 4), plus two new obstacles, one blocking the n4 → n5 leg and one beside the person's path.
+
+![mission success](results/step5_mission_success.png)
+
+| Stack | Missions completed | True distance to n5 at arrival | Collisions | Mission time |
+|---|---|---|---|---|
+| *Report conditions* | | | | |
+| Report stack | 100% | 416 mm | 0 | 207 s |
+| **Wayfinder** | **100%** | **96 mm** | 0 | **138 s** |
+| *Hard mission* | | | | |
+| Report stack | 0% (stuck at the n4 → n5 obstacle) | n/a | 0 | n/a |
+| Wayfinder without MCL | 0% (lost) | n/a | 10 | n/a |
+| Wayfinder without learned navigation | 0% (stuck at the n4 → n5 obstacle) | n/a | 0 | n/a |
+| Wayfinder without the CNN | 30% | 96 mm | 1 | 250 s |
+| **Wayfinder (all steps)** | **100%** | **96 mm** | **0** | 196 s |
+
+![mission paths](results/step5_mission_paths.png)
+
+**What this shows, honestly:**
+- **In the report's own conditions both stacks complete every mission.** Wayfinder ends 4× closer to n5 (96 vs 416 mm) and finishes 1/3 faster.
+- **In the hard mission, every component is necessary; remove any one and the mission fails.**
+  - Without learned navigation, the robot is trapped by the obstacle on the n4 → n5 leg (step 1's avoid/go-to-goal deadlock).
+  - Without MCL, raw odometry drifts so far on the realistic floor (scrub grows with the learned policy's faster turns) that the robot never "arrives" at n5; it wanders until it brushes a bin.
+  - Without the CNN, the colour detector locks onto look-alike bins (30%).
+  - Only all of them together completes the mission: 10/10, no collisions, arriving 96 mm from n5. 96 mm is the y_d = 100 mm stop threshold, i.e. the robot's belief is correct.
+
+### Stress test: conditions none of the learned parts were trained or tuned on
+
+![stress test](results/step5_stress_test.png)
+
+| Change (hard mission, 10 runs each) | Missions completed | Notes |
+|---|---|---|
+| None | 100% | |
+| Camera: 66° lens instead of 60°, mounted 4° off | 90% | CNN never saw a different lens |
+| Sonar: 3× noise, 5% missed echoes | 100% | MCL and the policy shrug it off |
+| Wheels: different scale errors, 1.75× scrub | 80% | outside the calibrated motion model; 1 collision |
+| Light: 1.6× harsher than any training frame | 100% | |
+| **Map out of date: every movable item shifted 0.5 m** | **20%** | 4 collisions |
+| All of the above at once | 20% | 8 collisions; n5 error 1.3 m |
+
+- **Robust to sensor degradation:** sonar noise, harsher light and a mis-mounted camera barely matter.
+- **Fragile to an out-of-date map.** That's the price of relying on it: MCL localises against it, and "is that echo the person?" asks it. In two runs a bin moved to within 12 cm of the n5 waypoint, and the robot clipped it on the final approach.
+- **A design gap found by this test:** the final 0.4 m to each waypoint uses eqs. 1-3, which have **no obstacle avoidance**. I found it on the test runs, so it's reported rather than patched and re-scored. The fix is the first item in the next steps.
+
+### Running on a real P3-DX (ROS 2)
+
+`ros2/wayfinder_bridge.py` is an `rclpy` node that runs `MissionController` on a real robot: sonar point cloud, odometry and camera in; `cmd_vel` out; RosAria / ros2aria topic conventions. Its conversions (`wayfinder/ros_conversions.py`) are unit-tested. **The node itself is untested**, because no ROS 2 or robot was available. `ros2/README.md` lists what must be done first: calibrate odometry on your floor, map your room, and fine-tune the CNN on real frames.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -237,7 +307,8 @@ No controller collided in any run.
 | 2b | Follow-ups: rear-sonar / bumper sensor model, model-based shield that sweeps the robot's footprint through the sonar-memory map, critic trained on many more crash examples (or ensembles) | Remaining 2% flank and reverse contacts |
 | 3 ✅ | **Localisation**: learned odometry (linear calibration + NN residual) and Monte Carlo Localisation with sonar on the map | 35-60 cm drift → robot's belief correct to ~5 mm; the report's "wheel slippage and sensor noise" |
 | 4 ✅ | **Seeing the target**: rendered camera, NumPy CNN detector, Kalman bearing tracker with gating | Tracking "hampered by sensor and recognition limits": hard-condition success 10% → 100% |
-| 5 | **Sim-to-real + integration**: one controller combining steps 2-4 (track the person while avoiding obstacles, localised by MCL); domain randomisation and real-camera fine-tuning; PPO via Stable-Baselines3 on the same Gymnasium env; ROS 2 bridge to a real P3-DX | Results so far are simulation-only, and each step is tested on its own |
+| 5 ✅ | **Integration**: one hardware-agnostic mission controller with every step plugged in, ablations, stress test, ROS 2 bridge (untested on hardware) | Hard mission: report stack 0% → Wayfinder 100% |
+| next | **Final-approach safety** (keep avoidance in the last 0.4 m, give up safely on a blocked waypoint); **map maintenance** (detect moved furniture, update the map / SLAM); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | The step-5 stress test: out-of-date map 20%, unseen wheel errors 80%, unseen lens 90% |
 
 ## Layout
 
@@ -247,7 +318,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             58 tests: report equations and tables, simulator, steps 2-4 (incl. gradient checks)
+tests/             68 tests: report equations and tables, simulator, steps 2-5 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)

@@ -93,7 +93,7 @@ def figures(summary, paths):
             if s["collisions"]:
                 note += f", {s['collisions']} collision{'s' if s['collisions'] > 1 else ''}"
             ax.text(v + 2, b.get_y() + b.get_height() / 2, note, va="center", fontsize=8.5, color=INK)
-        ax.set_xlim(0, 175); ax.set_title(scen); ax.grid(axis="y", visible=False)
+        ax.set_xlim(0, 175); ax.set_xticks(range(0, 101, 20)); ax.set_title(scen); ax.grid(axis="y", visible=False)
         ax.set_xlabel("missions completed (route to n5, then stop in front of the person), %")
         ax.invert_yaxis()
     fig.tight_layout()
@@ -113,6 +113,8 @@ def figures(summary, paths):
             ax.text(v + xmax * 0.015, b.get_y() + b.get_height() / 2, fmt.format(v), va="center", fontsize=8.5,
                     color=INK)
         ax.set_xlim(0, xmax); ax.set_title(title); ax.grid(axis="y", visible=False)
+        if fmt.endswith("%"):
+            ax.set_xticks(range(0, 101, 20))
     axes[0].invert_yaxis()
     fig.suptitle("Wayfinder stress test: conditions none of its learned parts were trained or tuned on "
                  "(hard mission, 10 runs each)", fontsize=10)
@@ -144,4 +146,13 @@ def figures(summary, paths):
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot-only" in sys.argv:          # redraw figures from results/step5_mission.json
+        d = json.load(open("results/step5_mission.json"))
+        paths = {}
+        for scen in SCENARIOS:
+            for cfg in (REPORT_STACK, WAYFINDER):
+                r = run_mission(cfg, 0, **SCENARIOS[scen])
+                paths[(scen, cfg.name)] = (r.path, r.person_path)
+        figures(d["summary"], paths)
+    else:
+        main()
