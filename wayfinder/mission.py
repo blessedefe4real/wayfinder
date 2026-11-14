@@ -42,7 +42,8 @@ CLEAR_MM = 350.0
 SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
 SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
 BODY_R = 260.0
-BLOCKED_TICKS = 30        # held back this long on a final approach -> waypoint is blocked          # closer than this to anything (except the person) -> avoidance has priority
+BLOCKED_TICKS = 30        # held back this long on a final approach -> waypoint is blocked
+DETOUR_TICKS = 30         # after the envelope intervenes, the policy keeps control this long          # closer than this to anything (except the person) -> avoidance has priority
 
 
 @dataclass
@@ -54,14 +55,16 @@ class StackConfig:
     name: str = "Wayfinder"
     final_guard: bool = False        # step 6: safety envelope + final-approach give-up
     map_maintenance: bool = False    # step 6: evidence grid keeps the map up to date
+    robust_mcl: bool = False         # step 6: motion-proportional noise + augmented MCL
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
 
 REPORT_STACK = StackConfig("odometry", "subsumption", "colour", "thirds", "Report stack")
 WAYFINDER = StackConfig(name="Wayfinder (all steps)")              # v0.5, as published in step 5
 WAYFINDER_GUARD = StackConfig(name="v0.6: safety guard only", final_guard=True)
-WAYFINDER_V6 = StackConfig(name="Wayfinder v0.6 (guard + map maintenance)", final_guard=True,
-                           map_maintenance=True)
+WAYFINDER_MAP = StackConfig(name="v0.6: guard + map maintenance", final_guard=True, map_maintenance=True)
+WAYFINDER_V6 = StackConfig(name="Wayfinder v0.6 (guard + map + robust MCL)", final_guard=True,
+                           map_maintenance=True, robust_mcl=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -104,7 +107,9 @@ class MissionController:
         # localisation (step 3)
         if cfg.localisation == "mcl":
             _, learned, noise = load_models(odometry_models)
-            self.est = MCL(learned, world_map, np.maximum(1.5 * noise["learned"], [1.0, 1.0, 0.002]), seed=seed)
+            extra = dict(rot_noise=0.05, trans_noise=0.02, augment=True) if cfg.robust_mcl else {}
+            self.est = MCL(learned, world_map, np.maximum(1.5 * noise["learned"], [1.0, 1.0, 0.002]), seed=seed,
+                           **extra)
         else:
             self.est = OdometryEstimator(RawOdometry())
         # navigation (step 2)
@@ -135,7 +140,7 @@ class MissionController:
             self.arb.reset()
         self.arrival_estimate = None
         self.last_bearing, self.search_goal = None, None
-        self.held, self.blocked_nodes, self.envelope_stops = 0, [], 0
+        self.held, self.blocked_nodes, self.envelope_stops, self.detour = 0, [], 0, 0
 
     @property
     def pose(self) -> Pose:
@@ -165,9 +170,13 @@ class MissionController:
         v = 0.5 * (cmd[0] + cmd[1])
         if v <= 0:
             return cmd
-        if self._path_blocked(pose):
+        blocked, side = self._path_blocked(pose, side=True)
+        if blocked:
             self.envelope_stops += 1
-            return np.asarray(cmd, float) - v
+            self.detour = DETOUR_TICKS          # let the policy finish getting round it
+            # spin on the spot away from the side the obstacle is on
+            turn = -side if side else 1.0
+            return np.array([-turn * 100.0, turn * 100.0])
         return cmd
 
     # ------------------------------------------------------------------ phase 1
@@ -190,17 +199,20 @@ class MissionController:
             return np.zeros(2), self.held >= BLOCKED_TICKS
         return task, False
 
-    def _path_blocked(self, pose) -> bool:
+    def _path_blocked(self, pose, side=False):
         """Swept-path check: would driving straight ahead for SWEEP_AHEAD_MM bring the
         round body within SWEEP_MARGIN_MM of any echo remembered in the last 2 s?
-        Obstacles beside or behind the robot do not count."""
+        Obstacles beside or behind the robot do not count. With side=True also return
+        which side the blocking echoes are on (+1 left, -1 right)."""
         P = self.pilot.memory.points()
         if len(P) == 0:
-            return False
+            return (False, 0.0) if side else False
         dx, dy = P[:, 0] - pose.x, P[:, 1] - pose.y
         c, s_ = np.cos(pose.th), np.sin(pose.th)
         xr, yr = c * dx + s_ * dy, -s_ * dx + c * dy
         ahead = (xr > 0) & (xr < BODY_R + SWEEP_AHEAD_MM) & (np.abs(yr) < BODY_R + SWEEP_MARGIN_MM)
+        if side:
+            return bool(ahead.any()), (float(np.sign(yr[ahead].mean())) if ahead.any() else 0.0)
         return bool(ahead.any())
 
     def _route(self, obs, pose):
@@ -272,11 +284,18 @@ class MissionController:
         rel = float(wrap_pi(phi - pose.th))
         beams = np.abs(np.rad2deg(rel) - SONAR_ANGLES_DEG) <= 15
         unexplained = obs.sonar_mm < expected_sonar(self.map, [[pose.x, pose.y, pose.th]])[0] - 150
+        if self.maintainer is not None:     # step 6: also ask the evidence grid
+            for i in np.nonzero(unexplained & beams)[0]:
+                if self.maintainer.explains(pose, SONAR_ANGLES_DEG[i], obs.sonar_mm[i]):
+                    unexplained[i] = False
         near = beams.any() and (obs.sonar_mm[beams & unexplained] < Y_A).any()
         # safety first: with anything within CLEAR_MM of the body (sonar memory sees all
         # round), the policy drives until clear, even if the person drops out of view
         # for a moment (the Kalman filter predicts where they went)
         crowded = self.pilot.memory.sectors(pose).min() < CLEAR_MM
+        if self.detour > 0:                 # step 6: committed to getting round an obstacle
+            self.detour -= 1
+            crowded = True
         # otherwise keep the person in view: the camera sees +/-30 deg, so the policy
         # steers only while they stay within the cone, else turn back to face them
         if near or (abs(rel) > np.deg2rad(TRACK_CONE_DEG) and not crowded):

@@ -48,22 +48,30 @@ class EvidenceGrid:
     def cell_centres(self, i, j):
         return self.x0 + (i + 0.5) * self.res, self.y0 + (j + 0.5) * self.res
 
-    def update(self, pose: Pose, sonar_mm):
+    def update(self, pose: Pose, sonar_mm, occupied=True):
+        """occupied=False adds only free-space evidence (used while following the
+        person, so a person standing still never becomes 'furniture')."""
         s = self.sonar
         for a_deg, r in zip(SONAR_ANGLES_DEG, sonar_mm):
             a = pose.th + np.deg2rad(a_deg)
             ox, oy = pose.x + s.mount_radius * np.cos(a), pose.y + s.mount_radius * np.sin(a)
+            # the echo is the NEAREST thing anywhere in the cone, so the whole cone is
+            # free up to it (not just the centre line)
             free_to = min(r, self.max_echo) - 1.5 * self.res
+            arc = a + self._arc
             if free_to > 0:
                 d = np.arange(0.0, free_to, self.res / 2)
-                i, j = self._idx(ox + d * np.cos(a), oy + d * np.sin(a))
+                xs = (ox + d[:, None] * np.cos(arc)[None, :]).ravel()
+                ys = (oy + d[:, None] * np.sin(arc)[None, :]).ravel()
+                i, j = self._idx(xs, ys)
                 cells = np.unique(np.stack([i, j]), axis=1)
                 self.L[cells[0], cells[1]] += self.l_free
-            if r < self.max_echo:
-                arc = a + self._arc
+            if occupied and r < self.max_echo:
+                # ...but we don't know where on the arc it came from: spread the
+                # evidence thinly, so only cells confirmed from several viewpoints build up
                 i, j = self._idx(ox + r * np.cos(arc), oy + r * np.sin(arc))
                 cells = np.unique(np.stack([i, j]), axis=1)
-                self.L[cells[0], cells[1]] += self.l_occ / max(cells.shape[1], 1) * 2
+                self.L[cells[0], cells[1]] += self.l_occ / max(cells.shape[1], 1)
         np.clip(self.L, -self.l_clip, self.l_clip, out=self.L)
 
 
@@ -90,8 +98,8 @@ def _components(mask):
 
 
 class MapMaintainer:
-    def __init__(self, world: World, every=20, free_thresh=-1.5, occ_thresh=1.5, explain_mm=250.0,
-                 min_new_cells=2):
+    def __init__(self, world: World, every=20, free_thresh=-2.0, occ_thresh=2.5, explain_mm=300.0,
+                 min_new_cells=3):
         self.world = world
         segs = world.segments
         xs, ys = np.r_[segs[:, 0], segs[:, 2]], np.r_[segs[:, 1], segs[:, 3]]
@@ -105,11 +113,27 @@ class MapMaintainer:
         """Feed one sonar scan; returns True if the map changed."""
         if not confident:
             return False
-        self.grid.update(pose, sonar_mm)
+        self.grid.update(pose, sonar_mm, occupied=allow_add)
         self.ticks += 1
         if self.ticks % self.every:
             return False
         return self._detect(allow_add, pose)
+
+    def explains(self, pose: Pose, beam_deg: float, r: float, near_mm=200.0, occ=1.5) -> bool:
+        """Was this echo (sonar at beam_deg reading r) already seen as occupied space,
+        anywhere across the beam's arc? Used to tell furniture from the person."""
+        g, s = self.grid, self.grid.sonar
+        a = pose.th + np.deg2rad(beam_deg)
+        ox, oy = pose.x + s.mount_radius * np.cos(a), pose.y + s.mount_radius * np.sin(a)
+        arc = a + g._arc
+        px, py = ox + r * np.cos(arc), oy + r * np.sin(arc)
+        k = int(np.ceil(near_mm / g.res))
+        for x, y in zip(px, py):
+            i, j = int((x - g.x0) / g.res), int((y - g.y0) / g.res)
+            win = g.L[max(i - k, 0):i + k + 1, max(j - k, 0):j + k + 1]
+            if win.size and win.max() > occ:
+                return True
+        return False
 
     def _detect(self, allow_add, pose) -> bool:
         g, C = self.grid, self.world.circles
@@ -122,7 +146,7 @@ class MapMaintainer:
             inside = np.hypot(cx - x, cy - y) < r - 30
             Lk = g.L[inside]
             seen = Lk[np.abs(Lk) > 0.5]
-            if len(seen) >= 3 and Lk.mean() < self.free_thresh * 0.5 and np.median(seen) < self.free_thresh:
+            if len(seen) >= 5 and Lk.mean() < self.free_thresh * 0.5 and np.median(seen) < self.free_thresh:
                 keep[k] = False
                 self.removed.append((float(x), float(y), float(r)))
                 changed = True
@@ -142,12 +166,17 @@ class MapMaintainer:
                         continue
                     px, py = g.cell_centres(comp[0], comp[1])
                     mx, my = px.mean(), py.mean()
-                    if np.hypot(mx - pose.x, my - pose.y) < 300:
+                    dist = np.hypot(mx - pose.x, my - pose.y)
+                    if dist < 300:
                         continue
-                    r = max(150.0, float(np.hypot(px - mx, py - my).max()) + 70.0)
-                    C = np.vstack([C, [[mx, my, r]]])
+                    # sonar only sees the near face: the object extends BEHIND it, so put
+                    # the centre one radius further from the viewpoint than the echoes
+                    r = max(200.0, float(np.hypot(px - mx, py - my).max()) + 70.0)
+                    ux, uy = (mx - pose.x) / dist, (my - pose.y) / dist
+                    cx_, cy_ = mx + (r - 50.0) * ux, my + (r - 50.0) * uy
+                    C = np.vstack([C, [[cx_, cy_, r]]])
                     world = World(self.world.segments, C)
-                    self.added.append((float(mx), float(my), r))
+                    self.added.append((float(cx_), float(cy_), r))
                     changed = True
         if changed:
             self.world = world

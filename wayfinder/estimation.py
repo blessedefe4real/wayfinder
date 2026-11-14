@@ -114,7 +114,17 @@ class MCL:
     """
 
     def __init__(self, model, world: World, noise_std, n_particles=300, update_every=5,
-                 range_sigma=(40.0, 0.03), outlier=0.1, temper=0.5, seed=0, name=None):
+                 range_sigma=(40.0, 0.03), outlier=0.1, temper=0.5, seed=0, name=None,
+                 rot_noise=0.0, trans_noise=0.0, augment=False, alpha_slow=0.01, alpha_fast=0.2,
+                 inject_spread=(300.0, 300.0, 0.25), max_inject=0.1, inject_below=0.6):
+        """rot_noise / trans_noise (step 6): extra motion noise proportional to each
+        tick's rotation / translation (the classic odometry motion model), so the cloud
+        widens most where odometry is least reliable - fast turns.
+        augment (step 6): Augmented MCL (Probabilistic Robotics, ch. 8.3). Short- and
+        long-term averages of the sensor likelihood are tracked; when the short-term one
+        drops, a fraction of particles is re-sampled around the current estimate, so
+        the filter can recover from motion-model mismatch. Defaults (0, 0, False)
+        reproduce step 3."""
         self.model = model
         self.world = world
         self.noise_std = np.asarray(noise_std, float)
@@ -126,6 +136,12 @@ class MCL:
         self.rng = np.random.default_rng(seed)
         self.sonar = SonarRing()
         self.name = name or f"MCL + {model.name.split(' (')[0].lower()}"
+        self.rot_noise, self.trans_noise = rot_noise, trans_noise
+        self.augment, self.a_slow, self.a_fast = augment, alpha_slow, alpha_fast
+        self.inject_spread, self.max_inject = np.asarray(inject_spread), max_inject
+        self.inject_below = inject_below
+        self.w_slow = self.w_fast = None
+        self.injected = 0
 
     def reset(self, pose: Pose, spread=(20.0, 20.0, np.deg2rad(1.0))):
         n = self.n
@@ -138,7 +154,11 @@ class MCL:
 
     def predict(self, eL, eR, dt):
         inc = self.model.increment(eL, eR, dt)
-        noise = self.rng.normal(0, 1, (self.n, 3)) * self.noise_std
+        std = self.noise_std
+        if self.rot_noise or self.trans_noise:
+            std = std + np.array([self.trans_noise * abs(inc[0]), self.trans_noise * abs(inc[0]),
+                                  self.rot_noise * abs(inc[2])])
+        noise = self.rng.normal(0, 1, (self.n, 3)) * std
         x, y, th = compose(self.P[:, 0], self.P[:, 1], self.P[:, 2], inc[None, :] + noise)
         self.P = np.column_stack([x, y, th])
         self.ticks += 1
@@ -153,7 +173,14 @@ class MCL:
         sig = self.sig0 + self.sig_frac * zhat
         g = np.exp(-0.5 * ((sonar_mm[None, :] - zhat) / sig) ** 2) / (np.sqrt(2 * np.pi) * sig)
         lik = (1 - self.outlier) * g + self.outlier / self.sonar.max_range
-        logw = np.log(self.w + 1e-300) + self.temper * np.log(lik).sum(axis=1)
+        loglik = np.log(lik).sum(axis=1)
+        if self.augment:   # per-beam geometric-mean likelihood, averaged over particles
+            avg = float(np.mean(np.exp(loglik / 8.0)))
+            if self.w_slow is None:
+                self.w_slow = self.w_fast = avg
+            self.w_slow += self.a_slow * (avg - self.w_slow)
+            self.w_fast += self.a_fast * (avg - self.w_fast)
+        logw = np.log(self.w + 1e-300) + self.temper * loglik
         logw -= logw.max()
         w = np.exp(logw)
         self.w = w / w.sum()
@@ -161,6 +188,19 @@ class MCL:
         self.ess_history.append(float(ess))
         if ess < self.n / 2:
             self._resample()
+        if self.augment and self.w_slow > 0:
+            # inject only on a clear drop (noisy sonar makes w_fast < w_slow half the
+            # time), and give new particles the lowest current weight so the estimate
+            # does not jump: they take over only if the next scans favour them
+            p = min(self.max_inject, max(0.0, 1.0 - self.w_fast / (self.inject_below * self.w_slow)))
+            k = int(p * self.n)
+            if k:
+                est = self.pose
+                idx = np.argsort(self.w)[:k]                       # replace the least likely
+                self.P[idx] = np.array([est.x, est.y, est.th]) + self.rng.normal(0, 1, (k, 3)) * self.inject_spread
+                self.w[idx] = self.w.min()
+                self.w /= self.w.sum()
+                self.injected += k
 
     def _resample(self):
         u = (self.rng.random() + np.arange(self.n)) / self.n
