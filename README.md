@@ -20,10 +20,19 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 26 tests: eqs (1)-(11), report tables, simulator
-python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials   (~10 s)
-python scripts/train_nav_policy.py        # trains the learned navigator        (~20 min on 2 cores)
-python scripts/benchmark_navigation.py    # 3 controllers x 200 unseen rooms    (~3 min)
+pytest                                    # 36 tests: eqs (1)-(11), report tables, simulator, step 2
+python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
+
+# step 1: learned navigator v1                                                     (~20 min, 2 cores)
+python scripts/train_nav_policy.py --generations 150
+# step 2: v2 = v1 + sonar memory + safe reward (warm start)                        (~15 min)
+python scripts/train_nav_policy.py --memory --reward safe --init-from models/es_nav_policy.npz \
+    --collision-weight 3 --lr 0.02 --sigma 0.05 --generations 100 \
+    --out models/es_nav_policy_v2.npz --log results/es_v2_training_log.json
+python scripts/train_safety_critic.py     # learned collision-risk critic for v2   (~7 min)
+
+python scripts/benchmark_navigation.py    # 5 controllers x 200 unseen rooms       (~1 min)
+python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
 
@@ -40,7 +49,7 @@ Pure NumPy, no GPU and no deep-learning framework needed, so it runs on a laptop
 | Collisions | 0 | 0 |
 | **Real position error at "arrival"** | *not measurable* | **352 mm mean, 455 mm max** |
 
-With a 0.25% wheel-diameter mismatch the robot *believes* it is within 100 mm of n5 but is really ~35 cm away (`results/odometry_drift.png`). This is the gap ML feature #2 targets.
+With a 0.25% wheel-diameter mismatch the robot *believes* it is within 100 mm of n5 but is really ~35 cm away (`results/odometry_drift.png`). This is the gap roadmap phase 3 targets.
 
 ### A correction to Section IV
 
@@ -67,28 +76,60 @@ The report's conclusions still hold (negative relationship for odometry, positiv
 
 ### Results on 200 unseen rooms (seeds 5000-5199)
 
-![benchmark](results/nav_benchmark.png)
-
 | Controller | Reached goal | Collided | Timed out | Time to goal | Path efficiency |
 |---|---|---|---|---|---|
 | Report subsumption | 36.0% | 0.0% | 64.0% | 18.5 s | 0.99 |
 | Tuned subsumption | 70.5% | 0.5% | 29.0% | 23.6 s | 0.90 |
-| **Learned policy (ES)** | **81.0%** | 9.5% | 9.5% | 28.4 s | 0.80 |
+| **Learned v1** | **81.0%** | 9.5% | 9.5% | 28.4 s | 0.80 |
 
 ![examples](results/nav_examples.png)
 
 **What this shows, honestly:**
 - The report's controller never crashes, but it **stalls in 64% of rooms**. Avoid turns it away, go-to-goal turns it straight back, and it oscillates in front of the obstacle forever (rooms 5012, 5043). This is the classic local-minimum problem of reactive navigation.
 - The learned policy reaches the goal **2.25× as often** as the report's controller and beats the tuned one by 10.5 points. It swings smoothly round clutter instead of turning on the spot.
-- **But it collides in 9.5% of rooms.** Diagnosis (every one of the 19 crashes): all happen while driving forward, with the obstacle at 50-80° to the side. It cuts corners and clips obstacles with the side of its body. A simple eq. (7) safety layer on top did not fix this reliably, so it is the first job of Phase 2.
-- Room 5020: all three end up circling *near* the goal, because odometry drift means "the goal" is in the wrong place. Learning can't fix a sensor it trusts blindly, which is the case for ML feature #2.
+- **But it collides in 9.5% of rooms.** Diagnosis (every one of the 19 crashes): all happen while driving forward, with the obstacle at 50-80° to the side. It cuts corners and clips obstacles with the side of its body. A simple eq. (7) safety layer on top did not fix this reliably, so it became step 2.
+- Room 5020: all three end up circling *near* the goal, because odometry drift means "the goal" is in the wrong place. Learning can't fix a sensor it trusts blindly, which is the case for roadmap phase 3.
+
+## ML feature #2: safe navigation ✅
+
+**Why v1 crashed.** The P3-DX's front sonars sit at 0°, ±10°, ±30°, ±50° and ±90°, each seeing a cone of about ±12.5°. Between the 50° and 90° beams, roughly **62°-78° on each side is blind**, and there are no rear sonars at all. Every one of v1's 19 crashes was the robot's flank meeting an obstacle at 50-80°: it was steering through the blind gap. A test (`test_sonar_ring_has_blind_gaps_where_v1_crashed`) reproduces it.
+
+Three ideas were tried; each is measured separately below.
+
+1. **Sonar memory** (`wayfinder/ml/sonar_memory.py`). Every echo from the last 2 s is stored in the odometry frame and summarised as the nearest remembered obstacle in 12 × 30° sectors *all round* the robot. An obstacle seen by the 50° sonar a moment ago is still "there" after it slides into the blind gap. It's a tiny local map rather than a learned component, but it changes what the network can know. Odometry drift over 2 s is millimetres.
+2. **Safety-aware reward + fine-tuning** (`NavEnv(memory=True, reward="safe")`). The crash penalty rises from 20 to 50, and a penalty grows as the true body clearance drops below 250 mm. The simulator knows that clearance even where the sonars are blind; the policy never sees it. v2 is **warm-started** from v1: the 12 new inputs get zero weights, so it starts as an exact copy of v1 (there's a test for this). ES then fine-tunes it, and checkpoints are scored as *success − 3 × collision rate*.
+3. **A learned safety critic + shield** (`wayfinder/ml/safety.py`). A 27→64→64→1 neural network predicts *P(collision within 1 s | observation, action)*. It is trained on 1.2 M labelled ticks from 2,400 rooms of v2 driving with random exploration bursts. When the critic says the policy's action is risky, the shield swaps in the safest of 12 alternatives (slow down, arc away, spin, back off). It is the report's subsumption idea, with the hand-written avoid layer replaced by a learned one.
+
+![v2 training](results/es_v2_training_curve.png)
+
+v2 training was stopped at generation 78 of 100; validation had stopped improving after generation 55, and the checkpoint used is generation 70 (95% success, 0 crashes on validation).
+
+### Results on the same 200 unseen rooms
+
+![benchmark](results/nav_benchmark.png)
+
+| Controller | Reached goal | Collided | Timed out | Median closest approach | Time to goal |
+|---|---|---|---|---|---|
+| Report subsumption | 36.0% | 0.0% | 64.0% | 179 mm | 18.5 s |
+| Tuned subsumption | 70.5% | 0.5% | 29.0% | 175 mm | 23.6 s |
+| Learned v1 (step 1) | 81.0% | 9.5% | 9.5% | 294 mm | 28.4 s |
+| **Learned v2 (memory + safe reward)** | **84.5%** | **2.0%** | 13.5% | **395 mm** | 25.2 s |
+| Learned v2 + safety critic | 83.0% | 3.0% | 14.0% | 395 mm | 25.2 s |
+
+![step 2 examples](results/nav_examples_step2.png)
+
+**What this shows, honestly:**
+- **Memory + safe reward is the win:** crashes fall from 9.5% to 2.0% (19 → 4 rooms) and success *rises* from 81% to 84.5%. v2 keeps 10 cm more clearance (median 395 mm vs 294 mm) and is 3 s faster to the goal. Safety and performance did not trade off.
+- **The learned critic did not help.** It ranks risk well (validation AUC 0.95), but with the base policy this safe, crashes are rare: only 630 positive ticks in 1.2 M, and 5.5% precision at p = 0.5. On 400 validation rooms (`results/safety_analysis.json`) the shield's best threshold changed v2's crash rate from 1.5% to 1.0%, and other thresholds made it worse. It mostly *moves* crashes between rooms rather than preventing them. On the test rooms it costs 1.5 points of success and adds two crashes. It stays in the code as a documented negative result and is **not** the recommended controller.
+- **What's left:** v2's 4 test crashes (and 6 in validation) are almost all the same pattern at a smaller scale. 9 of 10 hit while driving forward with the obstacle at 26-82° to the side; 1 hit while reversing into something behind (no rear sonars). Memory only helps with obstacles the robot has already seen, and something that enters the blind gap sideways never is. The real P3-DX's fixes are hardware: its optional rear sonar ring and bump panels.
 
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
 |---|---|---|
 | 1 ✅ | **Learned navigation policy** (ES neural network) vs subsumption | Reactive behaviours stall in clutter |
-| 2 | **Safe RL**: clearance-aware reward, collision-prediction model from sonar history, learned policy as the task layer under a safety layer | 9.5% side-swipe collisions |
+| 2 ✅ | **Safe navigation**: sonar memory, safety-aware reward, warm-started fine-tuning (v2); learned safety critic + shield (tested, did not help) | 9.5% → 2.0% collisions, success 81% → 84.5% |
+| 2b | Follow-ups: rear-sonar / bumper sensor model, model-based shield that sweeps the robot's footprint through the sonar-memory map, critic trained on many more crash examples (or ensembles) | Remaining 2% flank and reverse contacts |
 | 3 | **Learned odometry correction**: EKF + ML model (GBM/LSTM) trained on sim ground truth to predict and cancel encoder drift; sonar scan-matching for landmark updates | 35 cm drift; the report's "wheel slippage and sensor noise" |
 | 4 | **Deep-learning target tracking**: CNN detector (YOLO-class) in place of colour thresholds, plus a Kalman/learned motion predictor that keeps following when the blob leaves the frame | Tracking phase "hampered by sensor and recognition limits" |
 | 5 | **Sim-to-real**: domain randomisation, PPO via Stable-Baselines3 on the same Gymnasium env, ROS 2 bridge to a real P3-DX | Results so far are simulation-only |
@@ -96,12 +137,14 @@ The report's conclusions still hold (negative relationship for odometry, positiv
 ## Layout
 
 ```
-wayfinder/        world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11), experiments
-wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer)
-scripts/           reproduce report, train, benchmark, plot
-tests/             26 tests against the report's equations and tables
-models/            trained policy weights (es_nav_policy.npz, 1,570 parameters)
-results/           JSON metrics and figures
+wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11), experiments
+wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
+                   sonar_memory, safety (risk critic + shield)
+scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
+tests/             36 tests: report equations and tables, simulator, step 2 (incl. gradient check)
+models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
+                   safety_critic_v2.npz
+results/           JSON metrics, training logs and figures
 ```
 
 ## Notes and assumptions

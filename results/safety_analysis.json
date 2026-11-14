@@ -1,0 +1,154 @@
+{
+ "shield_sweep_validation_rooms_1000_1399": [
+  {
+   "threshold": null,
+   "success": 0.89,
+   "collision": 0.015,
+   "crashed_rooms": [
+    1091,
+    1142,
+    1227,
+    1255,
+    1291,
+    1388
+   ]
+  },
+  {
+   "threshold": 0.2,
+   "success": 0.875,
+   "collision": 0.01,
+   "crashed_rooms": [
+    1083,
+    1091,
+    1245,
+    1291
+   ]
+  },
+  {
+   "threshold": 0.3,
+   "success": 0.875,
+   "collision": 0.015,
+   "crashed_rooms": [
+    1083,
+    1091,
+    1142,
+    1227,
+    1291,
+    1398
+   ]
+  },
+  {
+   "threshold": 0.5,
+   "success": 0.8775,
+   "collision": 0.015,
+   "crashed_rooms": [
+    1013,
+    1091,
+    1150,
+    1227,
+    1291,
+    1398
+   ]
+  },
+  {
+   "threshold": 0.7,
+   "success": 0.8775,
+   "collision": 0.02,
+   "crashed_rooms": [
+    1026,
+    1091,
+    1227,
+    1245,
+    1255,
+    1291,
+    1388,
+    1398
+   ]
+  },
+  {
+   "threshold": 0.85,
+   "success": 0.885,
+   "collision": 0.015,
+   "crashed_rooms": [
+    1091,
+    1150,
+    1227,
+    1291,
+    1388,
+    1398
+   ]
+  }
+ ],
+ "v2_crash_diagnosis": [
+  {
+   "room": 5015,
+   "collision": true,
+   "obstacle_bearing_deg": 47,
+   "motion": "forward",
+   "time_s": 22.6
+  },
+  {
+   "room": 5033,
+   "collision": true,
+   "obstacle_bearing_deg": 26,
+   "motion": "forward",
+   "time_s": 17.6
+  },
+  {
+   "room": 5119,
+   "collision": true,
+   "obstacle_bearing_deg": -70,
+   "motion": "forward",
+   "time_s": 12.100000000000001
+  },
+  {
+   "room": 5177,
+   "collision": true,
+   "obstacle_bearing_deg": -63,
+   "motion": "forward",
+   "time_s": 15.600000000000001
+  },
+  {
+   "room": 1091,
+   "collision": true,
+   "obstacle_bearing_deg": -178,
+   "motion": "reverse",
+   "time_s": 7.7
+  },
+  {
+   "room": 1142,
+   "collision": true,
+   "obstacle_bearing_deg": -70,
+   "motion": "forward",
+   "time_s": 24.3
+  },
+  {
+   "room": 1227,
+   "collision": true,
+   "obstacle_bearing_deg": -54,
+   "motion": "forward",
+   "time_s": 22.6
+  },
+  {
+   "room": 1255,
+   "collision": true,
+   "obstacle_bearing_deg": -78,
+   "motion": "forward",
+   "time_s": 22.6
+  },
+  {
+   "room": 1291,
+   "collision": true,
+   "obstacle_bearing_deg": -65,
+   "motion": "forward",
+   "time_s": 21.5
+  },
+  {
+   "room": 1388,
+   "collision": true,
+   "obstacle_bearing_deg": -82,
+   "motion": "forward",
+   "time_s": 3.8000000000000003
+  }
+ ]
+}

@@ -114,7 +114,7 @@ def main():
         vals = [100 * summary[n][key] for n in names]
         bars = ax.barh(names, vals, color=[COLORS[n] for n in names], height=0.55)
         for b, v in zip(bars, vals):
-            ax.text(v + 1.5, b.get_y() + b.get_height() / 2, f"{v:.0f}%", va="center", color=INK, fontsize=9)
+            ax.text(v + 1.5, b.get_y() + b.get_height() / 2, f"{v:.1f}%" if 0 < v < 10 else f"{v:.0f}%", va="center", color=INK, fontsize=9)
         ax.set_xlim(0, 110); ax.set_title(title); ax.grid(axis="y", visible=False)
         ax.set_xlabel("% of 200 unseen rooms")
     axes[0].invert_yaxis()
@@ -145,8 +145,8 @@ def main():
     fig.subplots_adjust(left=0.01, right=0.99, top=0.88, bottom=0.12, wspace=0.05)
     fig.savefig("results/nav_examples.png", dpi=150)
 
-    # ------------------------- step 2: rooms where v1 crashed, v1 vs v2 + critic
-    v1n, v2n = names[2], names[4]
+    # ------------------------- step 2: rooms where v1 crashed, v1 vs v2
+    v1n, v2n = names[2], names[3]
     crashed = [r["seed"] for r in results[v1n] if r["collision"]][:4]
     fig, axes = plt.subplots(1, len(crashed), figsize=(4 * len(crashed), 4.3))
     for ax, s in zip(np.atleast_1d(axes), crashed):
