@@ -38,7 +38,11 @@ NAV_HANDOVER = 400.0      # learned pilot hands over to the precise eq. 1-3 appr
 TRACK_CONE_DEG = 25.0     # learned pilot steers only while the target is this close to dead ahead
 CONFIRM_FRAMES, LOSE_AFTER = 5, 50
 SEARCH_TIMEOUT = 80       # ticks (8 s) to reach the search point before looking around
-CLEAR_MM = 350.0          # closer than this to anything (except the person) -> avoidance has priority
+CLEAR_MM = 350.0
+SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
+SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
+BODY_R = 260.0
+BLOCKED_TICKS = 30        # held back this long on a final approach -> waypoint is blocked          # closer than this to anything (except the person) -> avoidance has priority
 
 
 @dataclass
@@ -48,11 +52,16 @@ class StackConfig:
     detector: str = "cnn"
     tracker: str = "kalman"
     name: str = "Wayfinder"
+    final_guard: bool = False        # step 6: safety envelope + final-approach give-up
+    map_maintenance: bool = False    # step 6: evidence grid keeps the map up to date
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
 
 REPORT_STACK = StackConfig("odometry", "subsumption", "colour", "thirds", "Report stack")
-WAYFINDER = StackConfig(name="Wayfinder (all steps)")
+WAYFINDER = StackConfig(name="Wayfinder (all steps)")              # v0.5, as published in step 5
+WAYFINDER_GUARD = StackConfig(name="v0.6: safety guard only", final_guard=True)
+WAYFINDER_V6 = StackConfig(name="Wayfinder v0.6 (guard + map maintenance)", final_guard=True,
+                           map_maintenance=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -109,6 +118,10 @@ class MissionController:
         # perception + tracking (step 4)
         det = (CNNDetector(TargetCNN.load(cnn)) if cfg.detector == "cnn"
                else ColourThresholdDetector(**cfg.colour_params))
+        self.maintainer = None
+        if cfg.map_maintenance:
+            from .mapping import MapMaintainer
+            self.maintainer = MapMaintainer(world_map)
         self.tracker = (KalmanController(det, confirm_frames=CONFIRM_FRAMES, lose_after=LOSE_AFTER) if cfg.tracker == "kalman"
                         else ThirdsController(det))
 
@@ -122,6 +135,7 @@ class MissionController:
             self.arb.reset()
         self.arrival_estimate = None
         self.last_bearing, self.search_goal = None, None
+        self.held, self.blocked_nodes, self.envelope_stops = 0, [], 0
 
     @property
     def pose(self) -> Pose:
@@ -132,14 +146,79 @@ class MissionController:
             self.est.predict(*obs.encoders, DT)
         self.est.correct(obs.sonar_mm)
         pose = self.est.pose
-        self.cmd = self._route(obs, pose) if self.phase == "route" else self._track(obs, pose)
+        if self.maintainer is not None and self._confident():
+            if self.maintainer.update(pose, obs.sonar_mm, True, allow_add=self.phase == "route"):
+                self.map = self.maintainer.world
+                if isinstance(self.est, MCL):
+                    self.est.world = self.map
+        cmd = self._route(obs, pose) if self.phase == "route" else self._track(obs, pose)
+        if self.cfg.final_guard and self.pilot is not None:
+            cmd = self._envelope(cmd, pose)
+        self.cmd = cmd
         return self.cmd
 
+    def _envelope(self, cmd, pose):
+        """Step 6 safety envelope under every behaviour: no forward motion into the
+        swept path ahead (sonar memory, so the blind gaps are covered). Turning on the
+        spot is always allowed: the P3-DX's round body sweeps no new space when it
+        spins."""
+        v = 0.5 * (cmd[0] + cmd[1])
+        if v <= 0:
+            return cmd
+        if self._path_blocked(pose):
+            self.envelope_stops += 1
+            return np.asarray(cmd, float) - v
+        return cmd
+
     # ------------------------------------------------------------------ phase 1
+    def _confident(self) -> bool:
+        """Only update the map while localisation is sharp (particle spread < 100 mm)."""
+        if not isinstance(self.est, MCL):
+            return False
+        w = self.est.w
+        sx = np.sqrt(np.average((self.est.P[:, 0] - np.average(self.est.P[:, 0], weights=w)) ** 2, weights=w))
+        sy = np.sqrt(np.average((self.est.P[:, 1] - np.average(self.est.P[:, 1], weights=w)) ** 2, weights=w))
+        return max(sx, sy) < 100.0
+
+    def _guarded(self, task, pose):
+        """Final approach (eqs. 1-3) with a safety guard: never drive forward into
+        something (sonar memory sees all round, including the blind gaps). If held back
+        for BLOCKED_TICKS the waypoint is blocked: stop here, as close as is safe."""
+        forward = task[0] + task[1] > 0
+        if forward and self._path_blocked(pose):
+            self.held += 1
+            return np.zeros(2), self.held >= BLOCKED_TICKS
+        return task, False
+
+    def _path_blocked(self, pose) -> bool:
+        """Swept-path check: would driving straight ahead for SWEEP_AHEAD_MM bring the
+        round body within SWEEP_MARGIN_MM of any echo remembered in the last 2 s?
+        Obstacles beside or behind the robot do not count."""
+        P = self.pilot.memory.points()
+        if len(P) == 0:
+            return False
+        dx, dy = P[:, 0] - pose.x, P[:, 1] - pose.y
+        c, s_ = np.cos(pose.th), np.sin(pose.th)
+        xr, yr = c * dx + s_ * dy, -s_ * dx + c * dy
+        ahead = (xr > 0) & (xr < BODY_R + SWEEP_AHEAD_MM) & (np.abs(yr) < BODY_R + SWEEP_MARGIN_MM)
+        return bool(ahead.any())
+
     def _route(self, obs, pose):
         node = self.nodes[self.k]
         task, reached, d = self.goto(pose, node)
+        if not reached and self.pilot and self.cfg.final_guard and d <= NAV_HANDOVER:
+            self.pilot.memory.update(pose, obs.sonar_mm)
+            task, blocked = self._guarded(task, pose)
+            if blocked:
+                self.blocked_nodes.append(self.k)
+                reached = True
+            elif not np.allclose(task, 0):
+                self.held = 0
+                return task
+            else:
+                return task
         if reached:
+            self.held = 0
             if self.k == len(self.nodes) - 1:
                 self.phase = "track"
                 self.arrival_estimate = (pose.x, pose.y)
@@ -255,6 +334,48 @@ PERTURBATIONS = {
 }
 PERTURBATIONS["All of the above"] = {k: v for d in list(PERTURBATIONS.values()) for k, v in d.items()}
 
+#: step 6 scenarios. The step-5 "furniture moved" could put furniture on the person's
+#: path or on top of a waypoint (see the README audit), which no robot can handle, so
+#: step 6 tests the two situations separately.
+BLOCKING_BIN = np.array([REPORT_NODES[4][0], REPORT_NODES[4][1] + 340.0, 220.0])   # 12 cm from n5
+STRESS_V6 = {
+    "None (hard mission)": {},
+    "Furniture moved 0.5 m (passable)": {"moved_furniture": "feasible"},
+    "Blocked waypoint (bin 12 cm from n5)": {"blocked_waypoint": True},
+    "All step-5 stresses, furniture passable": {**{k: v for k, v in PERTURBATIONS["All of the above"].items()
+                                                  if k != "moved_furniture"}, "moved_furniture": "feasible"},
+}
+
+
+def _seg_clearance(c, pts):
+    best = np.inf
+    for a, b in zip(pts[:-1], pts[1:]):
+        ab = b - a
+        t = np.clip(np.dot(c - a, ab) / np.dot(ab, ab), 0, 1)
+        best = min(best, np.linalg.norm(a + t * ab - c))
+    return best
+
+
+def move_furniture_feasibly(world_map: World, rng, dist=500.0, tries=100):
+    """Move every movable item by `dist` in a random direction, rejecting moves that
+    would leave no way past: >= 450 mm from the person's path, >= 300 mm from walls
+    and other furniture, >= 600 mm from every waypoint. Items with no valid move stay."""
+    C = world_map.circles.copy()
+    for i in range(len(report_map_circles()), len(C)):
+        for _ in range(tries):
+            a = rng.uniform(0, 2 * np.pi)
+            c = C[i].copy()
+            c[:2] += dist * np.array([np.cos(a), np.sin(a)])
+            others = np.delete(C, i, axis=0)
+            ok = (_seg_clearance(c[:2], PERSON_ROUTE) - c[2] >= 450
+                  and World(world_map.segments).clearance(*c[:2]) - c[2] >= 300
+                  and (np.hypot(*(others[:, :2] - c[:2]).T) - others[:, 2] - c[2]).min() >= 300
+                  and (np.hypot(*(REPORT_NODES - c[:2]).T) - c[2]).min() >= 600)
+            if ok:
+                C[i] = c
+                break
+    return C
+
 
 def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strength=1.0, distractors=True,
                 obstacles=True, perturb=None, max_time=500.0, person_speed=60.0) -> MissionResult:
@@ -268,13 +389,19 @@ def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strengt
     rng = np.random.default_rng(seed)
     world_map = mission_world(distractors, obstacles)      # what the robot's map says
     world = world_map
-    if perturb.get("moved_furniture"):                      # reality differs from the map
+    if perturb.get("moved_furniture") == "feasible":       # step 6: moved, but passable
+        world = World(world_map.segments, move_furniture_feasibly(world_map, rng))
+    elif perturb.get("moved_furniture"):                    # step 5 version (see README audit)
         C = world_map.circles.copy()
         movable = np.arange(len(report_map_circles()), len(C))
         for i in movable:
             a = rng.uniform(0, 2 * np.pi)
             C[i, :2] += 500 * np.array([np.cos(a), np.sin(a)])
         world = World(world_map.segments, C)
+    if perturb.get("blocked_waypoint"):                     # a bin left 12 cm from n5
+        C = world.circles.copy()
+        C[len(report_map_circles()) + len(MISSION_OBSTACLES)] = BLOCKING_BIN
+        world = World(world.segments, C)
     scene = make_scene(world, rng)
     if distractors:
         k = len(DISTRACTORS)
