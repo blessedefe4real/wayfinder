@@ -56,6 +56,9 @@ class StackConfig:
     final_guard: bool = False        # step 6: safety envelope + final-approach give-up
     map_maintenance: bool = False    # step 6: evidence grid keeps the map up to date
     robust_mcl: bool = False         # step 6: motion-proportional noise + augmented MCL
+    online_calibration: str | None = None   # step 7: None | "lab" | "raw" (model it starts from)
+    adaptive_noise: bool = False     # step 7: shrink MCL's extra motion noise as calibration converges
+    calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
 
@@ -65,6 +68,10 @@ WAYFINDER_GUARD = StackConfig(name="v0.6: safety guard only", final_guard=True)
 WAYFINDER_MAP = StackConfig(name="v0.6: guard + map maintenance", final_guard=True, map_maintenance=True)
 WAYFINDER_V6 = StackConfig(name="Wayfinder v0.6 (guard + map + robust MCL)", final_guard=True,
                            map_maintenance=True, robust_mcl=True)
+WAYFINDER_V7 = StackConfig(name="Wayfinder v0.7 (+ self-calibration)", final_guard=True, map_maintenance=True,
+                           robust_mcl=True, online_calibration="lab", adaptive_noise=True)
+WAYFINDER_V7_RAW = StackConfig(name="v0.7 from uncalibrated odometry", final_guard=True, map_maintenance=True,
+                               robust_mcl=True, online_calibration="raw", adaptive_noise=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -105,10 +112,18 @@ class MissionController:
         self.cfg, self.nodes, self.map = cfg, nodes, world_map
         rng = np.random.default_rng(seed + 1000)
         # localisation (step 3)
+        self.calib = None
         if cfg.localisation == "mcl":
             _, learned, noise = load_models(odometry_models)
             extra = dict(rot_noise=0.05, trans_noise=0.02, augment=True) if cfg.robust_mcl else {}
-            self.est = MCL(learned, world_map, np.maximum(1.5 * noise["learned"], [1.0, 1.0, 0.002]), seed=seed,
+            model, key = learned, "learned"
+            if cfg.online_calibration:
+                from .ml.online_calibration import OnlineCalibrator, SelfCalibratedOdometry
+                self.calib_base = learned if cfg.online_calibration == "lab" else RawOdometry()
+                key = "learned" if cfg.online_calibration == "lab" else "raw"
+                self.calib = OnlineCalibrator()
+                model = SelfCalibratedOdometry(self.calib_base, self.calib)
+            self.est = MCL(model, world_map, np.maximum(1.5 * noise[key], [1.0, 1.0, 0.002]), seed=seed,
                            **extra)
         else:
             self.est = OdometryEstimator(RawOdometry())
@@ -147,10 +162,22 @@ class MissionController:
         return self.est.pose
 
     def step(self, obs) -> np.ndarray:
+        injected = getattr(self.est, "injected", 0)
         if obs.encoders is not None:
             self.est.predict(*obs.encoders, DT)
+            if self.calib is not None:
+                self.calib.observe_motion(self.calib_base.increment(*obs.encoders, DT))
         self.est.correct(obs.sonar_mm)
         pose = self.est.pose
+        if self.calib is not None:            # step 7: learn the wheel errors from MCL
+            usable = self._confident() and self.est.injected == injected
+            if usable and self.cfg.calib_map_gate:
+                usable = self._map_agrees(pose, obs.sonar_mm)
+            self.calib.observe_pose(pose, usable)
+            if self.cfg.adaptive_noise:
+                frac = self.calib.rotation_error_fraction()
+                if frac is not None:
+                    self.est.rot_noise = float(np.clip(2.0 * frac, 0.01, 0.05))
         if self.maintainer is not None and self._confident():
             if self.maintainer.update(pose, obs.sonar_mm, True, allow_add=self.phase == "route"):
                 self.map = self.maintainer.world
@@ -188,6 +215,18 @@ class MissionController:
         sx = np.sqrt(np.average((self.est.P[:, 0] - np.average(self.est.P[:, 0], weights=w)) ** 2, weights=w))
         sy = np.sqrt(np.average((self.est.P[:, 1] - np.average(self.est.P[:, 1], weights=w)) ** 2, weights=w))
         return max(sx, sy) < 100.0
+
+    def _map_agrees(self, pose, sonar_mm, min_frac=0.8) -> bool:
+        """Step 7: is the map a trustworthy teacher right now? True if most informative
+        sonar beams read what the map predicts at this pose (moved furniture, the
+        person or a stale map region make MCL's pose - the calibrator's training
+        signal - unreliable)."""
+        exp = expected_sonar(self.map, [[pose.x, pose.y, pose.th]])[0]
+        informative = (sonar_mm < 3000) | (exp < 3000)
+        if informative.sum() < 4:
+            return False
+        ok = np.abs(sonar_mm - exp) < np.maximum(150.0, 0.1 * exp)
+        return ok[informative].mean() >= min_frac
 
     def _guarded(self, task, pose):
         """Final approach (eqs. 1-3) with a safety guard: never drive forward into
