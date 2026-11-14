@@ -24,6 +24,7 @@ class SonarRing:
     half_beam_deg: float = 12.5    # each transducer sees a cone; we sample it with rays
     rays_per_beam: int = 3
     noise_std_frac: float = 0.01
+    dropout_p: float = 0.0          # chance a sonar misses its echo (reads max range)
 
     def __post_init__(self):
         self._offsets = np.deg2rad(np.linspace(-self.half_beam_deg, self.half_beam_deg,
@@ -41,6 +42,8 @@ class SonarRing:
                           extra_circles).reshape(8, k).min(axis=1)
         hit = r < self.max_range
         r = np.where(hit, r * (1 + rng.normal(0, self.noise_std_frac, 8)), r)
+        if self.dropout_p:
+            r = np.where(rng.random(8) < self.dropout_p, self.max_range, r)
         return np.clip(r, self.min_range, self.max_range)
 
 

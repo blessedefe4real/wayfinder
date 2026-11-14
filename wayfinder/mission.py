@@ -1,0 +1,332 @@
+"""Step 5: the whole report mission, with every step's component plugged in.
+
+Mission (the report's two phases, run back to back):
+  1. ROUTE: from the origin visit n1..n5, arriving within y_d = 100 mm (eq. 3)
+  2. TRACK: follow the person carrying the card from n5 to n6 and stop in front
+
+`MissionController` is hardware-agnostic: it consumes `Observation`s and returns wheel
+speeds. Each component is a switch, so the report's stack, the full Wayfinder stack
+and every ablation are the same class with different settings:
+
+  localisation  "odometry" (report) | "mcl"         (step 3: learned odometry + MCL)
+  navigation    "subsumption" (report) | "learned"  (step 2: v2 policy, sonar memory)
+  detector      "colour" (report) | "cnn"           (step 4)
+  tracker       "thirds" (report, eq. 5) | "kalman" (step 4)
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .behaviours import OdometryGoTo, Subsumption, euclidean
+from .estimation import MCL, OdometryEstimator, RawOdometry, expected_sonar
+from .ml.cnn import CNNDetector, TargetCNN
+from .ml.nav_env import ROOM, SONAR_CLIP, V_MAX
+from .ml.odometry_learning import load_models
+from .ml.policies import MLPPolicy
+from .ml.sonar_memory import SonarMemory
+from .robot import Pose, wrap_pi
+from .sensors import SONAR_ANGLES_DEG
+from .vision.colour_detector import ColourThresholdDetector
+from .vision.tracking import KalmanController, ThirdsController
+from .world import REPORT_NODES, World
+
+DT = 0.1
+Y_A = 500.0
+NAV_HANDOVER = 400.0      # learned pilot hands over to the precise eq. 1-3 approach here (mm)
+TRACK_CONE_DEG = 25.0     # learned pilot steers only while the target is this close to dead ahead
+CONFIRM_FRAMES, LOSE_AFTER = 5, 50
+SEARCH_TIMEOUT = 80       # ticks (8 s) to reach the search point before looking around
+CLEAR_MM = 350.0          # closer than this to anything (except the person) -> avoidance has priority
+
+
+@dataclass
+class StackConfig:
+    localisation: str = "mcl"
+    navigation: str = "learned"
+    detector: str = "cnn"
+    tracker: str = "kalman"
+    name: str = "Wayfinder"
+    colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
+
+
+REPORT_STACK = StackConfig("odometry", "subsumption", "colour", "thirds", "Report stack")
+WAYFINDER = StackConfig(name="Wayfinder (all steps)")
+ABLATIONS = [
+    StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
+    StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
+    StackConfig("mcl", "learned", "colour", "kalman", "Wayfinder without CNN"),
+]
+
+
+class PolicyPilot:
+    """Runs the step-2 v2 navigation policy outside NavEnv: builds the same
+    observation (sonar, goal distance/bearing, previous action, sonar memory) from an
+    estimated pose."""
+
+    def __init__(self, policy: MLPPolicy):
+        self.policy = policy
+        self.memory = SonarMemory()
+        self.prev = np.zeros(2)
+
+    def reset(self):
+        self.memory.reset()
+        self.prev = np.zeros(2)
+
+    def act(self, sonar, pose: Pose, goal) -> np.ndarray:
+        self.memory.update(pose, sonar)
+        d = float(np.hypot(goal[0] - pose.x, goal[1] - pose.y))
+        b = float(wrap_pi(np.arctan2(goal[1] - pose.y, goal[0] - pose.x) - pose.th))
+        s = np.minimum(sonar, SONAR_CLIP) / SONAR_CLIP * 2 - 1
+        obs = np.concatenate([s, [min(d / ROOM, 1.0) * 2 - 1, np.sin(b), np.cos(b)], self.prev,
+                              self.memory.features(pose)])
+        a = np.clip(self.policy.forward(obs), -1, 1)
+        self.prev = a
+        return a * V_MAX
+
+
+class MissionController:
+    def __init__(self, cfg: StackConfig, world_map: World, nodes=REPORT_NODES[:5], seed=0,
+                 odometry_models="models/odometry_realistic.npz", policy="models/es_nav_policy_v2.npz",
+                 cnn="models/target_cnn.npz"):
+        self.cfg, self.nodes, self.map = cfg, nodes, world_map
+        rng = np.random.default_rng(seed + 1000)
+        # localisation (step 3)
+        if cfg.localisation == "mcl":
+            _, learned, noise = load_models(odometry_models)
+            self.est = MCL(learned, world_map, np.maximum(1.5 * noise["learned"], [1.0, 1.0, 0.002]), seed=seed)
+        else:
+            self.est = OdometryEstimator(RawOdometry())
+        # navigation (step 2)
+        self.goto = OdometryGoTo()
+        if cfg.navigation == "learned":
+            self.pilot = PolicyPilot(MLPPolicy.load(policy))
+            self.arb = None
+        else:
+            self.pilot = None
+            self.arb = Subsumption(v=self.goto.v, y_a=400.0, rng=rng)    # report settings
+        # perception + tracking (step 4)
+        det = (CNNDetector(TargetCNN.load(cnn)) if cfg.detector == "cnn"
+               else ColourThresholdDetector(**cfg.colour_params))
+        self.tracker = (KalmanController(det, confirm_frames=CONFIRM_FRAMES, lose_after=LOSE_AFTER) if cfg.tracker == "kalman"
+                        else ThirdsController(det))
+
+    def reset(self, start: Pose):
+        self.est.reset(start)
+        self.phase, self.k, self.cmd = "route", 0, np.zeros(2)
+        self.tracker.reset(start)
+        if self.pilot:
+            self.pilot.reset()
+        if self.arb:
+            self.arb.reset()
+        self.arrival_estimate = None
+        self.last_bearing, self.search_goal = None, None
+
+    @property
+    def pose(self) -> Pose:
+        return self.est.pose
+
+    def step(self, obs) -> np.ndarray:
+        if obs.encoders is not None:
+            self.est.predict(*obs.encoders, DT)
+        self.est.correct(obs.sonar_mm)
+        pose = self.est.pose
+        self.cmd = self._route(obs, pose) if self.phase == "route" else self._track(obs, pose)
+        return self.cmd
+
+    # ------------------------------------------------------------------ phase 1
+    def _route(self, obs, pose):
+        node = self.nodes[self.k]
+        task, reached, d = self.goto(pose, node)
+        if reached:
+            if self.k == len(self.nodes) - 1:
+                self.phase = "track"
+                self.arrival_estimate = (pose.x, pose.y)
+                self.tracker.reset(pose)
+                return np.zeros(2)
+            self.k += 1
+            return self._route(obs, pose)
+        if self.pilot and d > NAV_HANDOVER:
+            return self.pilot.act(obs.sonar_mm, pose, node)
+        if self.pilot:
+            self.pilot.memory.update(pose, obs.sonar_mm)
+            return task
+        return self.arb(obs.sonar_mm, pose, task, self.cmd)
+
+    def _free_point_along(self, pose, bearing, dist, margin=500.0):
+        """The furthest point up to `dist` along `bearing` that the map says is free
+        (at least `margin` from anything), so a search never aims inside furniture."""
+        for d in np.arange(dist, 0, -100.0):
+            x, y = pose.x + d * np.cos(bearing), pose.y + d * np.sin(bearing)
+            if self.map.clearance(x, y) > margin:
+                return (x, y)
+        return None
+
+    # ------------------------------------------------------------------ phase 2
+    def _track(self, obs, pose):
+        cmd = self.tracker.act(obs.image, obs.sonar_mm, pose)
+        learned_kalman = self.pilot and isinstance(self.tracker, KalmanController)
+        if learned_kalman and self.tracker.kf.x is None:
+            # track lost: first go to where the person was last heading (1.5 m out along
+            # the last bearing, around obstacles), then search on the spot
+            if self.last_bearing is not None:
+                self.search_goal = self._free_point_along(pose, self.last_bearing, 1500)
+                self.search_ticks = 0
+                self.last_bearing = None
+            if self.search_goal is not None:
+                self.search_ticks += 1
+                far = np.hypot(self.search_goal[0] - pose.x, self.search_goal[1] - pose.y) > 300
+                if far and self.search_ticks < SEARCH_TIMEOUT:
+                    return self.pilot.act(obs.sonar_mm, pose, self.search_goal) * (100.0 / V_MAX) * 1.5
+                self.search_goal = None
+            self.pilot.memory.update(pose, obs.sonar_mm)
+            return cmd
+        if not (learned_kalman and self.tracker.kf.x is not None):
+            return cmd
+        self.last_bearing, self.search_goal = self.tracker.kf.x[0], None
+        # learned navigation: chase a "carrot" 1.5 m out along the tracked bearing, so
+        # the v2 policy steers around obstacles. Stop (eq. 4) only for the PERSON: an
+        # echo within y_a towards the target that the map does not explain. Echoes the
+        # map predicts are furniture, and the policy drives round them.
+        phi = self.tracker.kf.x[0]
+        rel = float(wrap_pi(phi - pose.th))
+        beams = np.abs(np.rad2deg(rel) - SONAR_ANGLES_DEG) <= 15
+        unexplained = obs.sonar_mm < expected_sonar(self.map, [[pose.x, pose.y, pose.th]])[0] - 150
+        near = beams.any() and (obs.sonar_mm[beams & unexplained] < Y_A).any()
+        # safety first: with anything within CLEAR_MM of the body (sonar memory sees all
+        # round), the policy drives until clear, even if the person drops out of view
+        # for a moment (the Kalman filter predicts where they went)
+        crowded = self.pilot.memory.sectors(pose).min() < CLEAR_MM
+        # otherwise keep the person in view: the camera sees +/-30 deg, so the policy
+        # steers only while they stay within the cone, else turn back to face them
+        if near or (abs(rel) > np.deg2rad(TRACK_CONE_DEG) and not crowded):
+            self.pilot.memory.update(pose, obs.sonar_mm)
+            return cmd                        # Kalman controller: face the target / stop
+        carrot = (pose.x + 1500 * np.cos(phi), pose.y + 1500 * np.sin(phi))
+        return self.pilot.act(obs.sonar_mm, pose, carrot) * (100.0 / V_MAX) * 1.5
+
+
+# ------------------------------------------------------------------- scenario
+# the person starts 1.5 m in front of the robot's arrival at n5 (in view, as in the
+# report's tracking phase), turns a corner beside the second obstacle and ends at n6
+PERSON_ROUTE = [np.array([-3415.0, -3740.0]), np.array([-3300.0, -2900.0]), np.array([-2950.0, -1300.0]),
+                REPORT_NODES[5]]
+MISSION_OBSTACLES = np.array([[1000.0, -3740.0, 350.0],     # blocks the n4 -> n5 leg
+                              [-2420.0, -2388.0, 300.0]])    # beside the person's path
+#: red/pink look-alike bins for the mission, all >= 0.5 m from the person's path and
+#: clear of the robot's route (checked in the tests)
+MISSION_LOOKALIKES = np.array([[-2300.0, -3000.0, 220.0], [-2000.0, -1500.0, 220.0], [-3900.0, -700.0, 220.0]])
+
+
+def report_map_circles():
+    from .world import report_map
+    return report_map().circles
+
+
+@dataclass
+class MissionResult:
+    route_done: bool
+    route_time: float
+    true_error_at_n5: float | None
+    success: bool                      # both phases done: stopped in front of the person at n6
+    collided: bool
+    time: float
+    path: np.ndarray
+    person_path: np.ndarray
+    phase_at_end: str
+
+
+def mission_world(distractors=True, obstacles=True) -> World:
+    from .world import report_map
+    w = report_map()
+    extra = ([MISSION_OBSTACLES] if obstacles else []) + ([MISSION_LOOKALIKES] if distractors else [])
+    return World(w.segments, np.vstack([w.circles, *extra]))
+
+
+#: step-5 stress test: conditions none of the learned parts were trained or tuned on
+PERTURBATIONS = {
+    "None (hard mission as tested)": {},
+    "Camera: 66 deg lens, mounted 4 deg off": {"camera_fov_deg": 66.0, "camera_yaw_deg": 4.0},
+    "Sonar: 3x noise, 5% dropouts": {"sonar_noise": 0.03, "sonar_dropout": 0.05},
+    "Wheels: new scale errors, 1.75x scrub": {"enc_scale": (0.997, 1.003), "scrub": 0.035},
+    "Light: 1.6x harsher than training": {"lighting_strength": 1.6},
+    "Map out of date: furniture moved 0.5 m": {"moved_furniture": True},
+}
+PERTURBATIONS["All of the above"] = {k: v for d in list(PERTURBATIONS.values()) for k, v in d.items()}
+
+
+def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strength=1.0, distractors=True,
+                obstacles=True, perturb=None, max_time=500.0, person_speed=60.0) -> MissionResult:
+    """`perturb`: a dict from PERTURBATIONS (unseen conditions for the stress test)."""
+    from .interface import SimRobot
+    from .robot import P3DXParams, realistic_floor
+    from .sensors import SonarRing
+    from .vision.render import CARD_HSV, Lighting, hsv, make_scene
+    DISTRACTORS = MISSION_LOOKALIKES
+    perturb = perturb or {}
+    rng = np.random.default_rng(seed)
+    world_map = mission_world(distractors, obstacles)      # what the robot's map says
+    world = world_map
+    if perturb.get("moved_furniture"):                      # reality differs from the map
+        C = world_map.circles.copy()
+        movable = np.arange(len(report_map_circles()), len(C))
+        for i in movable:
+            a = rng.uniform(0, 2 * np.pi)
+            C[i, :2] += 500 * np.array([np.cos(a), np.sin(a)])
+        world = World(world_map.segments, C)
+    scene = make_scene(world, rng)
+    if distractors:
+        k = len(DISTRACTORS)
+        scene.furniture_rgb[-k:] = [hsv(CARD_HSV[0] + rng.uniform(-0.02, 0.02), rng.uniform(0.7, 0.9),
+                                        rng.uniform(0.7, 0.9)) for _ in range(k)]
+        scene.furniture_h[-k:] = rng.uniform(800, 1100, k)
+    params = realistic_floor() if floor == "realistic" else P3DXParams()
+    if "enc_scale" in perturb:
+        params.enc_scale_left, params.enc_scale_right = perturb["enc_scale"]
+    if "scrub" in perturb:
+        params.scrub_coeff = perturb["scrub"]
+    light = Lighting.random(rng, perturb.get("lighting_strength", lighting_strength))
+    sonar = SonarRing(noise_std_frac=perturb.get("sonar_noise", 0.01), dropout_p=perturb.get("sonar_dropout", 0.0))
+    sim = SimRobot(world, scene, params, light, seed=seed, sonar=sonar,
+                   camera_fov_deg=perturb.get("camera_fov_deg", 60.0),
+                   camera_yaw_deg=perturb.get("camera_yaw_deg", 0.0))
+    sim.reset(0.0, 0.0, 0.0)
+    # odometry models are calibrated on the floor the robot actually drives on
+    ctrl = MissionController(cfg, world_map, seed=seed, odometry_models=f"models/odometry_{floor}.npz")
+    ctrl.reset(Pose(0.0, 0.0, 0.0))
+    path, ppath = [], []
+    route_time, err_n5, still, success, collided = None, None, 0, False, False
+    leg, person = 1, None
+    while sim.t < max_time:
+        if ctrl.phase == "track" and person is None:      # the person appears at n5
+            route_time = sim.t
+            p = sim.pose
+            err_n5 = euclidean(p.x, p.y, *REPORT_NODES[4])
+            person = PERSON_ROUTE[0].copy()
+        if person is not None:
+            gap = np.hypot(*(person - (sim.pose.x, sim.pose.y)))
+            if leg < len(PERSON_ROUTE) and gap < 2500:
+                d = PERSON_ROUTE[leg] - person
+                n = np.linalg.norm(d)
+                person = person + (d / n * min(person_speed * DT, n) if n > 1e-9 else 0)
+                if np.linalg.norm(PERSON_ROUTE[leg] - person) < 1e-6:
+                    leg += 1
+            sim.person = person
+        obs = sim.observe()
+        cmd = ctrl.step(obs)
+        sim.command(*cmd)
+        path.append((sim.pose.x, sim.pose.y))
+        ppath.append(tuple(person) if person is not None else (np.nan, np.nan))
+        if sim.collided():
+            collided = True
+            break
+        if person is not None and leg >= len(PERSON_ROUTE):
+            gap = np.hypot(*(person - (sim.pose.x, sim.pose.y)))
+            stopped = abs(cmd[0] + cmd[1]) < 1e-6
+            still = still + 1 if (stopped and gap < 1100) else 0
+            if still >= 10:
+                success = True
+                break
+    return MissionResult(route_time is not None, route_time or float("nan"), err_n5, success, collided,
+                         round(sim.t, 1), np.array(path), np.array(ppath), ctrl.phase)

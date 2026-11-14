@@ -88,6 +88,20 @@ class OdometryEstimator:
         pass
 
 
+# ------------------------------------------------------------ sonar model
+def expected_sonar(world: World, P, sonar: SonarRing | None = None):
+    """Noise-free sonar ranges the map predicts for pose(s) P (n, 3) -> (n, 8)."""
+    s = sonar or SonarRing()
+    P = np.atleast_2d(P)
+    beam = P[:, 2:3] + np.deg2rad(SONAR_ANGLES_DEG)[None, :]                 # (n, 8)
+    sx = P[:, 0:1] + s.mount_radius * np.cos(beam)
+    sy = P[:, 1:2] + s.mount_radius * np.sin(beam)
+    k = s.rays_per_beam
+    ang = (beam[..., None] + s._offsets[None, None, :]).ravel()
+    r = world.raycast(np.repeat(sx.ravel(), k), np.repeat(sy.ravel(), k), ang, s.max_range)
+    return np.clip(r.reshape(len(P), 8, k).min(axis=2), s.min_range, s.max_range)
+
+
 # ------------------------------------------------------------ particle filter
 class MCL:
     """Monte Carlo Localisation (Thrun, Burgard & Fox, *Probabilistic Robotics*).
@@ -130,14 +144,7 @@ class MCL:
         self.ticks += 1
 
     def expected_ranges(self, P):
-        s = self.sonar
-        beam = P[:, 2:3] + np.deg2rad(SONAR_ANGLES_DEG)[None, :]                 # (n, 8)
-        sx = P[:, 0:1] + s.mount_radius * np.cos(beam)
-        sy = P[:, 1:2] + s.mount_radius * np.sin(beam)
-        k = s.rays_per_beam
-        ang = (beam[..., None] + s._offsets[None, None, :]).ravel()
-        r = self.world.raycast(np.repeat(sx.ravel(), k), np.repeat(sy.ravel(), k), ang, s.max_range)
-        return np.clip(r.reshape(len(P), 8, k).min(axis=2), s.min_range, s.max_range)
+        return expected_sonar(self.world, P, self.sonar)
 
     def correct(self, sonar_mm):
         if self.ticks % self.update_every:

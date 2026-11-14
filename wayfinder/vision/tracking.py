@@ -83,16 +83,24 @@ class BearingKalman:
 
 class KalmanController:
     def __init__(self, detector, k_turn=2.0, w_max=200.0 / AXLE, spin_above=np.deg2rad(25),
-                 reacquire_after=30, candidate_p=0.15):
+                 reacquire_after=30, candidate_p=0.15, confirm_frames=1, lose_after=None):
+        """confirm_frames: consecutive consistent detections (within 6 deg) needed to
+        start a track; lose_after: ticks without an accepted detection before the track
+        is dropped and the robot searches again. The step-4 benchmark uses the defaults
+        (1, never); the step-5 mission, which starts by searching a cluttered room,
+        uses 3 and 30."""
         self.detector = detector
         self.k, self.w_max, self.spin_above = k_turn, w_max, spin_above
         self.reacquire_after = reacquire_after
         self.candidate_p = candidate_p
+        self.confirm_frames, self.lose_after = confirm_frames, lose_after
         self.name = f"{detector.name} + Kalman tracker"
 
     def reset(self, odom):
         self.kf = BearingKalman()
         self.misses = 0
+        self.pending = []
+        self.search_dir = 1.0
         self.last_detection = None
 
     def _candidates(self, img):
@@ -112,12 +120,24 @@ class KalmanController:
     def act(self, img, sonar, odom):
         cands = [wrap_pi(odom.th + pixel_to_bearing(xc)) for xc in self._candidates(img)]
         self.last_detection = None
+        if self.kf.x is not None and self.lose_after and self.misses >= self.lose_after:
+            self.search_dir = 1.0 if self.kf.x[1] >= 0 else -1.0     # search the way it went
+            self.kf.x, self.misses, self.pending = None, 0, []
         if self.kf.x is None:
             if cands:
-                self.kf.init(cands[0])
-                self.last_detection = cands[0]
-            else:                                   # never seen: search on the spot
-                return np.array([-0.5 * V, 0.5 * V])
+                c = cands[0]
+                if self.pending and abs(wrap_pi(c - self.pending[-1])) > np.deg2rad(6):
+                    self.pending = []
+                self.pending.append(c)
+                if len(self.pending) >= self.confirm_frames:
+                    self.kf.init(c)
+                    self.pending = []
+                    self.last_detection = c
+                else:
+                    return np.zeros(2)               # hold still while confirming
+            else:                                   # nothing seen: search on the spot
+                self.pending = []
+                return np.array([-0.5 * V, 0.5 * V]) * self.search_dir
         else:
             self.kf.predict(DT)
             if cands:

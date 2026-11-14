@@ -131,12 +131,17 @@ def _shade(d):
     return 1.0 / (1.0 + d / 7000.0)
 
 
-def render(scene: Scene, pose: Pose, target_xy=None, lighting: Lighting | None = None, rng=None):
-    """Returns (image float32 (H, W, 3) in [0, 1], ids uint8 (H, W), label dict)."""
+def render(scene: Scene, pose: Pose, target_xy=None, lighting: Lighting | None = None, rng=None,
+           fov_deg: float = 60.0, yaw_deg: float = 0.0):
+    """Returns (image float32 (H, W, 3) in [0, 1], ids uint8 (H, W), label dict).
+    fov_deg / yaw_deg model a camera that differs from the nominal one (step-5 stress
+    test: wrong lens, crooked mounting); the defaults are the nominal camera."""
     lighting = lighting or Lighting()
     rng = rng or np.random.default_rng()
-    ang = pose.th + COL_ANGLE
-    cosa = np.cos(COL_ANGLE)
+    focal = FOCAL if fov_deg == 60.0 else (W / 2) / np.tan(np.deg2rad(fov_deg) / 2)
+    col_angle = COL_ANGLE if fov_deg == 60.0 else np.arctan((W / 2 - (np.arange(W) + 0.5)) / focal)
+    ang = pose.th + np.deg2rad(yaw_deg) + col_angle
+    cosa = np.cos(col_angle)
     img = np.empty((H, W, 3))
     ids = np.zeros((H, W), np.uint8)
     # background: ceiling and floor (floor darkens towards the horizon)
@@ -146,7 +151,8 @@ def render(scene: Scene, pose: Pose, target_xy=None, lighting: Lighting | None =
 
     def paint(d, z0, z1, rgb_cols, layer_id, valid):
         dp = np.maximum(d * cosa, 1.0)
-        top, bot = _row(z1, dp), _row(z0, dp)
+        top = H / 2 - focal * (z1 - CAM_HEIGHT) / dp
+        bot = H / 2 - focal * (z0 - CAM_HEIGHT) / dp
         m = (ROWS >= top[None, :]) & (ROWS < bot[None, :]) & valid[None, :]
         cols = np.broadcast_to((rgb_cols * _shade(d)[:, None])[None, :, :], (H, W, 3))
         img[m] = cols[m]
