@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 45 tests: eqs (1)-(11), report tables, simulator, steps 2-3
+pytest                                    # 58 tests: eqs (1)-(11), report tables, simulator, steps 2-4
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -33,6 +33,8 @@ python scripts/train_safety_critic.py     # learned collision-risk critic for v2
 
 python scripts/benchmark_navigation.py    # 5 controllers x 200 unseen rooms       (~1 min)
 python scripts/step3_localisation.py      # step 3: learn odometry, MCL, route tests (~1 min)
+python scripts/train_target_cnn.py        # step 4: render 22k frames, train the CNN (~12 min)
+python scripts/step4_tracking.py          # step 4: detection + closed-loop tracking (~3 min)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -178,6 +180,54 @@ The robot stops once it *believes* it is within y_d = 100 mm (eq. 3), so about 1
 - **The neural network only helps when the error isn't linear.** On the default floor, where the error *is* a pair of scale factors, linear calibration is already the right model and the network just matches it (61 vs 60 mm). The network earns its place only on the realistic floor, where turn-rate-dependent scrub is something a linear model can't express. That's the general lesson: learn what the physics model misses, not the physics.
 - **Caveats.** The realistic floor is a modelling assumption, not measured data. A real robot would need its own calibration drives (and the map MCL uses). MCL here starts from a known pose; global localisation from an unknown start would need more particles.
 
+## ML feature #4: seeing the target ✅
+
+**The problem.** The report's tracking phase finds the target by **colour thresholding** (OpenCV) and steers with eq. (5): turn if the blob is in the left or right third of the image, otherwise approach. Its conclusion was that tracking was "hampered by sensor and recognition limits". Steps 1-3 used a simplified camera that never produced an image. To test real recognition, step 4 adds a **camera renderer** (`wayfinder/vision/render.py`). It ray-casts 64 × 48 colour frames of walls, furniture and the person carrying the pink-red card, with varied lighting (brightness, colour cast, uneven light), sensor noise, and **look-alike red/pink furniture**: the classic colour-threshold trap.
+
+**What was built:**
+1. **The report's detector, tuned fairly** (`vision/colour_detector.py`). An HSV threshold plus largest blob, with thresholds grid-searched on 1,500 clean frames (99.9% correct there), as you would tune it in the lab.
+2. **A convolutional neural network** (`wayfinder/ml/cnn.py`), written from scratch in NumPy: 3 conv layers (12-24-32 filters), max-pooling, and a column head shared across the image, 9,994 parameters. It outputs, for each of 16 column bins, "the card is here", or "no card in view". It was trained on 20,000 rendered frames with random lighting and look-alikes (8 epochs, ~11 min on a laptop CPU, 97.3% validation accuracy). Gradients are checked against finite differences in the tests.
+3. **A Kalman-filter tracker** (`vision/tracking.py`). It filters the target's bearing (with a constant turn-rate model), predicts through missed frames, and **rejects detections that jump away from the prediction**. With the CNN it considers every column bin above 15% and keeps the one that agrees with the prediction. It steers proportionally instead of by thirds.
+
+### Detection: 1,000 unseen frames per condition
+
+![detection](results/step4_detection.png)
+
+| Condition | Colour threshold: right eq. 5 decision / false alarms | CNN: right eq. 5 decision / false alarms |
+|---|---|---|
+| Studio light, no look-alikes | 100% / 0% | 99% / 0.5% |
+| Varied light, no look-alikes | 89% / 13% | **99% / 0.2%** |
+| Studio light, look-alikes | 75% / 27% | **98% / 0.3%** |
+| Varied light, look-alikes | 68% / 34% | **97% / 1.0%** |
+
+"Right eq. 5 decision" means the detector's output makes eq. (5) choose correctly between left, centre, right and "nothing there". A false alarm is "I see the card" when it isn't in view.
+
+![frames](results/step4_example_frames.png)
+
+### Closed loop: the report's tracking phase, 10 runs each
+
+The person carries the card from n5 to n6 (report route) or along a dog-leg (turning route). *Clean* means studio light and no look-alikes; *hard* means three red bins beside the route and varied light. A run succeeds if the robot ends stopped in front of the person (within 1.1 m) at the end of the route.
+
+![tracking](results/step4_tracking_success.png)
+
+| Controller | Report route, clean | Report route, hard | Turning route, clean | Turning route, hard |
+|---|---|---|---|---|
+| Colour + eq. 5 (the report) | 100% | 10% | 100% | 10% |
+| Colour + Kalman | 100% | 10% | 100% | 10% |
+| CNN + eq. 5 | 100% | 60% | 100% | 100% |
+| **CNN + Kalman** | **100%** | **100%** | **100%** | **100%** |
+
+No controller collided in any run.
+
+![paths](results/step4_paths.png)
+
+**What this shows, honestly:**
+- **In clean conditions the report's pipeline is perfect**, which matches the report working in MobileSim. Colour thresholding is a sound method when the colour is unique and the light is steady.
+- **Look-alikes and changing light break it.** Its false-alarm rate rises to 34%, and in the hard runs it steers to a red bin and parks there (9 of 10 runs fail; about 85% of its "detections" point at the wrong thing). A Kalman filter can't rescue a detector that locks onto the wrong object from the first frame (Colour + Kalman: also 10%).
+- **The CNN fixes recognition.** It holds 97-99% across all conditions, with no wrong-object detections in any closed-loop run. It learned what a card held by a person looks like, not just "pink pixels".
+- **The Kalman controller fixes a control flaw that has nothing to do with vision.** CNN + eq. 5's four failures on the report route weren't detection errors. With the person in the centre third, eq. (5) never makes small corrections; it drifts beside a red bin, and eq. (4)'s "stop if anything is in front" sees the bin and stops the robot for good, 1.3 m short of the person. Proportional steering turns the bin out of the front sonars and carries on.
+- **Caveats.** The frames are rendered, not real camera images: the CNN would need fine-tuning on real frames (sim-to-real, step 5). Neither tracking controller has an avoidance layer (true of the report's tracking phase too), and the Kalman controller passes within about 5 cm of a bin on the report route. Pairing tracking with step 2's safe navigation is the obvious next join.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -186,8 +236,8 @@ The robot stops once it *believes* it is within y_d = 100 mm (eq. 3), so about 1
 | 2 ✅ | **Safe navigation**: sonar memory, safety-aware reward, warm-started fine-tuning (v2); learned safety critic + shield (tested, did not help) | 9.5% → 2.0% collisions, success 81% → 84.5% |
 | 2b | Follow-ups: rear-sonar / bumper sensor model, model-based shield that sweeps the robot's footprint through the sonar-memory map, critic trained on many more crash examples (or ensembles) | Remaining 2% flank and reverse contacts |
 | 3 ✅ | **Localisation**: learned odometry (linear calibration + NN residual) and Monte Carlo Localisation with sonar on the map | 35-60 cm drift → robot's belief correct to ~5 mm; the report's "wheel slippage and sensor noise" |
-| 4 | **Deep-learning target tracking**: CNN detector (YOLO-class) in place of colour thresholds, plus a Kalman/learned motion predictor that keeps following when the blob leaves the frame | Tracking phase "hampered by sensor and recognition limits" |
-| 5 | **Sim-to-real**: domain randomisation, PPO via Stable-Baselines3 on the same Gymnasium env, ROS 2 bridge to a real P3-DX | Results so far are simulation-only |
+| 4 ✅ | **Seeing the target**: rendered camera, NumPy CNN detector, Kalman bearing tracker with gating | Tracking "hampered by sensor and recognition limits": hard-condition success 10% → 100% |
+| 5 | **Sim-to-real + integration**: one controller combining steps 2-4 (track the person while avoiding obstacles, localised by MCL); domain randomisation and real-camera fine-tuning; PPO via Stable-Baselines3 on the same Gymnasium env; ROS 2 bridge to a real P3-DX | Results so far are simulation-only, and each step is tested on its own |
 
 ## Layout
 
@@ -197,9 +247,10 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             45 tests: report equations and tables, simulator, steps 2-3 (incl. gradient checks)
+tests/             58 tests: report equations and tables, simulator, steps 2-4 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
-                   safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3)
+                   safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
+                   target_cnn.npz (step 4, 9,994 params)
 results/           JSON metrics, training logs and figures
 ```
 

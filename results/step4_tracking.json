@@ -1,0 +1,1342 @@
+{
+ "colour_detector": {
+  "hue_tol": 0.02,
+  "s_min": 0.4,
+  "v_min": 0.3,
+  "clean_decision_accuracy": 0.9986666666666667
+ },
+ "detection": {
+  "Studio light, no look-alikes": {
+   "Colour threshold (report)": {
+    "eq5_decision_accuracy": 1.0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "median_xc_error_px": 0.0,
+    "wrong_place_rate": 0.007957559681697613
+   },
+   "CNN": {
+    "eq5_decision_accuracy": 0.987,
+    "recall": 1.0,
+    "false_alarm_rate": 0.004815409309791332,
+    "median_xc_error_px": 0.9478515689702149,
+    "wrong_place_rate": 0.0
+   }
+  },
+  "Varied light, no look-alikes": {
+   "Colour threshold (report)": {
+    "eq5_decision_accuracy": 0.888,
+    "recall": 0.94750656167979,
+    "false_alarm_rate": 0.12762520193861066,
+    "median_xc_error_px": 0.09395604395604273,
+    "wrong_place_rate": 0.027700831024930747
+   },
+   "CNN": {
+    "eq5_decision_accuracy": 0.986,
+    "recall": 0.9973753280839895,
+    "false_alarm_rate": 0.0016155088852988692,
+    "median_xc_error_px": 0.8588888247795561,
+    "wrong_place_rate": 0.0
+   }
+  },
+  "Studio light, look-alikes": {
+   "Colour threshold (report)": {
+    "eq5_decision_accuracy": 0.754,
+    "recall": 1.0,
+    "false_alarm_rate": 0.26582278481012656,
+    "median_xc_error_px": 0.0,
+    "wrong_place_rate": 0.2608695652173913
+   },
+   "CNN": {
+    "eq5_decision_accuracy": 0.982,
+    "recall": 0.9755434782608695,
+    "false_alarm_rate": 0.0031645569620253164,
+    "median_xc_error_px": 0.880133940969472,
+    "wrong_place_rate": 0.002785515320334262
+   }
+  },
+  "Varied light, look-alikes": {
+   "Colour threshold (report)": {
+    "eq5_decision_accuracy": 0.677,
+    "recall": 0.972972972972973,
+    "false_alarm_rate": 0.33650793650793653,
+    "median_xc_error_px": 0.24584123972169714,
+    "wrong_place_rate": 0.30833333333333335
+   },
+   "CNN": {
+    "eq5_decision_accuracy": 0.971,
+    "recall": 0.9783783783783784,
+    "false_alarm_rate": 0.009523809523809525,
+    "median_xc_error_px": 0.8941115009165785,
+    "wrong_place_rate": 0.011049723756906077
+   }
+  }
+ },
+ "closed_loop": {
+  "report route, clean": {
+   "Colour + eq. 5 (report)": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 50.09,
+    "wrong_detection_frac": 0.0
+   },
+   "Colour + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 50.029999999999994,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + eq. 5": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 50.1,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 49.98,
+    "wrong_detection_frac": 0.0
+   }
+  },
+  "report route, hard": {
+   "Colour + eq. 5 (report)": {
+    "success_rate": 0.1,
+    "collisions": 0,
+    "mean_time_success_s": 50.3,
+    "wrong_detection_frac": 0.882808595702149
+   },
+   "Colour + Kalman": {
+    "success_rate": 0.1,
+    "collisions": 0,
+    "mean_time_success_s": 49.8,
+    "wrong_detection_frac": 0.8821089455272364
+   },
+   "CNN + eq. 5": {
+    "success_rate": 0.6,
+    "collisions": 0,
+    "mean_time_success_s": 50.0,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 50.05,
+    "wrong_detection_frac": 0.0
+   }
+  },
+  "turning route, clean": {
+   "Colour + eq. 5 (report)": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 56.05,
+    "wrong_detection_frac": 0.0
+   },
+   "Colour + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 55.86,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + eq. 5": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 56.11,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 55.910000000000004,
+    "wrong_detection_frac": 0.0
+   }
+  },
+  "turning route, hard": {
+   "Colour + eq. 5 (report)": {
+    "success_rate": 0.1,
+    "collisions": 0,
+    "mean_time_success_s": 55.7,
+    "wrong_detection_frac": 0.8322338830584707
+   },
+   "Colour + Kalman": {
+    "success_rate": 0.1,
+    "collisions": 0,
+    "mean_time_success_s": 55.7,
+    "wrong_detection_frac": 0.835632183908046
+   },
+   "CNN + eq. 5": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 56.080000000000005,
+    "wrong_detection_frac": 0.0
+   },
+   "CNN + Kalman": {
+    "success_rate": 1.0,
+    "collisions": 0,
+    "mean_time_success_s": 55.959999999999994,
+    "wrong_detection_frac": 0.0
+   }
+  }
+ },
+ "closed_loop_runs": {
+  "report route, clean": {
+   "Colour + eq. 5 (report)": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.5,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "Colour + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + eq. 5": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.5,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.5,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ]
+  },
+  "report route, hard": {
+   "Colour + eq. 5 (report)": [
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9560219890054973
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9550224887556222
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.960519740129935
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9565217391304348
+    }
+   ],
+   "Colour + Kalman": [
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.9995002498750625,
+     "wrong_frac": 0.9995002498750625
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9995002498750625
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9555222388805598
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.9995002498750625,
+     "wrong_frac": 0.9510244877561219
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9610194902548725
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 1.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9545227386306847
+    }
+   ],
+   "CNN + eq. 5": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 50.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 49.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ]
+  },
+  "turning route, clean": {
+   "Colour + eq. 5 (report)": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "Colour + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + eq. 5": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.5,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.6,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ]
+  },
+  "turning route, hard": {
+   "Colour + eq. 5 (report)": [
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9525237381309345
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9065467266366817
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.9805097451274363,
+     "wrong_frac": 0.9375312343828086
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9260369815092454
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9245377311344328
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9105447276361819
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9270364817591205
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9110444777611194
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9265367316341829
+    }
+   ],
+   "Colour + Kalman": [
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.9995002498750625,
+     "wrong_frac": 0.999000499750125
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9120439780109945
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.9685157421289355,
+     "wrong_frac": 0.9290354822588706
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9230384807596201
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 0.999000499750125,
+     "wrong_frac": 0.9215392303848076
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9160419790104948
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.9230384807596201
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.912543728135932
+    },
+    {
+     "success": false,
+     "collided": false,
+     "time": 200.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.920039980009995
+    }
+   ],
+   "CNN + eq. 5": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.4,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ],
+   "CNN + Kalman": [
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.3,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.2,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.0,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.8,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.9,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 55.7,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    },
+    {
+     "success": true,
+     "collided": false,
+     "time": 56.1,
+     "detected_frac": 1.0,
+     "wrong_frac": 0.0
+    }
+   ]
+  }
+ }
+}
