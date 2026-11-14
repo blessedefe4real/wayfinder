@@ -1,0 +1,1164 @@
+{
+ "learning": {
+  "default": {
+   "calibration_ticks": 185846,
+   "validation_ticks": 18665,
+   "linear_A": [
+    [
+     0.4991250237853236,
+     0.500365401902915
+    ],
+    [
+     -0.003025378371031621,
+     0.0030328820895629883
+    ]
+   ],
+   "per_tick_rms_error_val": {
+    "raw": [
+     0.12561643194682673,
+     0.008820847856306954,
+     0.0007528727709537889
+    ],
+    "linear": [
+     0.12439613721938976,
+     0.00869166778800018,
+     0.0007482795036923484
+    ],
+    "learned": [
+     0.12439726595001538,
+     0.008691660609616316,
+     0.0007482735273152099
+    ]
+   },
+   "nn_val_mse_first_last": [
+    1.0045118960514443,
+    1.00452031112459
+   ]
+  },
+  "realistic": {
+   "calibration_ticks": 185846,
+   "validation_ticks": 18665,
+   "linear_A": [
+    [
+     0.49912714322803015,
+     0.5003672082948845
+    ],
+    [
+     -0.002948873975159517,
+     0.0029557937316540823
+    ]
+   ],
+   "per_tick_rms_error_val": {
+    "raw": [
+     0.12561273517000546,
+     0.009373073879133376,
+     0.002162428790754392
+    ],
+    "linear": [
+     0.12440539240252158,
+     0.008719989401799251,
+     0.0009306120630720463
+    ],
+    "learned": [
+     0.12438413966357868,
+     0.00854011593309561,
+     0.0007274139464942537
+    ]
+   },
+   "nn_val_mse_first_last": [
+    0.8817605834963785,
+    0.8630853819980127
+   ]
+  }
+ },
+ "summary": {
+  "default": {
+   "closed_loop": {
+    "Raw odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 416.6593001545363,
+     "true_arrival_error_max_mm": 590.1407847583239,
+     "belief_error_at_arrival_mean_mm": 368.044324652798,
+     "mean_time_s": 139.12
+    },
+    "Linear calibration": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 122.3572423834008,
+     "true_arrival_error_max_mm": 225.5023310091592,
+     "belief_error_at_arrival_mean_mm": 56.71597653329127,
+     "mean_time_s": 139.23
+    },
+    "Learned odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 120.62637571419059,
+     "true_arrival_error_max_mm": 214.5965757070497,
+     "belief_error_at_arrival_mean_mm": 54.23312668758994,
+     "mean_time_s": 139.23999999999998
+    },
+    "MCL + raw odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 95.39815553345625,
+     "true_arrival_error_max_mm": 103.03675415243511,
+     "belief_error_at_arrival_mean_mm": 3.5090337130803513,
+     "mean_time_s": 139.26999999999998
+    },
+    "MCL + learned odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 93.61798002096373,
+     "true_arrival_error_max_mm": 96.85827572922294,
+     "belief_error_at_arrival_mean_mm": 3.4181130801080295,
+     "mean_time_s": 139.28
+    }
+   },
+   "replay": {
+    "Raw odometry": {
+     "final_error_mean_mm": 368.044324652798,
+     "rms_error_mean_mm": 151.2811838918144,
+     "max_error_mean_mm": 368.044324652798
+    },
+    "Linear calibration": {
+     "final_error_mean_mm": 60.181121513948334,
+     "rms_error_mean_mm": 28.36276980053101,
+     "max_error_mean_mm": 61.50754942162291
+    },
+    "Learned odometry": {
+     "final_error_mean_mm": 60.740512878383,
+     "rms_error_mean_mm": 28.401712940255614,
+     "max_error_mean_mm": 62.265741202520914
+    },
+    "MCL + raw odometry": {
+     "final_error_mean_mm": 4.121614563400493,
+     "rms_error_mean_mm": 5.226613208325423,
+     "max_error_mean_mm": 12.339606688156426
+    },
+    "MCL + raw odometry (sonar blackout)": {
+     "final_error_mean_mm": 110.26057174021605,
+     "rms_error_mean_mm": 31.915469586619118,
+     "max_error_mean_mm": 110.26057174021605
+    },
+    "MCL + learned odometry": {
+     "final_error_mean_mm": 3.3145155286015475,
+     "rms_error_mean_mm": 5.068866641214899,
+     "max_error_mean_mm": 11.993319540895499
+    },
+    "MCL + learned odometry (sonar blackout)": {
+     "final_error_mean_mm": 39.22968108660532,
+     "rms_error_mean_mm": 13.749132599837349,
+     "max_error_mean_mm": 39.85280675274187
+    }
+   }
+  },
+  "realistic": {
+   "closed_loop": {
+    "Raw odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 630.9446818258377,
+     "true_arrival_error_max_mm": 805.3570205449719,
+     "belief_error_at_arrival_mean_mm": 586.5861632418801,
+     "mean_time_s": 139.12
+    },
+    "Linear calibration": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 231.4678152362497,
+     "true_arrival_error_max_mm": 294.1816999282749,
+     "belief_error_at_arrival_mean_mm": 228.22094621411298,
+     "mean_time_s": 139.37999999999997
+    },
+    "Learned odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 165.89364999253638,
+     "true_arrival_error_max_mm": 308.1761795276205,
+     "belief_error_at_arrival_mean_mm": 97.78067463001432,
+     "mean_time_s": 139.31
+    },
+    "MCL + raw odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 98.75920314259352,
+     "true_arrival_error_max_mm": 110.39400140308253,
+     "belief_error_at_arrival_mean_mm": 4.985009955719135,
+     "mean_time_s": 139.29000000000002
+    },
+    "MCL + learned odometry": {
+     "reached_n5": 10,
+     "collisions": 0,
+     "true_arrival_error_mean_mm": 95.19975360351899,
+     "true_arrival_error_max_mm": 100.81925922685235,
+     "belief_error_at_arrival_mean_mm": 3.373601538106292,
+     "mean_time_s": 139.31
+    }
+   },
+   "replay": {
+    "Raw odometry": {
+     "final_error_mean_mm": 586.5861632418801,
+     "rms_error_mean_mm": 238.46945348725922,
+     "max_error_mean_mm": 586.5861632418801
+    },
+    "Linear calibration": {
+     "final_error_mean_mm": 226.00187067486362,
+     "rms_error_mean_mm": 93.91113285016061,
+     "max_error_mean_mm": 226.84622125463233
+    },
+    "Learned odometry": {
+     "final_error_mean_mm": 102.28652654105353,
+     "rms_error_mean_mm": 49.01017346585335,
+     "max_error_mean_mm": 103.51558767127138
+    },
+    "MCL + raw odometry": {
+     "final_error_mean_mm": 6.178158006127783,
+     "rms_error_mean_mm": 5.357324209393303,
+     "max_error_mean_mm": 12.296784278955213
+    },
+    "MCL + raw odometry (sonar blackout)": {
+     "final_error_mean_mm": 115.68279935343362,
+     "rms_error_mean_mm": 34.31160983278979,
+     "max_error_mean_mm": 115.68279935343362
+    },
+    "MCL + learned odometry": {
+     "final_error_mean_mm": 5.17663265808438,
+     "rms_error_mean_mm": 5.207533850518018,
+     "max_error_mean_mm": 12.372464898518901
+    },
+    "MCL + learned odometry (sonar blackout)": {
+     "final_error_mean_mm": 37.296500981115685,
+     "rms_error_mean_mm": 12.989261870544084,
+     "max_error_mean_mm": 37.9534588300671
+    }
+   }
+  }
+ },
+ "closed_loop_runs": {
+  "default": {
+   "Raw odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 360.72030595405437,
+     "mean_est_error_mm": 99.73664653609988,
+     "est_error_at_arrival_mm": 312.3026199969263
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 590.1407847583239,
+     "mean_est_error_mm": 171.03218391453325,
+     "est_error_at_arrival_mm": 548.2950242846732
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 386.46516705869317,
+     "mean_est_error_mm": 116.1091880696317,
+     "est_error_at_arrival_mm": 337.0852347085878
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 392.51389298493314,
+     "mean_est_error_mm": 117.63265936838404,
+     "est_error_at_arrival_mm": 339.53502766698
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 422.6519532524499,
+     "mean_est_error_mm": 109.04939151542582,
+     "est_error_at_arrival_mm": 374.217623370075
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 138.9,
+     "true_arrival_error_mm": 441.3678437057198,
+     "mean_est_error_mm": 130.57238227506537,
+     "est_error_at_arrival_mm": 389.02090145613323
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 365.81231870545275,
+     "mean_est_error_mm": 112.72408079906526,
+     "est_error_at_arrival_mm": 312.95726898581296
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 465.3665518605815,
+     "mean_est_error_mm": 135.91708592683653,
+     "est_error_at_arrival_mm": 417.49806287246025
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 356.4782628421119,
+     "mean_est_error_mm": 117.36156193477524,
+     "est_error_at_arrival_mm": 298.63306790451094
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 385.0759204230422,
+     "mean_est_error_mm": 89.32586413082853,
+     "est_error_at_arrival_mm": 350.8984152818204
+    }
+   ],
+   "Linear calibration": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 100.03198568088303,
+     "mean_est_error_mm": 13.859437889218833,
+     "est_error_at_arrival_mm": 50.69087660821917
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 225.5023310091592,
+     "mean_est_error_mm": 58.63096173387978,
+     "est_error_at_arrival_mm": 170.77102626108822
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 113.80129613416291,
+     "mean_est_error_mm": 19.491588896729652,
+     "est_error_at_arrival_mm": 25.211069355715356
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 117.85495476782027,
+     "mean_est_error_mm": 12.583514647722854,
+     "est_error_at_arrival_mm": 55.61716364074396
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 96.86924527571507,
+     "mean_est_error_mm": 6.138761042727253,
+     "est_error_at_arrival_mm": 20.608525437847437
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 127.61186040424067,
+     "mean_est_error_mm": 23.1123827050395,
+     "est_error_at_arrival_mm": 31.80935645470269
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 123.66126416600763,
+     "mean_est_error_mm": 15.923434859490811,
+     "est_error_at_arrival_mm": 65.43257019792587
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 124.74337717457117,
+     "mean_est_error_mm": 20.43744736304836,
+     "est_error_at_arrival_mm": 41.85787223747335
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 133.92535821542063,
+     "mean_est_error_mm": 26.285195930981107,
+     "est_error_at_arrival_mm": 67.45713635134744
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 59.570751006027436,
+     "mean_est_error_mm": 25.535887684076886,
+     "est_error_at_arrival_mm": 37.70416878784924
+    }
+   ],
+   "Learned odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 104.34178694655759,
+     "mean_est_error_mm": 14.072751668162285,
+     "est_error_at_arrival_mm": 54.91955516638396
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 214.5965757070497,
+     "mean_est_error_mm": 55.20891126668953,
+     "est_error_at_arrival_mm": 156.5514285448017
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 111.92351310218922,
+     "mean_est_error_mm": 18.531340122591864,
+     "est_error_at_arrival_mm": 28.42428640455862
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 117.82653156551896,
+     "mean_est_error_mm": 12.843404128364607,
+     "est_error_at_arrival_mm": 50.683949434030716
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 94.7807981454669,
+     "mean_est_error_mm": 5.998381608953084,
+     "est_error_at_arrival_mm": 14.284520770936702
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 126.81997728593194,
+     "mean_est_error_mm": 22.099026129656686,
+     "est_error_at_arrival_mm": 27.914191502051867
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 118.73933047177007,
+     "mean_est_error_mm": 14.373963568164195,
+     "est_error_at_arrival_mm": 59.281217766578095
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 117.90545086107299,
+     "mean_est_error_mm": 17.819075541314383,
+     "est_error_at_arrival_mm": 28.99790430448009
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 140.37057469214884,
+     "mean_est_error_mm": 28.33999589757813,
+     "est_error_at_arrival_mm": 81.59123866446924
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 58.959218364199614,
+     "mean_est_error_mm": 26.15048941795448,
+     "est_error_at_arrival_mm": 39.68297431760835
+    }
+   ],
+   "MCL + raw odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 96.53673286301478,
+     "mean_est_error_mm": 4.848009217431564,
+     "est_error_at_arrival_mm": 5.242500517565734
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.6,
+     "true_arrival_error_mm": 90.12543463932217,
+     "mean_est_error_mm": 4.162563977543649,
+     "est_error_at_arrival_mm": 3.5898584263504616
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 90.65934103306893,
+     "mean_est_error_mm": 2.966338218539245,
+     "est_error_at_arrival_mm": 4.522820201325841
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 94.82434821403432,
+     "mean_est_error_mm": 4.297623366738257,
+     "est_error_at_arrival_mm": 2.501343786851261
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 96.40599133715641,
+     "mean_est_error_mm": 3.8004258630809473,
+     "est_error_at_arrival_mm": 5.956344858546604
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 103.03675415243511,
+     "mean_est_error_mm": 4.869661572126259,
+     "est_error_at_arrival_mm": 4.334144434717408
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 94.18083250034039,
+     "mean_est_error_mm": 4.49349994750357,
+     "est_error_at_arrival_mm": 3.842118666049839
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 92.45308832748658,
+     "mean_est_error_mm": 5.014283132962857,
+     "est_error_at_arrival_mm": 2.6306858235550727
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 94.91525823269536,
+     "mean_est_error_mm": 3.7150422684049507,
+     "est_error_at_arrival_mm": 1.5697142782013436
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 100.84377403500841,
+     "mean_est_error_mm": 4.250980037302005,
+     "est_error_at_arrival_mm": 0.9008061376399409
+    }
+   ],
+   "MCL + learned odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 96.45107667292055,
+     "mean_est_error_mm": 4.410426090990719,
+     "est_error_at_arrival_mm": 1.3237736405383709
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 95.97139009866103,
+     "mean_est_error_mm": 4.421468735663028,
+     "est_error_at_arrival_mm": 4.862862108060106
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 96.85827572922294,
+     "mean_est_error_mm": 2.9392446242873507,
+     "est_error_at_arrival_mm": 3.6362936727306
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 94.14137329742978,
+     "mean_est_error_mm": 4.555909808138669,
+     "est_error_at_arrival_mm": 3.117117660559799
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 96.36117281011241,
+     "mean_est_error_mm": 3.724844695848473,
+     "est_error_at_arrival_mm": 2.557519133511491
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 91.43992061643621,
+     "mean_est_error_mm": 3.750816257790539,
+     "est_error_at_arrival_mm": 5.981849589824784
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 86.24206222328917,
+     "mean_est_error_mm": 4.931229940214609,
+     "est_error_at_arrival_mm": 4.5584849331182
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 91.8503204444902,
+     "mean_est_error_mm": 3.82221839722104,
+     "est_error_at_arrival_mm": 0.3207935677011869
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 91.97736609561915,
+     "mean_est_error_mm": 3.7065639653990408,
+     "est_error_at_arrival_mm": 3.0700030158117264
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 94.88684222145594,
+     "mean_est_error_mm": 3.694919800195344,
+     "est_error_at_arrival_mm": 4.752433479224033
+    }
+   ]
+  },
+  "realistic": {
+   "Raw odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 574.5204820775133,
+     "mean_est_error_mm": 165.0294336199883,
+     "est_error_at_arrival_mm": 530.9803579303606
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 805.3570205449719,
+     "mean_est_error_mm": 235.07316512170928,
+     "est_error_at_arrival_mm": 765.3574824145759
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 598.7291308432226,
+     "mean_est_error_mm": 180.01290934456503,
+     "est_error_at_arrival_mm": 555.3060605833184
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 605.3184668722078,
+     "mean_est_error_mm": 182.05597327670225,
+     "est_error_at_arrival_mm": 557.7689690665276
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 638.9132814326941,
+     "mean_est_error_mm": 174.70329593580007,
+     "est_error_at_arrival_mm": 592.7997333345577
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 138.9,
+     "true_arrival_error_mm": 656.0789396352845,
+     "mean_est_error_mm": 194.8871308255941,
+     "est_error_at_arrival_mm": 607.5601628439745
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 577.8732898451638,
+     "mean_est_error_mm": 176.86590381430506,
+     "est_error_at_arrival_mm": 531.3807096378289
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 682.7364378028957,
+     "mean_est_error_mm": 201.23701229843547,
+     "est_error_at_arrival_mm": 637.7924404311385
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 566.218616922833,
+     "mean_est_error_mm": 179.59306577838004,
+     "est_error_at_arrival_mm": 516.6734158814834
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 603.7011522815905,
+     "mean_est_error_mm": 154.84488312893677,
+     "est_error_at_arrival_mm": 570.2423002950355
+    }
+   ],
+   "Linear calibration": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.6,
+     "true_arrival_error_mm": 271.32462130085213,
+     "mean_est_error_mm": 82.45112573239963,
+     "est_error_at_arrival_mm": 276.56840641853324
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 107.48133920847803,
+     "mean_est_error_mm": 31.735858628049147,
+     "est_error_at_arrival_mm": 56.13496519644258
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 244.34743176854997,
+     "mean_est_error_mm": 68.41929803565952,
+     "est_error_at_arrival_mm": 241.58098038805716
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 289.54636054344127,
+     "mean_est_error_mm": 77.98671349240892,
+     "est_error_at_arrival_mm": 286.9324465432244
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 212.7536332346591,
+     "mean_est_error_mm": 72.9063271752182,
+     "est_error_at_arrival_mm": 220.2309511227752
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.6,
+     "true_arrival_error_mm": 203.34312855180744,
+     "mean_est_error_mm": 55.5591213053749,
+     "est_error_at_arrival_mm": 194.55446884308637
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 273.90857480916156,
+     "mean_est_error_mm": 73.23218741168027,
+     "est_error_at_arrival_mm": 280.2842749499288
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 196.96763510473377,
+     "mean_est_error_mm": 58.217651437700674,
+     "est_error_at_arrival_mm": 194.5894177071243
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 294.1816999282749,
+     "mean_est_error_mm": 78.76972434010564,
+     "est_error_at_arrival_mm": 290.22089142622997
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 220.82372791253897,
+     "mean_est_error_mm": 90.85096713755344,
+     "est_error_at_arrival_mm": 241.11265954572784
+    }
+   ],
+   "Learned odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 127.84514091377656,
+     "mean_est_error_mm": 20.481522136622704,
+     "est_error_at_arrival_mm": 51.39961848066513
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.0,
+     "true_arrival_error_mm": 308.1761795276205,
+     "mean_est_error_mm": 86.10442360297913,
+     "est_error_at_arrival_mm": 257.84763940805334
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 144.48484756490882,
+     "mean_est_error_mm": 37.694355135328806,
+     "est_error_at_arrival_mm": 69.59919142060855
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 135.68261385123455,
+     "mean_est_error_mm": 27.94738830723749,
+     "est_error_at_arrival_mm": 49.07525121365772
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 170.446497295707,
+     "mean_est_error_mm": 30.263724605636952,
+     "est_error_at_arrival_mm": 117.4165967027857
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 182.52933118603556,
+     "mean_est_error_mm": 46.81878000612854,
+     "est_error_at_arrival_mm": 112.69746167890239
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 142.914132304282,
+     "mean_est_error_mm": 31.60331403790133,
+     "est_error_at_arrival_mm": 58.91839889729296
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.6,
+     "true_arrival_error_mm": 183.172180193091,
+     "mean_est_error_mm": 44.967471790228394,
+     "est_error_at_arrival_mm": 120.42693280579485
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 146.91106009662198,
+     "mean_est_error_mm": 37.90208620984171,
+     "est_error_at_arrival_mm": 57.21758569119823
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 116.77451699208589,
+     "mean_est_error_mm": 17.65263168356591,
+     "est_error_at_arrival_mm": 83.20807000118441
+    }
+   ],
+   "MCL + raw odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 99.14841558322684,
+     "mean_est_error_mm": 5.487882067784738,
+     "est_error_at_arrival_mm": 8.565790252014217
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 98.92633802301782,
+     "mean_est_error_mm": 5.999571938187318,
+     "est_error_at_arrival_mm": 1.2145613949076701
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 89.4759093383873,
+     "mean_est_error_mm": 4.986225167620818,
+     "est_error_at_arrival_mm": 6.028356868964546
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 110.39400140308253,
+     "mean_est_error_mm": 5.648419990029759,
+     "est_error_at_arrival_mm": 11.40238462540228
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 102.16243731332598,
+     "mean_est_error_mm": 4.0861696284982445,
+     "est_error_at_arrival_mm": 2.266330016147724
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 100.39368675271625,
+     "mean_est_error_mm": 4.957257149117881,
+     "est_error_at_arrival_mm": 4.93500835063216
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 94.32773581320916,
+     "mean_est_error_mm": 3.940375384726893,
+     "est_error_at_arrival_mm": 2.8527367363280103
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 99.22577618644527,
+     "mean_est_error_mm": 3.477067286677189,
+     "est_error_at_arrival_mm": 4.252198741513208
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 93.56333556246659,
+     "mean_est_error_mm": 3.402597156609397,
+     "est_error_at_arrival_mm": 3.7055944434401824
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 99.9743954500574,
+     "mean_est_error_mm": 3.7970493577960944,
+     "est_error_at_arrival_mm": 4.62713812784135
+    }
+   ],
+   "MCL + learned odometry": [
+    {
+     "seed": 0,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 99.974850798212,
+     "mean_est_error_mm": 4.33886625877767,
+     "est_error_at_arrival_mm": 1.1738746244303426
+    },
+    {
+     "seed": 1,
+     "reached": true,
+     "collided": false,
+     "time": 139.3,
+     "true_arrival_error_mm": 90.22441067367927,
+     "mean_est_error_mm": 4.931109724545839,
+     "est_error_at_arrival_mm": 4.865831688159526
+    },
+    {
+     "seed": 2,
+     "reached": true,
+     "collided": false,
+     "time": 139.1,
+     "true_arrival_error_mm": 96.71500338052921,
+     "mean_est_error_mm": 3.7916300263366187,
+     "est_error_at_arrival_mm": 3.257396797930816
+    },
+    {
+     "seed": 3,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 100.81925922685235,
+     "mean_est_error_mm": 4.134171774696289,
+     "est_error_at_arrival_mm": 4.372038777964368
+    },
+    {
+     "seed": 4,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 94.19572186137253,
+     "mean_est_error_mm": 4.712901872016267,
+     "est_error_at_arrival_mm": 2.530557135893681
+    },
+    {
+     "seed": 5,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 99.64427083314686,
+     "mean_est_error_mm": 4.429600428205572,
+     "est_error_at_arrival_mm": 2.68641794658402
+    },
+    {
+     "seed": 6,
+     "reached": true,
+     "collided": false,
+     "time": 139.4,
+     "true_arrival_error_mm": 93.83181255694572,
+     "mean_est_error_mm": 2.8287185659165104,
+     "est_error_at_arrival_mm": 1.0232712861449338
+    },
+    {
+     "seed": 7,
+     "reached": true,
+     "collided": false,
+     "time": 139.6,
+     "true_arrival_error_mm": 91.15928771375155,
+     "mean_est_error_mm": 4.934168149949051,
+     "est_error_at_arrival_mm": 8.193104066404445
+    },
+    {
+     "seed": 8,
+     "reached": true,
+     "collided": false,
+     "time": 139.2,
+     "true_arrival_error_mm": 98.29148873464243,
+     "mean_est_error_mm": 3.8054719587958425,
+     "est_error_at_arrival_mm": 2.829633507724418
+    },
+    {
+     "seed": 9,
+     "reached": true,
+     "collided": false,
+     "time": 139.5,
+     "true_arrival_error_mm": 87.14143025605804,
+     "mean_est_error_mm": 3.1068408844714313,
+     "est_error_at_arrival_mm": 2.803889549826376
+    }
+   ]
+  }
+ }
+}

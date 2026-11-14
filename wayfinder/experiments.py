@@ -101,3 +101,76 @@ def run_tracking_phase(seed: int, world: World | None = None, max_time: float = 
     o, p = robot.odom, robot.pose
     return RunResult(round(t, 1), euclidean(o.x, o.y, *target), (o.x, o.y), (p.x, p.y),
                      euclidean(o.x, o.y, p.x, p.y), collided, np.array(path))
+
+
+# ------------------------------------------------------------------ step 3
+@dataclass
+class EstimatedRun:
+    time: float
+    reached: bool
+    true_arrival_error: float     # |true position - n5| when the robot believes it arrived
+    est_error: np.ndarray         # (T,) |estimate - truth| every tick
+    path: np.ndarray              # (T, 2) true positions
+    est_path: np.ndarray          # (T, 2) estimated positions
+    collided: bool
+    log: dict                     # encoders, sonar and truth, for offline replay
+
+
+def run_route_with_estimator(seed: int, estimator, params=None, world: World | None = None,
+                             max_time: float = 400.0) -> EstimatedRun:
+    """The report's odometry phase (origin -> n1..n5), but the go-to-node behaviour and
+    the untrap check use `estimator.pose` instead of raw odometry. Sonar is read at the
+    top of each tick, used by the avoid layer and offered to the estimator."""
+    from .robot import P3DXParams
+    rng = np.random.default_rng(seed)
+    world = world or report_map()
+    robot = P3DX(params=params or P3DXParams(), rng=rng)
+    robot.reset(0.0, 0.0, 0.0)
+    estimator.reset(robot.pose)
+    sonar = SonarRing()
+    goto = OdometryGoTo()
+    arb = Subsumption(v=goto.v, y_a=400.0, rng=rng)
+    nodes = REPORT_NODES[:5]
+    k, t, cmd = 0, 0.0, np.zeros(2)
+    path, est_path, err, collided, reached = [], [], [], False, False
+    log = {"enc": [], "sonar": [], "true": []}
+    while t < max_time:
+        s = sonar.read(robot.pose, world, rng)
+        estimator.correct(s)
+        est = estimator.pose
+        task, at_node, _ = goto(est, nodes[k])
+        if at_node:
+            if k == len(nodes) - 1:
+                reached = True
+                break
+            k += 1
+            continue
+        cmd = arb(s, est, task, cmd)
+        robot.step(*cmd, DT)
+        estimator.predict(*robot.last_encoder, DT)
+        t += DT
+        p, e = robot.pose, estimator.pose
+        log["enc"].append(robot.last_encoder); log["sonar"].append(s); log["true"].append((p.x, p.y, p.th))
+        path.append((p.x, p.y)); est_path.append((e.x, e.y))
+        err.append(euclidean(p.x, p.y, e.x, e.y))
+        if world.collides(p.x, p.y, robot.params.radius):
+            collided = True
+            break
+    p = robot.pose
+    return EstimatedRun(round(t, 1), reached, euclidean(p.x, p.y, *nodes[-1]), np.array(err),
+                        np.array(path), np.array(est_path), collided,
+                        {k: np.array(v) for k, v in log.items()})
+
+
+def replay(log: dict, estimator, start=(0.0, 0.0, 0.0)) -> np.ndarray:
+    """Run an estimator offline on a logged drive; returns |estimate - truth| per tick.
+    Every estimator sees exactly the same encoder and sonar data."""
+    from .robot import Pose
+    estimator.reset(Pose(*start))
+    err = np.empty(len(log["enc"]))
+    for i, ((eL, eR), s, (x, y, _)) in enumerate(zip(log["enc"], log["sonar"], log["true"])):
+        estimator.correct(s)
+        estimator.predict(eL, eR, DT)
+        e = estimator.pose
+        err[i] = np.hypot(e.x - x, e.y - y)
+    return err

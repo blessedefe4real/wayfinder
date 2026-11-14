@@ -22,6 +22,18 @@ class P3DXParams:
     enc_scale_left: float = 1.0015
     enc_scale_right: float = 0.9990
     enc_noise_std: float = 0.01
+    # floor contact (step 3): when the robot turns, castor scrub and tyre deformation
+    # make the body rotate less than the wheels imply. The body's turn rate is
+    #   w_body = w_wheels * (1 - scrub_coeff * |w_wheels|)   (w in rad/s)
+    # so the error grows with turn rate and is not a constant scale factor.
+    # 0 (default) keeps steps 1-2 unchanged; `realistic_floor()` turns it on.
+    scrub_coeff: float = 0.0
+
+
+def realistic_floor(**overrides) -> "P3DXParams":
+    """P3-DX on a carpet-like floor: ~1.2% under-rotation at the report's 0.6 rad/s
+    turn rate and ~3.6% at 1.8 rad/s. All other parameters as default."""
+    return P3DXParams(**{"scrub_coeff": 0.02, **overrides})
 
 
 @dataclass
@@ -68,9 +80,15 @@ class P3DX:
         vL_cmd, vR_cmd = np.clip(vL_cmd, -vmax, vmax), np.clip(vR_cmd, -vmax, vmax)
         vL = vL_cmd * (1 + self.rng.normal(0, p.slip_std))
         vR = vR_cmd * (1 + self.rng.normal(0, p.slip_std))
-        self.pose = integrate(self.pose, vL, vR, dt, p.axle_track)
-        # encoders measure the true wheel motion, with scale error and noise
+        bL, bR = vL, vR
+        if p.scrub_coeff:
+            v, w = 0.5 * (vL + vR), (vR - vL) / p.axle_track
+            w_body = w * (1 - p.scrub_coeff * abs(w))
+            bL, bR = v - w_body * p.axle_track / 2, v + w_body * p.axle_track / 2
+        self.pose = integrate(self.pose, bL, bR, dt, p.axle_track)
+        # encoders measure wheel rotation (not body motion), with scale error and noise
         eL = vL * p.enc_scale_left * (1 + self.rng.normal(0, p.enc_noise_std))
         eR = vR * p.enc_scale_right * (1 + self.rng.normal(0, p.enc_noise_std))
+        self.last_encoder = (eL, eR)      # mm/s, what ARIA reports for each wheel
         self.odom = integrate(self.odom, eL, eR, dt, p.axle_track)
         return vL, vR
