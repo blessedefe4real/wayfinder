@@ -24,8 +24,9 @@
    segments / circles: replace `report_map()` in the node.
 3. **Fine-tune the CNN on real camera frames** of your target. It was trained only on
    rendered 64x48 frames.
-4. **Mind the known gap:** the final 0.4 m to each waypoint has no obstacle avoidance
-   (see the step-5 stress test in the main README).
+4. **The bridge runs the step-6 stack** (`WAYFINDER_V6` in `wayfinder/mission.py`): the
+   swept-path safety envelope, safe give-up on blocked waypoints, map maintenance and
+   robust MCL.
 5. Start slowly, with the e-stop in reach. RosAria stops the robot if `cmd_vel` goes
    quiet for 600 ms, so a crashed node stops the robot.
 

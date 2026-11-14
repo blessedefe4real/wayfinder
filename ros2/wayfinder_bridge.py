@@ -30,7 +30,7 @@ from sensor_msgs.msg import Image, PointCloud2
 from sensor_msgs_py import point_cloud2
 
 from wayfinder.interface import Observation
-from wayfinder.mission import WAYFINDER, MissionController
+from wayfinder.mission import WAYFINDER_V6, MissionController
 from wayfinder.robot import Pose
 from wayfinder.ros_conversions import image_to_frame, pointcloud_to_sonar, twist_to_wheels, wheels_to_twist
 from wayfinder.world import report_map
@@ -44,7 +44,7 @@ class WayfinderBridge(Node):
         odom_t = p("odom_topic", "/pose").value
         image_t = p("image_topic", "/camera/image_raw").value
         cmd_t = p("cmd_topic", "/cmd_vel").value
-        self.ctrl = MissionController(WAYFINDER, report_map())   # replace with YOUR room's map
+        self.ctrl = MissionController(WAYFINDER_V6, report_map())   # replace with YOUR room's map
         self.ctrl.reset(Pose(0.0, 0.0, 0.0))
         self.sonar = np.full(8, 5000.0)
         self.enc = None

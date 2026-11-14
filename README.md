@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 68 tests: eqs (1)-(11), report tables, simulator, steps 2-5
+pytest                                    # 79 tests: eqs (1)-(11), report tables, simulator, steps 2-6
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -36,6 +36,8 @@ python scripts/step3_localisation.py      # step 3: learn odometry, MCL, route t
 python scripts/train_target_cnn.py        # step 4: render 22k frames, train the CNN (~12 min)
 python scripts/step4_tracking.py          # step 4: detection + closed-loop tracking (~3 min)
 python scripts/step5_mission.py           # step 5: full mission, ablations, stress test (~8 min)
+python scripts/step6_evaluation.py        # step 6: 400 missions on held-out runs (~65 min, resumable)
+python scripts/step6_map_figure.py 200    # step 6: what map maintenance did in one run
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -292,11 +294,57 @@ Steps 1-4 each fixed one weakness in isolation. Step 5 runs **the report's whole
 
 - **Robust to sensor degradation:** sonar noise, harsher light and a mis-mounted camera barely matter.
 - **Fragile to an out-of-date map.** That's the price of relying on it: MCL localises against it, and "is that echo the person?" asks it. In two runs a bin moved to within 12 cm of the n5 waypoint, and the robot clipped it on the final approach.
-- **A design gap found by this test:** the final 0.4 m to each waypoint uses eqs. 1-3, which have **no obstacle avoidance**. I found it on the test runs, so it's reported rather than patched and re-scored. The fix is the first item in the next steps.
+- **A design gap found by this test:** the final 0.4 m to each waypoint uses eqs. 1-3, which have **no obstacle avoidance**. I found it on the test runs, so it's reported rather than patched and re-scored. Step 6 fixes it.
+- **Correction (found in step 6):** the "map out of date" scenario was partly unfair. An audit of its runs showed moved furniture often landing on or right next to the person's path (in some runs the person walks through it) or 12-17 cm from a waypoint. No robot could complete those, so the 20% understates the controller. Step 6 tests the two situations separately and fairly.
 
 ### Running on a real P3-DX (ROS 2)
 
 `ros2/wayfinder_bridge.py` is an `rclpy` node that runs `MissionController` on a real robot: sonar point cloud, odometry and camera in; `cmd_vel` out; RosAria / ros2aria topic conventions. Its conversions (`wayfinder/ros_conversions.py`) are unit-tested. **The node itself is untested**, because no ROS 2 or robot was available. `ros2/README.md` lists what must be done first: calibrate odometry on your floor, map your room, and fine-tune the CNN on real frames.
+
+## Step 6: safety and an up-to-date map ✅
+
+Step 5's stress test left two gaps: **no obstacle avoidance on the last 0.4 m to a waypoint**, and **a stale map**, which both localisation and "is that echo the person?" depend on. Step 6 closes both.
+
+**Fair testing first.** Step 5's test runs had already been looked at, so step 6 was developed on tuning runs 100-109 only. The design was frozen (commit `4d351cb`) and then evaluated once on **new held-out runs 200-219**. The stale-map scenario was also split into two fair tests (see the correction above):
+- *Furniture moved 0.5 m (passable):* every movable item moves, but stays ≥ 450 mm from the person's path, ≥ 300 mm from walls and furniture, and ≥ 600 mm from waypoints (checked in the tests).
+- *Blocked waypoint:* a bin left 12 cm from n5, so n5 can't be reached. Success means stopping safely as close as possible and finishing the mission.
+
+**What was built, and why** (each from a diagnosed failure on the tuning runs):
+1. **A safety envelope under every behaviour** (`MissionController._envelope`). Forward motion is allowed only if the strip the body would sweep over the next 150 mm is clear of every echo remembered in the last 2 s; obstacles beside or behind the robot don't count. A first version that banned forward motion whenever *anything* was near the flank caused stalls when passing furniture. When the envelope blocks, the robot spins away from the obstacle (always safe for the round P3-DX) and the learned policy gets 3 s to finish the detour.
+2. **Safe give-up on blocked waypoints.** Held back by the envelope for 3 s on a final approach, the robot accepts it is as close as it safely can get and moves on.
+3. **Map maintenance** (`wayfinder/mapping.py`): a Bayesian **sonar evidence grid** (log-odds, 100 mm cells) built while driving.
+   - Furniture whose footprint the grid sees as empty is removed from the map; unexplained occupied clusters are added.
+   - Sonar sees only the near face of an object, so a new object's centre is placed one radius *behind* the echoes.
+   - The first version used the textbook-wrong shortcut of marking only each beam's centre line as free. It added ~30 phantom obstacles per run and wrecked localisation; marking the whole cone free fixed that.
+   - The grid stops collecting occupied evidence while following the person, so a person standing still never becomes "furniture". It also answers "was that echo already there before?" for the person test.
+4. **Robust MCL** (`MCL(rot_noise, trans_noise, augment)`). Unfamiliar wheel errors (2.4× the scale error, 1.75× the scrub) pushed the true pose outside the particle cloud during fast turns. Fixes:
+   - motion noise proportional to each tick's rotation and translation (the classic odometry motion model);
+   - **Augmented MCL** (*Probabilistic Robotics* §8.3): when the sonar match drops sharply, a few low-weight particles are injected around the estimate. A first version injected almost constantly and made the pose jitter, which the envelope then read as obstacles.
+
+### Held-out results: runs 200-219, 20 missions per bar
+
+![step 6](results/step6_evaluation.png)
+
+| Scenario | v0.5 (step 5) | + safety guard | + map maintenance | **v0.6 (+ robust MCL)** |
+|---|---|---|---|---|
+| Hard mission | 95% (1 collision) | 100% | 100% | **100%** |
+| Furniture moved 0.5 m (passable) | 30% (13 collisions) | 55% | 95% | **85%** |
+| Blocked waypoint (bin 12 cm from n5) | 0% (20 collisions) | 100% | 100% | **100%** |
+| All step-5 stresses, furniture passable | 10% (15 collisions) | 30% (3) | 30% (3) | **85%** |
+| Report conditions | 100% | n/a | n/a | **100%** |
+
+**v0.6 had no collisions in any of its 100 held-out missions** (the step 5 controller had 49 in the same runs). Step 5's own stress runs 0-9, re-run with v0.6 (*not held out*: they exposed the gaps): the stale map went from 20% (4 collisions) to 50% (0), and all stresses together from 20% (8 collisions) to 70% (0).
+
+![map maintenance](results/step6_map_maintenance.png)
+
+**What this shows, honestly:**
+- **The safety guard is what removes the collisions.** On its own it takes the blocked waypoint from 0% (every run a collision) to 100%: the robot stops about 35 cm from n5, the closest the bin allows, and finishes the mission. It also turns every collision in the moved-furniture runs into either a success or a safe stop.
+- **Map maintenance is what lets the robot finish when furniture has moved:** 55% → 95%. Without it, a moved bin near the person's path looks like "an echo the map can't explain = the person", and the robot parks in front of the bin.
+- **Robust MCL is what survives the combined stresses:** 30% → 85%, with n5 error falling from 1.2 m to 73 mm. **It has a cost:** on moved furniture alone, v0.6 scores 85% against guard + map maintenance's 95% (2 runs in 20). I shipped the full v0.6 because it's the only version that holds up when everything goes wrong at once, but the trade-off is real.
+- **Limits:**
+  - Map maintenance only adds new obstacles it saw during the route phase. Furniture that moved only near the person's walk is removed from the map but not re-added (frozen while tracking).
+  - The guard assumes the robot can always spin on the spot, which is true for the round P3-DX, not for a rectangular robot.
+  - All of this is still simulation.
 
 ## Roadmap: where AI/ML goes next
 
@@ -308,7 +356,8 @@ Steps 1-4 each fixed one weakness in isolation. Step 5 runs **the report's whole
 | 3 ✅ | **Localisation**: learned odometry (linear calibration + NN residual) and Monte Carlo Localisation with sonar on the map | 35-60 cm drift → robot's belief correct to ~5 mm; the report's "wheel slippage and sensor noise" |
 | 4 ✅ | **Seeing the target**: rendered camera, NumPy CNN detector, Kalman bearing tracker with gating | Tracking "hampered by sensor and recognition limits": hard-condition success 10% → 100% |
 | 5 ✅ | **Integration**: one hardware-agnostic mission controller with every step plugged in, ablations, stress test, ROS 2 bridge (untested on hardware) | Hard mission: report stack 0% → Wayfinder 100% |
-| next | **Final-approach safety** (keep avoidance in the last 0.4 m, give up safely on a blocked waypoint); **map maintenance** (detect moved furniture, update the map / SLAM); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | The step-5 stress test: out-of-date map 20%, unseen wheel errors 80%, unseen lens 90% |
+| 6 ✅ | **Safety and an up-to-date map**: swept-path safety envelope, safe give-up on blocked waypoints, sonar evidence-grid map maintenance, robust (augmented) MCL | Held-out: blocked waypoint 0% → 100%, moved furniture 30% → 85%, all stresses 10% → 85%; 49 collisions → 0 |
+| next | **Online self-calibration** of the motion model (learn wheel errors while driving, instead of only tolerating them); **full SLAM** (map from scratch, not just maintenance); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | Robust MCL trades 10 points on moved furniture for robustness; a map is still needed to start |
 
 ## Layout
 
@@ -318,7 +367,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             68 tests: report equations and tables, simulator, steps 2-5 (incl. gradient checks)
+tests/             79 tests: report equations and tables, simulator, steps 2-6 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)

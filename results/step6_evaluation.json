@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "held_out": {
+   "None (hard mission)": {
+    "v0.5 (step 5)": {
+     "runs": 20,
+     "mission_success": 0.95,
+     "collisions": 1,
+     "true_error_at_n5_mean_mm": 95.82018235204755
+    },
+    "+ safety guard": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 95.82018235204755
+    },
+    "+ map maintenance": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 95.57031698575975
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 94.98876642817008
+    }
+   },
+   "Furniture moved 0.5 m (passable)": {
+    "v0.5 (step 5)": {
+     "runs": 20,
+     "mission_success": 0.3,
+     "collisions": 13,
+     "true_error_at_n5_mean_mm": 78.265522533328
+    },
+    "+ safety guard": {
+     "runs": 20,
+     "mission_success": 0.55,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 78.265522533328
+    },
+    "+ map maintenance": {
+     "runs": 20,
+     "mission_success": 0.95,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 81.32782981744057
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 20,
+     "mission_success": 0.85,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 74.72927815963835
+    }
+   },
+   "Blocked waypoint (bin 12 cm from n5)": {
+    "v0.5 (step 5)": {
+     "runs": 20,
+     "mission_success": 0.0,
+     "collisions": 20,
+     "true_error_at_n5_mean_mm": null
+    },
+    "+ safety guard": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 341.59140503327353
+    },
+    "+ map maintenance": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 354.05885515102057
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 349.2440578130462
+    }
+   },
+   "All step-5 stresses, furniture passable": {
+    "v0.5 (step 5)": {
+     "runs": 20,
+     "mission_success": 0.1,
+     "collisions": 15,
+     "true_error_at_n5_mean_mm": 1097.5375324765257
+    },
+    "+ safety guard": {
+     "runs": 20,
+     "mission_success": 0.3,
+     "collisions": 3,
+     "true_error_at_n5_mean_mm": 1253.572414068315
+    },
+    "+ map maintenance": {
+     "runs": 20,
+     "mission_success": 0.3,
+     "collisions": 3,
+     "true_error_at_n5_mean_mm": 1210.399660228055
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 20,
+     "mission_success": 0.85,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 73.17177063911159
+    }
+   },
+   "Report conditions": {
+    "v0.5 (step 5)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 96.82501462676059
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 20,
+     "mission_success": 1.0,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 96.20407329603839
+    }
+   }
+  },
+  "step5_runs": {
+   "Map out of date: furniture moved 0.5 m": {
+    "v0.5 (step 5)": {
+     "runs": 10,
+     "mission_success": 0.2,
+     "collisions": 4,
+     "true_error_at_n5_mean_mm": 106.98162108598879
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 10,
+     "mission_success": 0.5,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 162.25706382280322
+    }
+   },
+   "All of the above": {
+    "v0.5 (step 5)": {
+     "runs": 10,
+     "mission_success": 0.2,
+     "collisions": 8,
+     "true_error_at_n5_mean_mm": 1338.667533466788
+    },
+    "v0.6 (+ robust MCL)": {
+     "runs": 10,
+     "mission_success": 0.7,
+     "collisions": 0,
+     "true_error_at_n5_mean_mm": 210.2932663377888
+    }
+   }
+  }
+ },
+ "held_out_runs": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219
+ ]
+}
