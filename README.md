@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 36 tests: eqs (1)-(11), report tables, simulator, step 2
+pytest                                    # 45 tests: eqs (1)-(11), report tables, simulator, steps 2-3
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -32,6 +32,7 @@ python scripts/train_nav_policy.py --memory --reward safe --init-from models/es_
 python scripts/train_safety_critic.py     # learned collision-risk critic for v2   (~7 min)
 
 python scripts/benchmark_navigation.py    # 5 controllers x 200 unseen rooms       (~1 min)
+python scripts/step3_localisation.py      # step 3: learn odometry, MCL, route tests (~1 min)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -49,7 +50,7 @@ Pure NumPy, no GPU and no deep-learning framework needed, so it runs on a laptop
 | Collisions | 0 | 0 |
 | **Real position error at "arrival"** | *not measurable* | **352 mm mean, 455 mm max** |
 
-With a 0.25% wheel-diameter mismatch the robot *believes* it is within 100 mm of n5 but is really ~35 cm away (`results/odometry_drift.png`). This is the gap roadmap phase 3 targets.
+With a 0.25% wheel-diameter mismatch the robot *believes* it is within 100 mm of n5 but is really ~35 cm away (`results/odometry_drift.png`). Step 3 below closes this gap.
 
 ### A correction to Section IV
 
@@ -123,6 +124,60 @@ v2 training was stopped at generation 78 of 100; validation had stopped improvin
 - **The learned critic did not help.** It ranks risk well (validation AUC 0.95), but with the base policy this safe, crashes are rare: only 630 positive ticks in 1.2 M, and 5.5% precision at p = 0.5. On 400 validation rooms (`results/safety_analysis.json`) the shield's best threshold changed v2's crash rate from 1.5% to 1.0%, and other thresholds made it worse. It mostly *moves* crashes between rooms rather than preventing them. On the test rooms it costs 1.5 points of success and adds two crashes. It stays in the code as a documented negative result and is **not** the recommended controller.
 - **What's left:** v2's 4 test crashes (and 6 in validation) are almost all the same pattern at a smaller scale. 9 of 10 hit while driving forward with the obstacle at 26-82° to the side; 1 hit while reversing into something behind (no rear sonars). Memory only helps with obstacles the robot has already seen, and something that enters the blind gap sideways never is. The real P3-DX's fixes are hardware: its optional rear sonar ring and bump panels.
 
+## ML feature #3: knowing where it is ✅
+
+**The problem.** The report's route is driven on odometry alone. In simulation, where the truth is known, the robot stops believing it is within 100 mm of n5 while really being **35-60 cm away**. Two error sources pile up: the wheels aren't quite the sizes ARIA assumes, and on a real floor the body **turns less than the wheels say**. Castor scrub and tyre deformation get worse the faster it spins. To test the second effect, the simulator gained an optional *realistic floor* (`realistic_floor()`): the body's turn rate is the wheels' rate × (1 − 0.02·|ω|), about 1.2% under-rotation at the report's turn speed. It's off by default, so steps 1-2 are unchanged.
+
+**What was built** (`wayfinder/estimation.py`, `wayfinder/ml/odometry_learning.py`):
+1. **Calibration drives.** 600 short drives of random straights, spins and arcs, logging each 100 ms tick as *(wheel-encoder readings) → (true body motion)*. On a real P3-DX the truth would come from a motion-capture lab or a surveyed track; here the simulator provides it.
+2. **Linear calibration.** A least-squares fit of `[v, ω] = A·[eL, eR]`: the classical fix (UMBmark-style). It recovers the wheel-scale errors to within 0.2% (there's a test).
+3. **Learned odometry.** The linear model plus a 2→32→32→3 **neural network trained on what the linear model gets wrong** (residual learning, NumPy, weight decay). Its output starts at zero, so it can only add to the classical model. It never has to rediscover the basics.
+4. **Monte Carlo Localisation.** A 300-particle filter (Thrun, Burgard & Fox). Particles move with a motion model plus noise sized from the calibration data, and are weighted every 0.5 s by how well their predicted sonar readings, ray-cast in the known map, match the real ones.
+
+Settings were chosen on tuning runs 100-105; the results below are on runs 0-9, which weren't used for any choice.
+
+### Dead reckoning: same logged drives, every estimator (error at the end of the route, mean of 10)
+
+| Motion model | Default floor | Realistic floor |
+|---|---|---|
+| Raw odometry (ARIA) | 368 mm | 587 mm |
+| Linear calibration | 60 mm | 226 mm |
+| **Learned odometry** | 61 mm | **102 mm** |
+
+![error over time](results/step3_error_over_time.png)
+
+### Monte Carlo Localisation with the sonar map
+
+| | Default floor | Realistic floor |
+|---|---|---|
+| MCL + raw odometry | 4 mm | 6 mm |
+| MCL + learned odometry | 3 mm | 5 mm |
+| *Sonar blackout over the last 40% of the drive:* | | |
+| MCL + raw odometry | 110 mm | 116 mm |
+| **MCL + learned odometry** | **39 mm** | **37 mm** |
+
+### Closed loop: each estimator drives the report's route (10 runs, all reached n5, 0 collisions)
+
+![arrival error](results/step3_arrival_error.png)
+
+| Estimator in control | How wrong its belief is at "arrival" (default / realistic) | True distance to n5 (default / realistic) |
+|---|---|---|
+| Raw odometry (the report) | 368 / 587 mm | 417 / 631 mm |
+| Linear calibration | 57 / 228 mm | 122 / 231 mm |
+| Learned odometry | 54 / 98 mm | 121 / 166 mm |
+| MCL + raw odometry | 4 / 5 mm | 95 / 99 mm |
+| **MCL + learned odometry** | **3 / 3 mm** | **94 / 95 mm** |
+
+The robot stops once it *believes* it is within y_d = 100 mm (eq. 3), so about 100 mm true distance is the best any estimator can score. With MCL, belief and reality agree to within millimetres.
+
+![paths](results/step3_paths.png)
+
+**What this shows, honestly:**
+- **With a map, MCL is what matters.** Sonar against the known map holds the error at about 5 mm for the whole route, whatever motion model it uses, and the robot really arrives where it thinks it is. This alone fixes the report's odometry problem.
+- **Learned odometry matters wherever the map can't help:** unmapped areas, featureless stretches, sonar dropouts, or no map at all. In a 40% sonar blackout it keeps MCL's error about 3× lower than the raw model (38 vs 113 mm). Dead reckoning alone on the realistic floor gets 2.2× more accurate than linear calibration (102 vs 226 mm).
+- **The neural network only helps when the error isn't linear.** On the default floor, where the error *is* a pair of scale factors, linear calibration is already the right model and the network just matches it (61 vs 60 mm). The network earns its place only on the realistic floor, where turn-rate-dependent scrub is something a linear model can't express. That's the general lesson: learn what the physics model misses, not the physics.
+- **Caveats.** The realistic floor is a modelling assumption, not measured data. A real robot would need its own calibration drives (and the map MCL uses). MCL here starts from a known pose; global localisation from an unknown start would need more particles.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -130,20 +185,21 @@ v2 training was stopped at generation 78 of 100; validation had stopped improvin
 | 1 ✅ | **Learned navigation policy** (ES neural network) vs subsumption | Reactive behaviours stall in clutter |
 | 2 ✅ | **Safe navigation**: sonar memory, safety-aware reward, warm-started fine-tuning (v2); learned safety critic + shield (tested, did not help) | 9.5% → 2.0% collisions, success 81% → 84.5% |
 | 2b | Follow-ups: rear-sonar / bumper sensor model, model-based shield that sweeps the robot's footprint through the sonar-memory map, critic trained on many more crash examples (or ensembles) | Remaining 2% flank and reverse contacts |
-| 3 | **Learned odometry correction**: EKF + ML model (GBM/LSTM) trained on sim ground truth to predict and cancel encoder drift; sonar scan-matching for landmark updates | 35 cm drift; the report's "wheel slippage and sensor noise" |
+| 3 ✅ | **Localisation**: learned odometry (linear calibration + NN residual) and Monte Carlo Localisation with sonar on the map | 35-60 cm drift → robot's belief correct to ~5 mm; the report's "wheel slippage and sensor noise" |
 | 4 | **Deep-learning target tracking**: CNN detector (YOLO-class) in place of colour thresholds, plus a Kalman/learned motion predictor that keeps following when the blob leaves the frame | Tracking phase "hampered by sensor and recognition limits" |
 | 5 | **Sim-to-real**: domain randomisation, PPO via Stable-Baselines3 on the same Gymnasium env, ROS 2 bridge to a real P3-DX | Results so far are simulation-only |
 
 ## Layout
 
 ```
-wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11), experiments
+wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11), experiments,
+                   estimation (motion models, MCL particle filter)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
-                   sonar_memory, safety (risk critic + shield)
+                   sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             36 tests: report equations and tables, simulator, step 2 (incl. gradient check)
+tests/             45 tests: report equations and tables, simulator, steps 2-3 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
-                   safety_critic_v2.npz
+                   safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3)
 results/           JSON metrics, training logs and figures
 ```
 
