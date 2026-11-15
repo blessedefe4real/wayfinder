@@ -45,3 +45,20 @@ def test_lidar_weighting_prefers_correct_pose():
     m._weight_lidar(z)
     assert m.P[0, 0] == 0.0 or m.w[0] > 0.5            # either resampled onto it or upweighted
     assert np.allclose(m.P[np.argmax(m.w)], [0, 0, 0])
+
+
+def test_mission_stack_feeds_lidar_to_slam():
+    from wayfinder.interface import SimRobot
+    from wayfinder.lidar import LidarSLAM
+    from wayfinder.mission import WAYFINDER_V11, MissionController, mission_world
+    from wayfinder.vision.render import make_scene
+    w = mission_world()
+    sim = SimRobot(w, make_scene(w, np.random.default_rng(0)), camera=False, lidar=Lidar2D())
+    sim.reset(0.0, 0.0, 0.0)
+    obs = sim.observe()
+    assert obs.lidar.shape == (360,)
+    c = MissionController(WAYFINDER_V11, w)
+    assert isinstance(c.est, LidarSLAM)
+    c.reset(Pose(0.0, 0.0, 0.0))
+    c.step(obs)
+    assert (c.est.L < 0).any()                        # the lidar scan was mapped

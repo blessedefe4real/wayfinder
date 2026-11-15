@@ -25,6 +25,7 @@ class Observation:
     sonar_mm: np.ndarray                 # (8,) front ring, sonar 0 = left
     encoders: tuple | None               # (eL, eR) mm/s over the last tick; None at start
     image: np.ndarray | None             # (48, 64, 3) float in [0, 1]
+    lidar: np.ndarray | None = None      # step 11: (360,) 2-D lidar ranges in mm, if fitted
 
 
 class RobotInterface:
@@ -47,9 +48,11 @@ class SimRobot(RobotInterface):
     sonar: SonarRing = field(default_factory=SonarRing)
     camera_fov_deg: float = 60.0
     camera_yaw_deg: float = 0.0
+    lidar: object = None                  # step 11: a lidar.Lidar2D, if fitted
 
     def __post_init__(self):
         self.rng = np.random.default_rng(self.seed)
+        self.lidar_rng = np.random.default_rng(self.seed + 7919)   # own stream: fitting a lidar changes nothing else
         self.robot = P3DX(params=self.params, rng=self.rng)
         self.person = None
         self.t = 0.0
@@ -73,7 +76,10 @@ class SimRobot(RobotInterface):
             img, _, _ = render(self.scene, self.robot.pose,
                                None if self.person is None else tuple(self.person), self.lighting, self.rng,
                                fov_deg=self.camera_fov_deg, yaw_deg=self.camera_yaw_deg)
-        return Observation(self.t, s, self._enc, img)
+        scan = None
+        if self.lidar is not None:
+            scan = self.lidar.read(self.robot.pose, self.world, self.lidar_rng, extra_circles=self._person_circle())
+        return Observation(self.t, s, self._enc, img, scan)
 
     def command(self, vL, vR):
         self.robot.step(vL, vR, DT)

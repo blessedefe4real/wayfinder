@@ -47,6 +47,9 @@ FRONT_STOP_MM = 300.0     # pose-free check: a current front sonar reading below
 SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
 SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
 BODY_R = 260.0
+WATCHDOG_RANGE = 1500.0    # step 11: within this of a waypoint, the pilot must keep making progress...
+WATCHDOG_TICKS = 300       # ...at least WATCHDOG_GAIN closer every 30 s, or the waypoint counts as blocked
+WATCHDOG_GAIN = 100.0
 BLOCKED_TICKS = 30        # held back this long on a final approach -> waypoint is blocked
 DETOUR_TICKS = 30         # after the envelope intervenes, the policy keeps control this long          # closer than this to anything (except the person) -> avoidance has priority
 
@@ -65,6 +68,9 @@ class StackConfig:
     adaptive_noise: bool = False     # step 7: shrink MCL's extra motion noise as calibration converges
     calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
     slam_model: str = "raw"          # step 8 (localisation="slam" or "dr_mapping"): "raw" | "lab"
+    slam_rot_noise: float = 0.05     # step 11: SLAM particles' extra heading noise (fraction of turn)
+    progress_watchdog: bool = False  # step 11: give up a waypoint the pilot stops making progress towards
+    slam_sensor: str = "sonar"       # step 11: what SLAM maps and localises with: "sonar" | "lidar"
     lost_aware: bool = False         # step 9: pose-free safety check + lost detector + safe abort
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
@@ -95,6 +101,16 @@ DR_MAPPING = StackConfig(localisation="dr_mapping", name="No map: dead reckoning
 from dataclasses import replace as _replace  # noqa: E402
 WAYFINDER_V9 = _replace(WAYFINDER_V7_RAW, name="Wayfinder v0.9 (map, lost-aware)", lost_aware=True)
 WAYFINDER_V9_SLAM = _replace(WAYFINDER_V8, name="Wayfinder v0.9 SLAM (no map, lost-aware)", lost_aware=True)
+# step 11 (design frozen after tuning runs 100-105): step 8's SLAM, but mapping and
+# localising with a 2-D lidar (step 10) instead of the sonar ring; obstacle avoidance
+# still uses the sonar, as on the report's robot. Unseen wheels drift the heading
+# faster than the particles' default spread (0.05) covers, so 0.1; and a progress
+# watchdog gives up a waypoint the pilot has stopped approaching (the robot otherwise
+# pushed against a bin for the rest of the mission, 0.5 m from where it thought n5 was)
+WAYFINDER_V11 = _replace(WAYFINDER_V8, name="Wayfinder v1.1 (lidar SLAM, no map)", slam_sensor="lidar",
+                         slam_rot_noise=0.1, progress_watchdog=True)
+WAYFINDER_V11_RAW = _replace(WAYFINDER_V11, name="v1.1 lidar SLAM from raw odometry", slam_model="raw")
+WAYFINDER_V8_WD = _replace(WAYFINDER_V8, name="v0.8 sonar SLAM + progress watchdog", progress_watchdog=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -145,7 +161,10 @@ class MissionController:
                 from .ml.online_calibration import OnlineCalibrator, SelfCalibratedOdometry
                 self.calib_base, self.calib = model, OnlineCalibrator()
                 model = SelfCalibratedOdometry(model, self.calib)
-            if cfg.localisation == "slam":
+            if cfg.localisation == "slam" and cfg.slam_sensor == "lidar":
+                from .lidar import LidarSLAM
+                self.est = LidarSLAM(model, base, seed=seed, rot_noise=cfg.slam_rot_noise)
+            elif cfg.localisation == "slam":
                 self.est = GridSLAM(model, base, seed=seed)
             else:
                 self.est = GridSLAM(model, base, n_particles=1, seed=seed, rot_noise=0.0, trans_noise=0.0)
@@ -194,6 +213,7 @@ class MissionController:
         self.arrival_estimate = None
         self.last_bearing, self.search_goal = None, None
         self.held, self.blocked_nodes, self.envelope_stops, self.detour = 0, [], 0, 0
+        self.wd_best, self.wd_ticks, self.watchdog_giveups = np.inf, 0, 0
         from collections import deque
         self.agree_hist = deque(maxlen=LOST_WINDOW)
         self.lost, self.lost_ticks, self.max_lost, self.aborted, self.posefree_stops = False, 0, 0, False, 0
@@ -208,7 +228,10 @@ class MissionController:
             self.est.predict(*obs.encoders, DT)
             if self.calib is not None:
                 self.calib.observe_motion(self.calib_base.increment(*obs.encoders, DT))
-        self.est.correct(obs.sonar_mm)
+        if self.cfg.slam_sensor == "lidar" and getattr(obs, "lidar", None) is not None:
+            self.est.correct(obs.lidar)
+        else:
+            self.est.correct(obs.sonar_mm)
         pose = self.est.pose
         if self.cfg.localisation in ("slam", "dr_mapping"):   # step 8: the map is the robot's own
             self.est.map_occupied = self.phase == "route"
@@ -355,8 +378,18 @@ class MissionController:
                 return task
             else:
                 return task
+        if not reached and self.cfg.progress_watchdog and self.pilot and d <= WATCHDOG_RANGE:
+            if d < self.wd_best - WATCHDOG_GAIN:
+                self.wd_best, self.wd_ticks = d, 0
+            else:
+                self.wd_ticks += 1
+            if self.wd_ticks >= WATCHDOG_TICKS:      # stalled: as close as it is going to get
+                self.blocked_nodes.append(self.k)
+                self.watchdog_giveups += 1
+                reached = True
         if reached:
             self.held = 0
+            self.wd_best, self.wd_ticks = np.inf, 0
             if self.k == len(self.nodes) - 1:
                 self.phase = "track"
                 self.arrival_estimate = (pose.x, pose.y)
@@ -564,6 +597,9 @@ def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strengt
     sim = SimRobot(world, scene, params, light, seed=seed, sonar=sonar,
                    camera_fov_deg=perturb.get("camera_fov_deg", 60.0),
                    camera_yaw_deg=perturb.get("camera_yaw_deg", 0.0))
+    if cfg.slam_sensor == "lidar":
+        from .lidar import Lidar2D
+        sim.lidar = Lidar2D()
     sim.reset(0.0, 0.0, 0.0)
     # odometry models are calibrated on the floor the robot actually drives on
     ctrl = MissionController(cfg, world_map, seed=seed, odometry_models=f"models/odometry_{floor}.npz")

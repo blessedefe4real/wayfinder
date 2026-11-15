@@ -31,3 +31,17 @@ def test_lost_detector_agrees_at_true_pose_and_flags_wrong_pose():
     for _ in range(LOST_WINDOW):
         d._update_lost(wrong, z)
     assert d.lost
+
+
+def test_progress_watchdog_gives_up_a_stalled_waypoint():
+    from dataclasses import replace
+    from wayfinder.interface import Observation
+    from wayfinder.mission import WAYFINDER_V8_WD, WATCHDOG_TICKS
+    c = MissionController(replace(WAYFINDER_V8_WD, localisation="odometry"), mission_world())
+    c.reset(Pose(0.0, 0.0, 0.0))
+    node = c.nodes[0]
+    stuck = Pose(node[0] - 800.0, node[1], 0.0)      # 0.8 m short, never getting closer
+    obs = Observation(0.0, np.full(8, 3000.0), None, None)
+    for _ in range(WATCHDOG_TICKS + 2):
+        c._route(obs, stuck)
+    assert c.k == 1 and c.blocked_nodes == [0]
