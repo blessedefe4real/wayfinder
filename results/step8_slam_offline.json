@@ -1,0 +1,574 @@
+{
+ "seeds": [
+  400,
+  401,
+  402,
+  403,
+  404,
+  405,
+  406,
+  407,
+  408,
+  409
+ ],
+ "summary": {
+  "map_true_poses": {
+   "precision": 0.9763531450113618,
+   "recall": 0.8289881902200491
+  },
+  "lab": {
+   "pose_error_mean_mm": {
+    "dead reckoning": 113.4738186460747,
+    "SLAM": 209.91162710058106,
+    "MCL, true map": 6.017809581302772
+   },
+   "slam_better_than_dr_runs": 1,
+   "map_dead_reckoning": {
+    "precision": 0.9594643116238487,
+    "recall": 0.8207433276885213
+   },
+   "map_slam": {
+    "precision": 0.9176314308386042,
+    "recall": 0.754719139339345
+   }
+  },
+  "raw": {
+   "pose_error_mean_mm": {
+    "dead reckoning": 580.1950470179148,
+    "SLAM": 314.2396076559502,
+    "MCL, true map": 6.116175347656597
+   },
+   "slam_better_than_dr_runs": 9,
+   "map_dead_reckoning": {
+    "precision": 0.6806915413651472,
+    "recall": 0.4872078533782667
+   },
+   "map_slam": {
+    "precision": 0.8710001561535116,
+    "recall": 0.6951380619965039
+   }
+  }
+ },
+ "runs": {
+  "400": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9718875502008032,
+    "recall": 0.8381642512077294,
+    "occupied_cells": 249
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 55.189209791197165,
+     "SLAM": 304.13016710696064,
+     "MCL, true map": 4.141633461034597
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 70.54593681998502,
+     "SLAM": 468.6093778490549,
+     "MCL, true map": 7.195916923356983
+    },
+    "map_dead_reckoning": {
+     "precision": 0.97165991902834,
+     "recall": 0.8743961352657005,
+     "occupied_cells": 247
+    },
+    "map_slam": {
+     "precision": 0.8609022556390977,
+     "recall": 0.7077294685990339,
+     "occupied_cells": 266
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 545.5338631012492,
+     "SLAM": 131.2155875023983,
+     "MCL, true map": 5.228215366809635
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 704.4887394211298,
+     "SLAM": 221.9405246611392,
+     "MCL, true map": 13.37025373780474
+    },
+    "map_dead_reckoning": {
+     "precision": 0.7131147540983607,
+     "recall": 0.5434782608695652,
+     "occupied_cells": 244
+    },
+    "map_slam": {
+     "precision": 0.9744680851063829,
+     "recall": 0.8236714975845411,
+     "occupied_cells": 235
+    }
+   }
+  },
+  "401": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9644268774703557,
+    "recall": 0.8123515439429929,
+    "occupied_cells": 253
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 104.72653031494931,
+     "SLAM": 115.9596964203766,
+     "MCL, true map": 7.582342373207861
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 129.1598699012103,
+     "SLAM": 225.7366267402369,
+     "MCL, true map": 12.67987376819667
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9536679536679536,
+     "recall": 0.833729216152019,
+     "occupied_cells": 259
+    },
+    "map_slam": {
+     "precision": 0.9806201550387597,
+     "recall": 0.8527315914489311,
+     "occupied_cells": 258
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 592.5517030297879,
+     "SLAM": 223.62404868982142,
+     "MCL, true map": 8.751884029068949
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 756.8439202996325,
+     "SLAM": 292.60648591694326,
+     "MCL, true map": 3.4545938521476995
+    },
+    "map_dead_reckoning": {
+     "precision": 0.698744769874477,
+     "recall": 0.498812351543943,
+     "occupied_cells": 239
+    },
+    "map_slam": {
+     "precision": 0.9393939393939394,
+     "recall": 0.7577197149643705,
+     "occupied_cells": 264
+    }
+   }
+  },
+  "402": {
+   "ticks": 2173,
+   "map_true_poses": {
+    "precision": 1.0,
+    "recall": 0.8451882845188284,
+    "occupied_cells": 277
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 9.879485171021475,
+     "SLAM": 223.87044767882963,
+     "MCL, true map": 3.8971109807799444
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 27.686129790465483,
+     "SLAM": 372.15701542153494,
+     "MCL, true map": 1.905109390377649
+    },
+    "map_dead_reckoning": {
+     "precision": 1.0,
+     "recall": 0.8640167364016736,
+     "occupied_cells": 273
+    },
+    "map_slam": {
+     "precision": 0.8087649402390438,
+     "recall": 0.604602510460251,
+     "occupied_cells": 251
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 297.4966163788306,
+     "SLAM": 319.8223816747403,
+     "MCL, true map": 4.380188598099345
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 353.2187706965402,
+     "SLAM": 828.9974970351494,
+     "MCL, true map": 5.144846552745303
+    },
+    "map_dead_reckoning": {
+     "precision": 0.6774193548387096,
+     "recall": 0.497907949790795,
+     "occupied_cells": 248
+    },
+    "map_slam": {
+     "precision": 0.7084870848708487,
+     "recall": 0.5585774058577406,
+     "occupied_cells": 271
+    }
+   }
+  },
+  "403": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.98,
+    "recall": 0.8325581395348837,
+    "occupied_cells": 250
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 103.05955259265576,
+     "SLAM": 178.27593502857877,
+     "MCL, true map": 7.37421184538666
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 130.3455645571938,
+     "SLAM": 187.19279826104702,
+     "MCL, true map": 5.658537250717236
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9623430962343096,
+     "recall": 0.827906976744186,
+     "occupied_cells": 239
+    },
+    "map_slam": {
+     "precision": 0.9094827586206896,
+     "recall": 0.7255813953488373,
+     "occupied_cells": 232
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 591.6831059573617,
+     "SLAM": 199.0560648314277,
+     "MCL, true map": 5.972678172715033
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 758.8328460158357,
+     "SLAM": 184.6136683288644,
+     "MCL, true map": 5.673915654439311
+    },
+    "map_dead_reckoning": {
+     "precision": 0.7,
+     "recall": 0.48604651162790696,
+     "occupied_cells": 230
+    },
+    "map_slam": {
+     "precision": 0.9834710743801653,
+     "recall": 0.7744186046511627,
+     "occupied_cells": 242
+    }
+   }
+  },
+  "404": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9799196787148594,
+    "recall": 0.8613138686131386,
+    "occupied_cells": 249
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 250.8713588743866,
+     "SLAM": 253.71281291727695,
+     "MCL, true map": 6.548171662465963
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 316.7259022824106,
+     "SLAM": 324.37379868957544,
+     "MCL, true map": 6.395444120696867
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9148936170212766,
+     "recall": 0.7518248175182481,
+     "occupied_cells": 235
+    },
+    "map_slam": {
+     "precision": 0.9316239316239316,
+     "recall": 0.7615571776155717,
+     "occupied_cells": 234
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 732.987828443419,
+     "SLAM": 137.48030964304596,
+     "MCL, true map": 6.28630559390053
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 935.3621685288635,
+     "SLAM": 180.3380681373892,
+     "MCL, true map": 15.279400956477286
+    },
+    "map_dead_reckoning": {
+     "precision": 0.6527777777777778,
+     "recall": 0.45255474452554745,
+     "occupied_cells": 216
+    },
+    "map_slam": {
+     "precision": 0.9954337899543378,
+     "recall": 0.8491484184914841,
+     "occupied_cells": 219
+    }
+   }
+  },
+  "405": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.969811320754717,
+    "recall": 0.8154205607476636,
+    "occupied_cells": 265
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 122.49119768682108,
+     "SLAM": 77.77810708565853,
+     "MCL, true map": 5.795756648884415
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 160.46331831932534,
+     "SLAM": 157.0592307991186,
+     "MCL, true map": 11.536742088536954
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9508196721311475,
+     "recall": 0.8130841121495327,
+     "occupied_cells": 244
+    },
+    "map_slam": {
+     "precision": 0.9606299212598425,
+     "recall": 0.8434579439252337,
+     "occupied_cells": 254
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 607.2518280346002,
+     "SLAM": 555.610722442443,
+     "MCL, true map": 6.609206954669818
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 782.9379786655317,
+     "SLAM": 815.5249200858598,
+     "MCL, true map": 5.667868768171622
+    },
+    "map_dead_reckoning": {
+     "precision": 0.6567796610169492,
+     "recall": 0.4649532710280374,
+     "occupied_cells": 236
+    },
+    "map_slam": {
+     "precision": 0.7366255144032922,
+     "recall": 0.5070093457943925,
+     "occupied_cells": 243
+    }
+   }
+  },
+  "406": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9700374531835206,
+    "recall": 0.8275058275058275,
+    "occupied_cells": 267
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 87.25462864183866,
+     "SLAM": 188.99147525444488,
+     "MCL, true map": 8.508083498061639
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 111.07255916945668,
+     "SLAM": 261.08201943019964,
+     "MCL, true map": 4.089759591725224
+    },
+    "map_dead_reckoning": {
+     "precision": 0.963855421686747,
+     "recall": 0.8298368298368298,
+     "occupied_cells": 249
+    },
+    "map_slam": {
+     "precision": 0.9516129032258065,
+     "recall": 0.7902097902097902,
+     "occupied_cells": 248
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 574.3048553625155,
+     "SLAM": 458.6437467108911,
+     "MCL, true map": 7.252035070304442
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 737.2061690861931,
+     "SLAM": 619.6002852457688,
+     "MCL, true map": 1.876237861308993
+    },
+    "map_dead_reckoning": {
+     "precision": 0.7244444444444444,
+     "recall": 0.49184149184149184,
+     "occupied_cells": 225
+    },
+    "map_slam": {
+     "precision": 0.8114754098360656,
+     "recall": 0.627039627039627,
+     "occupied_cells": 244
+    }
+   }
+  },
+  "407": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9759036144578314,
+    "recall": 0.8581730769230769,
+    "occupied_cells": 249
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 153.02038110952782,
+     "SLAM": 183.42090946794787,
+     "MCL, true map": 6.440673681561513
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 185.39811465825198,
+     "SLAM": 291.0346506401329,
+     "MCL, true map": 16.243051468511332
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9418604651162791,
+     "recall": 0.8389423076923077,
+     "occupied_cells": 258
+    },
+    "map_slam": {
+     "precision": 0.9531914893617022,
+     "recall": 0.8197115384615384,
+     "occupied_cells": 235
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 639.189555185747,
+     "SLAM": 127.25414069284348,
+     "MCL, true map": 6.308126850124784
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 810.0452767411648,
+     "SLAM": 227.57664236036982,
+     "MCL, true map": 8.584770323792343
+    },
+    "map_dead_reckoning": {
+     "precision": 0.6488888888888888,
+     "recall": 0.4855769230769231,
+     "occupied_cells": 225
+    },
+    "map_slam": {
+     "precision": 0.9477911646586346,
+     "recall": 0.8509615384615384,
+     "occupied_cells": 249
+    }
+   }
+  },
+  "408": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9836734693877551,
+    "recall": 0.8214285714285714,
+    "occupied_cells": 245
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 104.37538825815976,
+     "SLAM": 128.34279829047668,
+     "MCL, true map": 4.442326273503531
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 135.5750532278993,
+     "SLAM": 202.3638956176141,
+     "MCL, true map": 2.0846272036515434
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9662447257383966,
+     "recall": 0.8095238095238095,
+     "occupied_cells": 237
+    },
+    "map_slam": {
+     "precision": 0.9623430962343096,
+     "recall": 0.8452380952380952,
+     "occupied_cells": 239
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 589.1019496531112,
+     "SLAM": 581.0154467926725,
+     "MCL, true map": 4.710272170720552
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 761.8685292698383,
+     "SLAM": 837.4893276097621,
+     "MCL, true map": 3.6797873360786304
+    },
+    "map_dead_reckoning": {
+     "precision": 0.6991525423728814,
+     "recall": 0.4928571428571429,
+     "occupied_cells": 236
+    },
+    "map_slam": {
+     "precision": 0.7383966244725738,
+     "recall": 0.5928571428571429,
+     "occupied_cells": 237
+    }
+   }
+  },
+  "409": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "precision": 0.9678714859437751,
+    "recall": 0.7777777777777778,
+    "occupied_cells": 249
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 143.8704540201896,
+     "SLAM": 444.63392175526,
+     "MCL, true map": 5.447785388141591
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 188.93017513337625,
+     "SLAM": 626.7640195402117,
+     "MCL, true map": 8.919392499794569
+    },
+    "map_dead_reckoning": {
+     "precision": 0.9692982456140351,
+     "recall": 0.764172335600907,
+     "occupied_cells": 228
+    },
+    "map_slam": {
+     "precision": 0.8571428571428571,
+     "recall": 0.5963718820861678,
+     "occupied_cells": 231
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 631.8491650325252,
+     "SLAM": 408.6736275792178,
+     "MCL, true map": 5.662840670152889
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 816.3914690318072,
+     "SLAM": 577.3813379422656,
+     "MCL, true map": 4.422435568389638
+    },
+    "map_dead_reckoning": {
+     "precision": 0.635593220338983,
+     "recall": 0.4580498866213152,
+     "occupied_cells": 236
+    },
+    "map_slam": {
+     "precision": 0.8744588744588745,
+     "recall": 0.6099773242630385,
+     "occupied_cells": 231
+    }
+   }
+  }
+ }
+}

@@ -23,7 +23,10 @@
    matched the lab-calibrated stack (93% vs 93% of held-out missions). If you do have
    motion capture, `wayfinder/ml/odometry_learning.py` can still fit a lab model.
 2. **Map your room.** MCL and the person-vs-furniture test need walls and furniture as
-   segments / circles: replace `report_map()` in the node.
+   segments / circles: replace `report_map()` in the node. **No map?** Switch the node to
+   `WAYFINDER_V8` (step 8: SLAM builds a map while driving). In simulation it completed
+   80% of hard missions without a map, but it **failed when the wheels differed from the
+   motion model**, so calibrate on a mapped course first (step 7), then explore.
 3. **Fine-tune the CNN on real camera frames** of your target. It was trained only on
    rendered 64x48 frames.
 4. **The bridge runs the step-7 stack** (`WAYFINDER_V7_RAW` in `wayfinder/mission.py`):

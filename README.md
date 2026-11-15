@@ -20,7 +20,7 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 85 tests: eqs (1)-(11), report tables, simulator, steps 2-7
+pytest                                    # 92 tests: eqs (1)-(11), report tables, simulator, steps 2-8
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -40,6 +40,8 @@ python scripts/step6_evaluation.py        # step 6: 400 missions on held-out run
 python scripts/step6_map_figure.py 200    # step 6: what map maintenance did in one run
 python scripts/step7_evaluation.py        # step 7: 300 missions on held-out runs (~50 min, resumable)
 python scripts/step7_calibration.py       # step 7: did the robot learn its wheels? (~15 min)
+python scripts/step8_evaluation.py        # step 8: 300 missions without a map (~1.5 h, resumable)
+python scripts/step8_slam_offline.py      # step 8: SLAM pose accuracy and map quality (~10 min)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -410,6 +412,52 @@ Learned from raw odometry in one mission, against the true physics:
   - It learns about 30 windows per mission, so the first minutes run on the starting model.
   - The correction model only has the four physical terms above; anything else, such as a sticking wheel, isn't modelled.
 
+## Step 8: building its own map (SLAM) ✅
+
+**The problem.** Everything since step 3 assumes the robot is **given a map**: MCL localises against it, the person test asks it, and step 7's self-calibration learns from it. Step 8 asks what happens without one.
+
+**What was built** (`wayfinder/slam.py`):
+- **`GridMap`**, an occupancy grid with the same `raycast` / `clearance` interface as the hand-made map. MCL's sonar model, the person-versus-furniture test and the search planner work unchanged on a map the robot drew itself.
+- **`GridSLAM`**, a **Rao-Blackwellised particle filter** (the FastSLAM / GMapping family). Each of 30 particles is one hypothesis of the robot's path *and its own occupancy grid* built along that path. A wrong path smears its map, predicts later scans badly, and dies out at resampling.
+- **Mission integration** (`localisation="slam"`). The controller uses SLAM's best map everywhere it used the given map. While following the person, SLAM only maps free space (step 6's rule), so a person standing still never becomes furniture. The ablation `dr_mapping` maps at dead-reckoned poses, with no particle filter correction.
+
+**The honest constraint:** this is SLAM from **8 sonars**, each a 25° cone. Lidar SLAM sees hundreds of precise rays per scan; here each scan says little. Tuning runs 100-109 showed the consequence clearly:
+- SLAM **helps a lot when odometry is poor**: on loops from raw odometry, mean error fell from 558 to 172 mm, a 3.2× improvement in every run.
+- It **slightly hurts when odometry is already good** (lab model 119 → 164 mm).
+- In the hard mission, SLAM from raw odometry with step 7's self-calibration added didn't help (the robot calibrating against its own map is circular).
+
+The design was frozen (commit `b312fda`) before evaluation on **new held-out runs 400-419**.
+
+### How good are SLAM's poses and maps? Held-out loop drives 400-409
+
+![maps](results/step8_maps.png)
+
+| | Lab odometry: dead reckoning → SLAM | Raw odometry: dead reckoning → SLAM |
+|---|---|---|
+| Mean position error | 113 → 210 mm (SLAM better in 1/10 runs) | **580 → 314 mm** (SLAM better in 9/10) |
+| Map precision / recall | 0.96 / 0.82 → 0.92 / 0.75 | **0.68 / 0.49 → 0.87 / 0.70** |
+| *Mapping at the true poses (best possible with these sonars)* | 0.98 / 0.83 | 0.98 / 0.83 |
+
+### Missions with no map: held-out runs 400-419, 300 missions
+
+![step 8](results/step8_evaluation.png)
+
+| Missions completed (median n5 error) | Report conditions | Hard mission | Hard + unseen wheels |
+|---|---|---|---|
+| v0.7 **given the true map** (reference) | 100% (96 mm) | 95% (98 mm) | 100% (97 mm) |
+| **v0.8 SLAM, no map** | 100% (284 mm) | **80%** (176 mm) | 0%, 2 collisions |
+| v0.8 SLAM from raw odometry: **no map, no lab** | 100% (189 mm) | 75% (204 mm) | 5%, 9 collisions |
+| Dead reckoning + mapping (no map) | 100% (116 mm) | 55% (207 mm) | 0%, 2 collisions |
+| Report stack (no map) | 100% (440 mm) | 0% | 0% |
+
+**What this shows, honestly:**
+- **The robot can do the mission without being given a map.** In the report's conditions every map-free stack completes every mission. In the hard mission (obstacles, look-alikes, varied light, realistic floor), SLAM completes 80%, against 95% with the true map (p = 0.34) and 55% when mapping with dead reckoning alone (p = 0.18, suggestive rather than proven at 20 runs).
+- **No map *and* no lab mostly works:** SLAM from raw, uncalibrated odometry completes 75% of hard missions, and its map is far better than mapping at raw dead-reckoned poses (precision 0.87 vs 0.68). This is SLAM's clearest win: it corrects poor odometry.
+- **With good odometry, sonar SLAM adds error** (113 → 210 mm on loops). Eight sonar beams carry less information than a well-calibrated motion model, so SLAM pays off only when odometry is poor.
+- **The hard limit: no map plus wrong wheels fails.** With wheels the motion model wasn't calibrated for, every map-free stack fails, some with collisions; with a map, v0.7 handles exactly this case perfectly. A map is what lets the robot notice its odometry is wrong (MCL corrects, step 7 learns). Without one, the map smears along with the path and nothing contradicts it.
+  - The collisions also show that the safety envelope assumes odometry is roughly right over 2 s. When the robot is badly lost, its sonar memory is registered at wrong poses.
+- **So, in practice:** give the robot a map if you have one (v0.7). Use v0.8 to work without one, but only on wheels whose motion model you trust. A sensible real-robot workflow is to calibrate on a mapped course first (step 7), then explore.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -422,7 +470,8 @@ Learned from raw odometry in one mission, against the true physics:
 | 5 ✅ | **Integration**: one hardware-agnostic mission controller with every step plugged in, ablations, stress test, ROS 2 bridge (untested on hardware) | Hard mission: report stack 0% → Wayfinder 100% |
 | 6 ✅ | **Safety and an up-to-date map**: swept-path safety envelope, safe give-up on blocked waypoints, sonar evidence-grid map maintenance, robust (augmented) MCL | Held-out: blocked waypoint 0% → 100%, moved furniture 30% → 85%, all stresses 10% → 85%; 49 collisions → 0 |
 | 7 ✅ | **Self-calibration**: the motion model is learned online, self-supervised by MCL; no ground truth or lab needed | Lab calibration goes stale (948 mm when wheels change) → 74 mm; uncalibrated start matches lab-calibrated (93% vs 93%) |
-| next | **Full SLAM** (build the map from scratch, so neither a map nor a lab is needed); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX; PPO via Stable-Baselines3 on the same Gymnasium env | A map is still needed to start (and to calibrate against) |
+| 8 ✅ | **SLAM**: occupancy-grid map + Rao-Blackwellised particle filter; the whole mission without a given map | Hard mission without a map: 80% (vs 95% with one); fixes poor odometry (580 → 314 mm); fails with unseen wheels |
+| next | **Better sensing for SLAM** (a cheap 2-D lidar or depth camera would turn sonar's weak evidence into strong evidence; scan-matching proposals); **safety envelope that knows when it's lost** (fall back to stopping when localisation confidence collapses); **real-camera fine-tuning** of the CNN; run the bridge on a real P3-DX | Map-free runs collapse with unseen wheels (2-9 collisions); SLAM hurts when odometry is already good |
 
 ## Layout
 
@@ -432,7 +481,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             85 tests: report equations and tables, simulator, steps 2-7 (incl. gradient checks)
+tests/             92 tests: report equations and tables, simulator, steps 2-8 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)

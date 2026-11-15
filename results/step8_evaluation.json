@@ -1,0 +1,137 @@
+{
+ "summary": {
+  "Report conditions": {
+   "v0.7 given the true map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 96.19470113909799
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 284.21126876316663
+   },
+   "v0.8 SLAM from raw odometry (no map, no lab)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 188.7062163883606
+   },
+   "Dead reckoning + mapping (no map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 115.78640127507924
+   },
+   "Report stack (no map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 440.09669197939115
+   }
+  },
+  "Hard mission": {
+   "v0.7 given the true map": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 98.14527301800678
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 0.8,
+    "route_completed": 0.95,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 176.42111218692878
+   },
+   "v0.8 SLAM from raw odometry (no map, no lab)": {
+    "runs": 20,
+    "mission_success": 0.75,
+    "route_completed": 0.8,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 204.2272993588178
+   },
+   "Dead reckoning + mapping (no map)": {
+    "runs": 20,
+    "mission_success": 0.55,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 207.37119716859974
+   },
+   "Report stack (no map)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": null
+   }
+  },
+  "Hard mission, unseen wheels": {
+   "v0.7 given the true map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": 97.42399149457776
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.1,
+    "collisions": 2,
+    "true_error_at_n5_median_mm": 2555.8958033883355
+   },
+   "v0.8 SLAM from raw odometry (no map, no lab)": {
+    "runs": 20,
+    "mission_success": 0.05,
+    "route_completed": 0.95,
+    "collisions": 9,
+    "true_error_at_n5_median_mm": 4408.941481536273
+   },
+   "Dead reckoning + mapping (no map)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.9,
+    "collisions": 2,
+    "true_error_at_n5_median_mm": 3399.1054517378516
+   },
+   "Report stack (no map)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.0,
+    "collisions": 0,
+    "true_error_at_n5_median_mm": null
+   }
+  }
+ },
+ "held_out_runs": [
+  400,
+  401,
+  402,
+  403,
+  404,
+  405,
+  406,
+  407,
+  408,
+  409,
+  410,
+  411,
+  412,
+  413,
+  414,
+  415,
+  416,
+  417,
+  418,
+  419
+ ]
+}
