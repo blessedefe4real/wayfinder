@@ -1,0 +1,110 @@
+"""Step 8 evaluation on NEW held-out runs 400-419 (design frozen at the commit that adds
+this script; all step-8 development used runs 100-109). What happens when the robot is
+NOT given a map?
+
+Stacks: v0.7 given the true map (reference), v0.8 SLAM from the lab motion model (no
+map), v0.8 SLAM from raw odometry (no map, no lab), dead reckoning + mapping (ablation:
+no particle filter), and the report's stack (no map, raw odometry).
+
+Writes results/step8_evaluation.json and a figure. Resumable (results/step8_cache.json).
+"""
+import json
+import os
+import sys
+from multiprocessing import Pool
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import numpy as np  # noqa: E402
+
+from wayfinder.mission import (DR_MAPPING, REPORT_STACK, WAYFINDER_V7_RAW, WAYFINDER_V8,  # noqa: E402
+                               WAYFINDER_V8_RAW, run_mission)
+from wayfinder.plotting import AQUA, BLUE, INK, MAGENTA, ORANGE, YELLOW, plt, style  # noqa: E402
+
+HELD_OUT = range(400, 420)
+STACKS = [WAYFINDER_V7_RAW, WAYFINDER_V8, WAYFINDER_V8_RAW, DR_MAPPING, REPORT_STACK]
+NAMES = ["v0.7 given the true map", "v0.8 SLAM (no map)", "v0.8 SLAM from raw odometry (no map, no lab)",
+         "Dead reckoning + mapping (no map)", "Report stack (no map)"]
+COLORS = dict(zip(NAMES, [YELLOW, AQUA, ORANGE, BLUE, MAGENTA]))
+SCENARIOS = {
+    "Report conditions": dict(floor="default", lighting_strength=0.0, distractors=False, obstacles=False),
+    "Hard mission": {},
+    "Hard mission, unseen wheels": dict(perturb={"enc_scale": (0.997, 1.003), "scrub": 0.035}),
+}
+CACHE = "results/step8_cache.json"
+
+
+def jobs():
+    return [(scen, i, s) for scen in SCENARIOS for i in range(len(STACKS)) for s in HELD_OUT]
+
+
+def run(job):
+    scen, i, seed = job
+    r = run_mission(STACKS[i], seed, **SCENARIOS[scen])
+    return "|".join(map(str, job)), {"success": r.success, "collided": r.collided, "route_done": r.route_done,
+                                     "true_error_at_n5_mm": r.true_error_at_n5, "time_s": r.time}
+
+
+def main():
+    os.makedirs("results", exist_ok=True)
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    todo = [j for j in jobs() if "|".join(map(str, j)) not in cache]
+    print(f"{len(todo)} missions to run ({len(cache)} cached)", flush=True)
+    with Pool(os.cpu_count() or 2) as p:
+        for n, (key, row) in enumerate(p.imap_unordered(run, todo, chunksize=1)):
+            cache[key] = row
+            if n % 10 == 0:
+                json.dump(cache, open(CACHE, "w"))
+                print(f"  {n + 1}/{len(todo)}", flush=True)
+    json.dump(cache, open(CACHE, "w"))
+    out = {}
+    for key, row in cache.items():
+        scen, i, seed = key.split("|")
+        out.setdefault(scen, {}).setdefault(NAMES[int(i)], []).append(row)
+    summary = {}
+    for scen, by in out.items():
+        for name, rows in by.items():
+            done = [r for r in rows if r["route_done"]]
+            summary.setdefault(scen, {})[name] = {
+                "runs": len(rows),
+                "mission_success": float(np.mean([r["success"] for r in rows])),
+                "route_completed": float(np.mean([r["route_done"] for r in rows])),
+                "collisions": int(sum(r["collided"] for r in rows)),
+                "true_error_at_n5_median_mm": float(np.median([r["true_error_at_n5_mm"] for r in done])) if done else None,
+            }
+    json.dump({"summary": summary, "held_out_runs": list(HELD_OUT)}, open("results/step8_evaluation.json", "w"),
+              indent=1)
+    for scen, by in summary.items():
+        for name, v in by.items():
+            print(f"{scen:30s} {name:46s} {v}")
+    figure(summary)
+
+
+def figure(summary):
+    style()
+    scens = list(SCENARIOS)
+    fig, ax = plt.subplots(figsize=(11, 5.6))
+    y = np.arange(len(scens))
+    h = 0.16
+    for k, name in enumerate(NAMES):
+        vals = [100 * summary[sc][name]["mission_success"] for sc in scens]
+        cols = [summary[sc][name]["collisions"] for sc in scens]
+        bars = ax.barh(y + (k - 2) * h * 1.08, vals, height=h, color=COLORS[name], label=name)
+        for b, v, c in zip(bars, vals, cols):
+            ax.text(v + 1, b.get_y() + b.get_height() / 2,
+                    f"{v:.0f}%" + (f"  ({c} collision{'s' if c != 1 else ''})" if c else ""),
+                    va="center", fontsize=7.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels(scens); ax.invert_yaxis()
+    ax.set_xlim(0, 135); ax.set_xticks(range(0, 101, 20)); ax.grid(axis="y", visible=False)
+    ax.set_xlabel("missions completed, % of 20 held-out runs (400-419)")
+    ax.set_title("Step 8: what happens without a map?")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig("results/step8_evaluation.png", dpi=150)
+
+
+if __name__ == "__main__":
+    if "--plot-only" in sys.argv:
+        figure(json.load(open("results/step8_evaluation.json"))["summary"])
+    else:
+        main()

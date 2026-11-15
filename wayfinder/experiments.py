@@ -117,7 +117,7 @@ class EstimatedRun:
 
 
 def run_route_with_estimator(seed: int, estimator, params=None, world: World | None = None,
-                             max_time: float = 400.0) -> EstimatedRun:
+                             max_time: float = 400.0, nodes=None) -> EstimatedRun:
     """The report's odometry phase (origin -> n1..n5), but the go-to-node behaviour and
     the untrap check use `estimator.pose` instead of raw odometry. Sonar is read at the
     top of each tick, used by the avoid layer and offered to the estimator."""
@@ -130,7 +130,7 @@ def run_route_with_estimator(seed: int, estimator, params=None, world: World | N
     sonar = SonarRing()
     goto = OdometryGoTo()
     arb = Subsumption(v=goto.v, y_a=400.0, rng=rng)
-    nodes = REPORT_NODES[:5]
+    nodes = REPORT_NODES[:5] if nodes is None else np.asarray(nodes, float)
     k, t, cmd = 0, 0.0, np.zeros(2)
     path, est_path, err, collided, reached = [], [], [], False, False
     log = {"enc": [], "sonar": [], "true": []}

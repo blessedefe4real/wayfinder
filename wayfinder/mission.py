@@ -59,6 +59,7 @@ class StackConfig:
     online_calibration: str | None = None   # step 7: None | "lab" | "raw" (model it starts from)
     adaptive_noise: bool = False     # step 7: shrink MCL's extra motion noise as calibration converges
     calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
+    slam_model: str = "raw"          # step 8 (localisation="slam" or "dr_mapping"): "raw" | "lab"
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
 
@@ -74,6 +75,16 @@ WAYFINDER_V7 = StackConfig(name="Wayfinder v0.7 (+ self-calibration)", final_gua
                            robust_mcl=True, online_calibration="lab", calib_map_gate=True)
 WAYFINDER_V7_RAW = StackConfig(name="v0.7 from uncalibrated odometry", final_guard=True, map_maintenance=True,
                                robust_mcl=True, online_calibration="raw", calib_map_gate=True)
+# step 8: no map given. SLAM builds it; "dr_mapping" is the ablation that maps with
+# dead-reckoned poses only (no particle filter correction)
+# (tuning runs 100-109: SLAM from raw odometry gets lost in the hard mission, with or
+# without step-7 self-calibration; from the lab motion model it completes it)
+WAYFINDER_V8 = StackConfig(localisation="slam", name="Wayfinder v0.8 (SLAM, no map)", final_guard=True,
+                           slam_model="lab")
+WAYFINDER_V8_RAW = StackConfig(localisation="slam", name="v0.8 from raw odometry (no map, no lab)",
+                               final_guard=True, slam_model="raw")
+DR_MAPPING = StackConfig(localisation="dr_mapping", name="No map: dead reckoning + mapping", final_guard=True,
+                         slam_model="lab")
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -115,7 +126,22 @@ class MissionController:
         rng = np.random.default_rng(seed + 1000)
         # localisation (step 3)
         self.calib = None
-        if cfg.localisation == "mcl":
+        if cfg.localisation in ("slam", "dr_mapping"):
+            from .slam import GridSLAM
+            _, learned, noise = load_models(odometry_models)
+            model, key = (learned, "learned") if cfg.slam_model == "lab" else (RawOdometry(), "raw")
+            base = np.maximum(1.5 * noise[key], [1.0, 1.0, 0.002])
+            if cfg.online_calibration:          # step 7 learning, with SLAM as the teacher
+                from .ml.online_calibration import OnlineCalibrator, SelfCalibratedOdometry
+                self.calib_base, self.calib = model, OnlineCalibrator()
+                model = SelfCalibratedOdometry(model, self.calib)
+            if cfg.localisation == "slam":
+                self.est = GridSLAM(model, base, seed=seed)
+            else:
+                self.est = GridSLAM(model, base, n_particles=1, seed=seed, rot_noise=0.0, trans_noise=0.0)
+                self.est.noise_std = np.zeros(3)
+                self.est.weighting = False
+        elif cfg.localisation == "mcl":
             _, learned, noise = load_models(odometry_models)
             extra = dict(rot_noise=0.05, trans_noise=0.02, augment=True) if cfg.robust_mcl else {}
             model, key = learned, "learned"
@@ -171,6 +197,9 @@ class MissionController:
                 self.calib.observe_motion(self.calib_base.increment(*obs.encoders, DT))
         self.est.correct(obs.sonar_mm)
         pose = self.est.pose
+        if self.cfg.localisation in ("slam", "dr_mapping"):   # step 8: the map is the robot's own
+            self.est.map_occupied = self.phase == "route"
+            self.map = self.est.map
         if self.calib is not None:            # step 7: learn the wheel errors from MCL
             usable = self._confident() and self.est.injected == injected
             if usable and self.cfg.calib_map_gate:
@@ -211,7 +240,7 @@ class MissionController:
     # ------------------------------------------------------------------ phase 1
     def _confident(self) -> bool:
         """Only update the map while localisation is sharp (particle spread < 100 mm)."""
-        if not isinstance(self.est, MCL):
+        if not hasattr(self.est, "P") or len(self.est.P) < 2:
             return False
         w = self.est.w
         sx = np.sqrt(np.average((self.est.P[:, 0] - np.average(self.est.P[:, 0], weights=w)) ** 2, weights=w))
