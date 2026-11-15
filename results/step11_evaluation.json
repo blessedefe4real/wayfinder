@@ -1,0 +1,152 @@
+{
+ "summary": {
+  "Report conditions": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 98.21447190134927
+   },
+   "v0.8 sonar SLAM": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 221.75947508464608
+   },
+   "v0.8 sonar SLAM + watchdog": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 221.75947508464608
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 179.9707986045255
+   },
+   "v1.1 lidar SLAM, raw odometry": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 146.4114542473996
+   }
+  },
+  "Hard mission": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 97.13910654655676
+   },
+   "v0.8 sonar SLAM": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 175.25932826957063
+   },
+   "v0.8 sonar SLAM + watchdog": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 175.25932826957063
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 152.70876550323882
+   },
+   "v1.1 lidar SLAM, raw odometry": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 149.2302303891197
+   }
+  },
+  "Hard mission, unseen wheels": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 96.7944971518973
+   },
+   "v0.8 sonar SLAM": {
+    "runs": 20,
+    "mission_success": 0.05,
+    "route_completed": 0.1,
+    "collisions": 1,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 1951.6130486556895
+   },
+   "v0.8 sonar SLAM + watchdog": {
+    "runs": 20,
+    "mission_success": 0.5,
+    "route_completed": 1.0,
+    "collisions": 9,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 1415.1382426362106
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 304.78197687807267
+   },
+   "v1.1 lidar SLAM, raw odometry": {
+    "runs": 20,
+    "mission_success": 0.85,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 181.45121230896672
+   }
+  }
+ },
+ "held_out_runs": [
+  700,
+  701,
+  702,
+  703,
+  704,
+  705,
+  706,
+  707,
+  708,
+  709,
+  710,
+  711,
+  712,
+  713,
+  714,
+  715,
+  716,
+  717,
+  718,
+  719
+ ]
+}
