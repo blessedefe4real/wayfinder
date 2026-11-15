@@ -1,12 +1,9 @@
-"""Step 8 evaluation on NEW held-out runs 400-419 (design frozen at the commit that adds
-this script; all step-8 development used runs 100-109). What happens when the robot is
-NOT given a map?
+"""Step 9 evaluation on NEW held-out runs 500-519 (design frozen at commit 4c096e1;
+development used runs 100-109). Lost-aware safety: does it remove the collisions when
+localisation fails, without costing missions when it doesn't?
 
-Stacks: v0.7 given the true map (reference), v0.8 SLAM from the lab motion model (no
-map), v0.8 SLAM from raw odometry (no map, no lab), dead reckoning + mapping (ablation:
-no particle filter), and the report's stack (no map, raw odometry).
-
-Writes results/step9_evaluation.json and a figure. Resumable (results/step9_cache.json).
+Stacks: v0.7 (map) vs v0.9 (map, lost-aware); v0.8 SLAM (no map) vs v0.9 SLAM (no map,
+lost-aware). Writes results/step9_evaluation.json and a figure (resumable cache).
 """
 import json
 import os
