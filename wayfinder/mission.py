@@ -39,6 +39,11 @@ TRACK_CONE_DEG = 25.0     # learned pilot steers only while the target is this c
 CONFIRM_FRAMES, LOSE_AFTER = 5, 50
 SEARCH_TIMEOUT = 80       # ticks (8 s) to reach the search point before looking around
 CLEAR_MM = 350.0
+LOST_WINDOW = 30          # step 9: ticks of sonar-map agreement history (3 s)
+LOST_BELOW = 0.5          # mean agreement below this -> lost
+ABORT_AFTER = 300         # lost this long (30 s) -> stop and abort the mission safely
+LOST_SPEED = 0.4          # forward speed scale while lost
+FRONT_STOP_MM = 300.0     # pose-free check: a current front sonar reading below this blocks forward motion
 SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
 SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
 BODY_R = 260.0
@@ -60,6 +65,7 @@ class StackConfig:
     adaptive_noise: bool = False     # step 7: shrink MCL's extra motion noise as calibration converges
     calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
     slam_model: str = "raw"          # step 8 (localisation="slam" or "dr_mapping"): "raw" | "lab"
+    lost_aware: bool = False         # step 9: pose-free safety check + lost detector + safe abort
     colour_params: dict = field(default_factory=lambda: dict(hue_tol=0.02, s_min=0.4, v_min=0.3))
 
 
@@ -85,6 +91,10 @@ WAYFINDER_V8_RAW = StackConfig(localisation="slam", name="v0.8 from raw odometry
                                final_guard=True, slam_model="raw")
 DR_MAPPING = StackConfig(localisation="dr_mapping", name="No map: dead reckoning + mapping", final_guard=True,
                          slam_model="lab")
+# step 9: the same stacks with lost-aware safety
+from dataclasses import replace as _replace  # noqa: E402
+WAYFINDER_V9 = _replace(WAYFINDER_V7_RAW, name="Wayfinder v0.9 (map, lost-aware)", lost_aware=True)
+WAYFINDER_V9_SLAM = _replace(WAYFINDER_V8, name="Wayfinder v0.9 SLAM (no map, lost-aware)", lost_aware=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -184,6 +194,9 @@ class MissionController:
         self.arrival_estimate = None
         self.last_bearing, self.search_goal = None, None
         self.held, self.blocked_nodes, self.envelope_stops, self.detour = 0, [], 0, 0
+        from collections import deque
+        self.agree_hist = deque(maxlen=LOST_WINDOW)
+        self.lost, self.lost_ticks, self.max_lost, self.aborted, self.posefree_stops = False, 0, 0, False, 0
 
     @property
     def pose(self) -> Pose:
@@ -214,11 +227,54 @@ class MissionController:
                 self.map = self.maintainer.world
                 if isinstance(self.est, MCL):
                     self.est.world = self.map
+        if self.cfg.lost_aware:
+            self._update_lost(pose, obs.sonar_mm)
+            if self.aborted:
+                self.cmd = np.zeros(2)
+                return self.cmd
         cmd = self._route(obs, pose) if self.phase == "route" else self._track(obs, pose)
         if self.cfg.final_guard and self.pilot is not None:
             cmd = self._envelope(cmd, pose)
+        if self.cfg.lost_aware:
+            cmd = self._posefree_guard(cmd, obs.sonar_mm)
         self.cmd = cmd
         return self.cmd
+
+    # ------------------------------------------------------------------ step 9
+    def _update_lost(self, pose, sonar_mm):
+        """Lost detector without ground truth: over the last 3 s, did the sonar read
+        what the map predicts at the estimated pose? (The person is a few beams at
+        most; being lost makes almost every beam disagree.)"""
+        exp = expected_sonar(self.map, [[pose.x, pose.y, pose.th]])[0]
+        # only beams where the map predicts an echo can testify; a reading SHORTER than
+        # the map is neutral (the person, or something not yet mapped), a reading
+        # LONGER - seeing straight through a mapped wall - is the sign of being lost
+        tol = np.maximum(250.0, 0.2 * exp)
+        mapped = exp < 3000
+        through = sonar_mm > exp + tol
+        agree = np.abs(sonar_mm - exp) <= tol
+        votes = mapped & (through | agree)
+        if votes.sum() >= 3:
+            self.agree_hist.append(agree[votes].mean())
+        self.lost = len(self.agree_hist) == LOST_WINDOW and np.mean(self.agree_hist) < LOST_BELOW
+        self.lost_ticks = self.lost_ticks + 1 if self.lost else 0
+        self.max_lost = max(self.max_lost, self.lost_ticks)
+        if self.lost_ticks >= ABORT_AFTER:
+            self.aborted = True
+
+    def _posefree_guard(self, cmd, sonar_mm):
+        """Safety that does not depend on localisation: the CURRENT front sonars (no
+        pose involved) veto forward motion; while lost, forward speed is reduced."""
+        cmd = np.asarray(cmd, float)
+        v = 0.5 * (cmd[0] + cmd[1])
+        if v <= 0:
+            return cmd
+        if sonar_mm[2:6].min() < FRONT_STOP_MM:
+            self.posefree_stops += 1
+            return cmd - v
+        if self.lost:
+            return cmd - v * (1 - LOST_SPEED)
+        return cmd
 
     def _envelope(self, cmd, pose):
         """Step 6 safety envelope under every behaviour: no forward motion into the
@@ -403,6 +459,7 @@ class MissionResult:
     path: np.ndarray
     person_path: np.ndarray
     phase_at_end: str
+    aborted: bool = False              # step 9: stopped safely because it was lost
 
 
 def mission_world(distractors=True, obstacles=True) -> World:
@@ -537,6 +594,8 @@ def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strengt
         if sim.collided():
             collided = True
             break
+        if getattr(ctrl, "aborted", False):          # step 9: gave up safely (lost)
+            break
         if person is not None and leg >= len(PERSON_ROUTE):
             gap = np.hypot(*(person - (sim.pose.x, sim.pose.y)))
             stopped = abs(cmd[0] + cmd[1]) < 1e-6
@@ -545,4 +604,5 @@ def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strengt
                 success = True
                 break
     return MissionResult(route_time is not None, route_time or float("nan"), err_n5, success, collided,
-                         round(sim.t, 1), np.array(path), np.array(ppath), ctrl.phase)
+                         round(sim.t, 1), np.array(path), np.array(ppath), ctrl.phase,
+                         aborted=getattr(ctrl, "aborted", False))
