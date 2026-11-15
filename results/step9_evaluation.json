@@ -1,0 +1,128 @@
+{
+ "summary": {
+  "Report conditions": {
+   "v0.7 (map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 96.9741752377657
+   },
+   "v0.9 (map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 96.9741752377657
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 192.44204516622813
+   },
+   "v0.9 SLAM (no map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 182.05691946431318
+   }
+  },
+  "Hard mission": {
+   "v0.7 (map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 97.43251325313864
+   },
+   "v0.9 (map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 97.43251325313864
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 180.61901628312097
+   },
+   "v0.9 SLAM (no map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 0.85,
+    "route_completed": 0.9,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 164.66835888468358
+   }
+  },
+  "Hard mission, unseen wheels": {
+   "v0.7 (map)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 98.17460955762772
+   },
+   "v0.9 (map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 98.17460955762772
+   },
+   "v0.8 SLAM (no map)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.1,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 2837.6880723726044
+   },
+   "v0.9 SLAM (no map, lost-aware)": {
+    "runs": 20,
+    "mission_success": 0.0,
+    "route_completed": 0.2,
+    "collisions": 1,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 2834.170816162309
+   }
+  }
+ },
+ "held_out_runs": [
+  500,
+  501,
+  502,
+  503,
+  504,
+  505,
+  506,
+  507,
+  508,
+  509,
+  510,
+  511,
+  512,
+  513,
+  514,
+  515,
+  516,
+  517,
+  518,
+  519
+ ]
+}

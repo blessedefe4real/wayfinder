@@ -1,0 +1,662 @@
+{
+ "seeds": [
+  600,
+  601,
+  602,
+  603,
+  604,
+  605,
+  606,
+  607,
+  608,
+  609
+ ],
+ "summary": {
+  "map_true_poses": {
+   "sonar": {
+    "precision": 0.9809460962116245,
+    "recall": 0.5061752523263767
+   },
+   "lidar": {
+    "precision": 1.0,
+    "recall": 0.9762920320057384
+   }
+  },
+  "lab": {
+   "pose_error_mean_mm": {
+    "dead reckoning": 127.7544150861435,
+    "sonar SLAM": 184.01385803594002,
+    "lidar SLAM": 76.43354709957536
+   },
+   "pose_error_end_mm": {
+    "dead reckoning": 161.68681744738691,
+    "sonar SLAM": 248.40638878002238,
+    "lidar SLAM": 118.31038023770809
+   },
+   "lidar_better_than_sonar_runs": 9,
+   "lidar_better_than_dr_runs": 8,
+   "map_sonar_slam": {
+    "precision": 0.943463174271631,
+    "recall": 0.49334080975741357
+   },
+   "map_lidar_slam": {
+    "precision": 0.9404589122231783,
+    "recall": 0.8915310538878627
+   }
+  },
+  "raw": {
+   "pose_error_mean_mm": {
+    "dead reckoning": 594.9935313594754,
+    "sonar SLAM": 363.8787491575611,
+    "lidar SLAM": 93.73213771445715
+   },
+   "pose_error_end_mm": {
+    "dead reckoning": 759.5932107890354,
+    "sonar SLAM": 491.37821985175896,
+    "lidar SLAM": 122.82299750113256
+   },
+   "lidar_better_than_sonar_runs": 9,
+   "lidar_better_than_dr_runs": 10,
+   "map_sonar_slam": {
+    "precision": 0.8742625430127162,
+    "recall": 0.4512107520446086
+   },
+   "map_lidar_slam": {
+    "precision": 0.9226889599465273,
+    "recall": 0.8771987768144829
+   }
+  }
+ },
+ "runs": {
+  "600": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9787234042553191,
+     "recall": 0.49430523917995445,
+     "occupied_cells": 235
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.979498861047836,
+     "occupied_cells": 883
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 207.1562553914967,
+     "sonar SLAM": 187.33876710086136,
+     "lidar SLAM": 97.56375996032553
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 269.2860745424693,
+     "sonar SLAM": 232.1321416605318,
+     "lidar SLAM": 177.84346234618118
+    },
+    "map_sonar_slam": {
+     "precision": 0.9953271028037384,
+     "recall": 0.42596810933940776,
+     "occupied_cells": 214
+    },
+    "map_lidar_slam": {
+     "precision": 0.7811194653299917,
+     "recall": 0.7984054669703873,
+     "occupied_cells": 1197
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 687.0183954955838,
+     "sonar SLAM": 817.7530562685678,
+     "lidar SLAM": 81.64721927524404
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 884.3472574192192,
+     "sonar SLAM": 1153.258104009944,
+     "lidar SLAM": 112.95797554425036
+    },
+    "map_sonar_slam": {
+     "precision": 0.7050691244239631,
+     "recall": 0.3428246013667426,
+     "occupied_cells": 217
+    },
+    "map_lidar_slam": {
+     "precision": 0.7374897456931911,
+     "recall": 0.7619589977220956,
+     "occupied_cells": 1219
+    }
+   }
+  },
+  "601": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9829787234042553,
+     "recall": 0.4818181818181818,
+     "occupied_cells": 235
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9875,
+     "occupied_cells": 880
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 154.15040437610364,
+     "sonar SLAM": 472.55000799964665,
+     "lidar SLAM": 118.18759950469793
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 201.84244381954088,
+     "sonar SLAM": 687.2978152785664,
+     "lidar SLAM": 233.13023343596228
+    },
+    "map_sonar_slam": {
+     "precision": 0.8045454545454546,
+     "recall": 0.35909090909090907,
+     "occupied_cells": 220
+    },
+    "map_lidar_slam": {
+     "precision": 0.8243006993006993,
+     "recall": 0.825,
+     "occupied_cells": 1144
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 633.2643975390956,
+     "sonar SLAM": 258.4409416762967,
+     "lidar SLAM": 80.36957488989226
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 817.1702996241567,
+     "sonar SLAM": 240.2185398556808,
+     "lidar SLAM": 108.30742050030221
+    },
+    "map_sonar_slam": {
+     "precision": 0.9134615384615384,
+     "recall": 0.39431818181818185,
+     "occupied_cells": 208
+    },
+    "map_lidar_slam": {
+     "precision": 0.9314830875975716,
+     "recall": 0.8920454545454546,
+     "occupied_cells": 1153
+    }
+   }
+  },
+  "602": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9708333333333333,
+     "recall": 0.49084668192219677,
+     "occupied_cells": 240
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.982837528604119,
+     "occupied_cells": 861
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 207.78649996976839,
+     "sonar SLAM": 81.57742689709026,
+     "lidar SLAM": 100.92920771381075
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 253.51884503421564,
+     "sonar SLAM": 81.11608666734514,
+     "lidar SLAM": 146.6279463745765
+    },
+    "map_sonar_slam": {
+     "precision": 0.9638009049773756,
+     "recall": 0.488558352402746,
+     "occupied_cells": 221
+    },
+    "map_lidar_slam": {
+     "precision": 1.0,
+     "recall": 0.9530892448512586,
+     "occupied_cells": 998
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 688.30530239369,
+     "sonar SLAM": 143.1001054285569,
+     "lidar SLAM": 64.64964063943326
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 870.6458090412085,
+     "sonar SLAM": 94.32835449534498,
+     "lidar SLAM": 77.58800527988332
+    },
+    "map_sonar_slam": {
+     "precision": 0.9324894514767933,
+     "recall": 0.511441647597254,
+     "occupied_cells": 237
+    },
+    "map_lidar_slam": {
+     "precision": 0.8319928507596068,
+     "recall": 0.8478260869565217,
+     "occupied_cells": 1119
+    }
+   }
+  },
+  "603": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9801587301587301,
+     "recall": 0.5119726339794755,
+     "occupied_cells": 252
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9714937286202965,
+     "occupied_cells": 874
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 131.09090261394508,
+     "sonar SLAM": 228.27111668140927,
+     "lidar SLAM": 74.83889944910621
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 159.5409097549693,
+     "sonar SLAM": 245.04466229760857,
+     "lidar SLAM": 135.5069617462804
+    },
+    "map_sonar_slam": {
+     "precision": 0.8987854251012146,
+     "recall": 0.48346636259977194,
+     "occupied_cells": 247
+    },
+    "map_lidar_slam": {
+     "precision": 0.9867674858223062,
+     "recall": 0.9064994298745724,
+     "occupied_cells": 1058
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 617.8917835156667,
+     "sonar SLAM": 464.5246927746688,
+     "lidar SLAM": 70.89279731823011
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 785.7635902995485,
+     "sonar SLAM": 678.9693961284221,
+     "lidar SLAM": 113.15919458008486
+    },
+    "map_sonar_slam": {
+     "precision": 0.8672199170124482,
+     "recall": 0.4207525655644242,
+     "occupied_cells": 241
+    },
+    "map_lidar_slam": {
+     "precision": 0.9959798994974874,
+     "recall": 0.9201824401368301,
+     "occupied_cells": 995
+    }
+   }
+  },
+  "604": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9802371541501976,
+     "recall": 0.510250569476082,
+     "occupied_cells": 253
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9715261958997722,
+     "occupied_cells": 893
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 57.63876918868413,
+     "sonar SLAM": 140.6591026258556,
+     "lidar SLAM": 46.433823403611136
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 71.15194026440184,
+     "sonar SLAM": 179.71332041633391,
+     "lidar SLAM": 51.337291692095576
+    },
+    "map_sonar_slam": {
+     "precision": 0.9453125,
+     "recall": 0.5113895216400911,
+     "occupied_cells": 256
+    },
+    "map_lidar_slam": {
+     "precision": 0.963,
+     "recall": 0.9009111617312073,
+     "occupied_cells": 1000
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 537.8853974716016,
+     "sonar SLAM": 113.2511273629453,
+     "lidar SLAM": 169.2163169434415
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 695.0689388277009,
+     "sonar SLAM": 162.6176727816267,
+     "lidar SLAM": 178.62004824017154
+    },
+    "map_sonar_slam": {
+     "precision": 0.952191235059761,
+     "recall": 0.5136674259681093,
+     "occupied_cells": 251
+    },
+    "map_lidar_slam": {
+     "precision": 0.8961504028648165,
+     "recall": 0.8416856492027335,
+     "occupied_cells": 1117
+    }
+   }
+  },
+  "605": {
+   "ticks": 2267,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 1.0,
+     "recall": 0.5876288659793815,
+     "occupied_cells": 275
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9862542955326461,
+     "occupied_cells": 878
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 54.92379823161353,
+     "sonar SLAM": 92.96141219600538,
+     "lidar SLAM": 63.167248640030834
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 83.1837286483945,
+     "sonar SLAM": 221.63768857535172,
+     "lidar SLAM": 59.253709968797175
+    },
+    "map_sonar_slam": {
+     "precision": 0.9961240310077519,
+     "recall": 0.6368843069873997,
+     "occupied_cells": 258
+    },
+    "map_lidar_slam": {
+     "precision": 1.0,
+     "recall": 0.9667812142038946,
+     "occupied_cells": 862
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 368.94547421079227,
+     "sonar SLAM": 144.88022116323972,
+     "lidar SLAM": 144.49966397794805
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 453.05107289077426,
+     "sonar SLAM": 198.5919333371856,
+     "lidar SLAM": 194.91775994745242
+    },
+    "map_sonar_slam": {
+     "precision": 0.9959016393442623,
+     "recall": 0.5899198167239404,
+     "occupied_cells": 244
+    },
+    "map_lidar_slam": {
+     "precision": 0.9791855203619909,
+     "recall": 0.9644902634593356,
+     "occupied_cells": 1105
+    }
+   }
+  },
+  "606": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.984313725490196,
+     "recall": 0.5108077360637088,
+     "occupied_cells": 255
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9726962457337884,
+     "occupied_cells": 872
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 106.27058049679792,
+     "sonar SLAM": 153.69539884571657,
+     "lidar SLAM": 61.10903877059417
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 133.07606742243698,
+     "sonar SLAM": 270.7296476001819,
+     "lidar SLAM": 71.76018839853698
+    },
+    "map_sonar_slam": {
+     "precision": 0.9336099585062241,
+     "recall": 0.5199089874857793,
+     "occupied_cells": 241
+    },
+    "map_lidar_slam": {
+     "precision": 0.9824380165289256,
+     "recall": 0.9146757679180887,
+     "occupied_cells": 968
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 593.6000941714528,
+     "sonar SLAM": 465.64535786752987,
+     "lidar SLAM": 95.96869646908345
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 759.2112951658524,
+     "sonar SLAM": 656.774505482151,
+     "lidar SLAM": 86.28055261611671
+    },
+    "map_sonar_slam": {
+     "precision": 0.8672566371681416,
+     "recall": 0.43458475540386804,
+     "occupied_cells": 226
+    },
+    "map_lidar_slam": {
+     "precision": 0.8983812949640287,
+     "recall": 0.8452787258248009,
+     "occupied_cells": 1112
+    }
+   }
+  },
+  "607": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9763779527559056,
+     "recall": 0.503954802259887,
+     "occupied_cells": 254
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9785310734463277,
+     "occupied_cells": 882
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 137.23138644748764,
+     "sonar SLAM": 155.24938255416396,
+     "lidar SLAM": 78.99573006751848
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 174.98632925142186,
+     "sonar SLAM": 254.4366707580458,
+     "lidar SLAM": 166.17927536907197
+    },
+    "map_sonar_slam": {
+     "precision": 0.9824561403508771,
+     "recall": 0.519774011299435,
+     "occupied_cells": 228
+    },
+    "map_lidar_slam": {
+     "precision": 0.8766233766233766,
+     "recall": 0.8327683615819209,
+     "occupied_cells": 1078
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 622.6753417785493,
+     "sonar SLAM": 114.51895337906869,
+     "lidar SLAM": 67.39789814761214
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 798.742770484488,
+     "sonar SLAM": 211.5503768792871,
+     "lidar SLAM": 54.36189373534035
+    },
+    "map_sonar_slam": {
+     "precision": 0.9778761061946902,
+     "recall": 0.5220338983050847,
+     "occupied_cells": 226
+    },
+    "map_lidar_slam": {
+     "precision": 0.9717457114026236,
+     "recall": 0.8813559322033898,
+     "occupied_cells": 991
+    }
+   }
+  },
+  "608": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9840637450199203,
+     "recall": 0.5022779043280182,
+     "occupied_cells": 251
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9646924829157175,
+     "occupied_cells": 884
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 162.17279683148683,
+     "sonar SLAM": 141.73454266638467,
+     "lidar SLAM": 54.666078138675566
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 201.42087117289435,
+     "sonar SLAM": 121.81737387336412,
+     "lidar SLAM": 66.91362408289817
+    },
+    "map_sonar_slam": {
+     "precision": 0.9766536964980544,
+     "recall": 0.5239179954441914,
+     "occupied_cells": 257
+    },
+    "map_lidar_slam": {
+     "precision": 0.9915333960489181,
+     "recall": 0.9031890660592256,
+     "occupied_cells": 1063
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 654.6036252544488,
+     "sonar SLAM": 361.8157824189625,
+     "lidar SLAM": 87.02935624763157
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 836.5172724886556,
+     "sonar SLAM": 497.8175026792312,
+     "lidar SLAM": 159.24560917576164
+    },
+    "map_sonar_slam": {
+     "precision": 0.8658536585365854,
+     "recall": 0.43394077448747154,
+     "occupied_cells": 246
+    },
+    "map_lidar_slam": {
+     "precision": 0.9844810863239574,
+     "recall": 0.9054669703872438,
+     "occupied_cells": 1031
+    }
+   }
+  },
+  "609": {
+   "ticks": 5000,
+   "map_true_poses": {
+    "sonar": {
+     "precision": 0.9717741935483871,
+     "recall": 0.46788990825688076,
+     "occupied_cells": 248
+    },
+    "lidar": {
+     "precision": 1.0,
+     "recall": 0.9678899082568807,
+     "occupied_cells": 877
+    }
+   },
+   "lab": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 59.12275731405124,
+     "sonar SLAM": 186.1014227922663,
+     "lidar SLAM": 68.44408534738301
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 68.86096456312458,
+     "sonar SLAM": 190.13848067289473,
+     "lidar SLAM": 74.55110896268067
+    },
+    "map_sonar_slam": {
+     "precision": 0.9380165289256198,
+     "recall": 0.4644495412844037,
+     "occupied_cells": 242
+    },
+    "map_lidar_slam": {
+     "precision": 0.9988066825775657,
+     "recall": 0.9139908256880734,
+     "occupied_cells": 838
+    }
+   },
+   "raw": {
+    "pose_error_mean_mm": {
+     "dead reckoning": 545.745501763871,
+     "sonar SLAM": 754.8572532357747,
+     "lidar SLAM": 75.65021323605518
+    },
+    "pose_error_end_mm": {
+     "dead reckoning": 695.4138016487508,
+     "sonar SLAM": 1019.6558128687163,
+     "lidar SLAM": 142.7915153919621
+    },
+    "map_sonar_slam": {
+     "precision": 0.6653061224489796,
+     "recall": 0.3486238532110092,
+     "occupied_cells": 245
+    },
+    "map_lidar_slam": {
+     "precision": 1.0,
+     "recall": 0.911697247706422,
+     "occupied_cells": 984
+    }
+   }
+  }
+ }
+}
