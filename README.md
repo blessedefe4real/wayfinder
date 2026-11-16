@@ -16,6 +16,10 @@ The original report ([`docs/mobile_robotics_report.pdf`](docs/mobile_robotics_re
 
 The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differential drive, its 8-sonar front ring (±90°, ±50°, ±30°, ±10°), a 640 px blob camera, and **noisy wheel encoders**. Because it has ground truth, it measures something MobileSim logs couldn't: how far odometry drifts from reality.
 
+![mission replay](docs/media/wayfinder_mission.gif)
+
+*v1.2 on held-out run 801: no map given, furniture moved. Left, what is really there (blue = true pose, dashed orange = the robot's estimate); right, the map the robot builds with its lidar. Full-quality video: [`docs/media/wayfinder_mission.mp4`](docs/media/wayfinder_mission.mp4); made by `scripts/replay_record.py` + `scripts/replay_render.py`.*
+
 ## Results at a glance
 
 Every number below comes from runs the method was **not tuned on** (held-out seeds or unseen rooms); details are in each step's section.
