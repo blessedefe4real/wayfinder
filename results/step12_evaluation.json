@@ -1,0 +1,130 @@
+{
+ "summary": {
+  "Hard mission": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 100.26251017484952
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 116.153738084153
+   },
+   "v1.2 lidar SLAM + lidar safety": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 116.153738084153
+   }
+  },
+  "Hard mission, unseen wheels": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 98.95369812609161
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 438.0447884616144
+   },
+   "v1.2 lidar SLAM + lidar safety": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 438.0447884616144
+   }
+  },
+  "Furniture moved 0.5 m": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 84.08454229414284
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 0.45,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 145.69186749787917
+   },
+   "v1.2 lidar SLAM + lidar safety": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 145.69186749787917
+   }
+  },
+  "All step-5 stresses": {
+   "v0.7 given the map": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 88.30560265439996
+   },
+   "v1.1 lidar SLAM": {
+    "runs": 20,
+    "mission_success": 0.7,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 408.24287827921114
+   },
+   "v1.2 lidar SLAM + lidar safety": {
+    "runs": 20,
+    "mission_success": 0.85,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 415.83235040617467
+   }
+  }
+ },
+ "held_out_runs": [
+  800,
+  801,
+  802,
+  803,
+  804,
+  805,
+  806,
+  807,
+  808,
+  809,
+  810,
+  811,
+  812,
+  813,
+  814,
+  815,
+  816,
+  817,
+  818,
+  819
+ ]
+}

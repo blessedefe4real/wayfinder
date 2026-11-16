@@ -32,14 +32,15 @@ Every number below comes from runs the method was **not tuned on** (held-out see
 | 9 Lost-aware safety | | Pose-free guard + lost detector | ❌ didn't help: can't detect being lost without a reference |
 | 10 Lidar (offline) | | Simulated 2-D lidar SLAM | error from raw odometry 595 → **94 mm** (sonar: 364 mm) |
 | 11 Lidar missions | | Lidar SLAM in the full mission + progress watchdog | no map, unseen wheels: 5% → **90%**, 0 collisions |
+| 12 Lidar safety | | Live-scan safety envelope, backing out, stale-echo rule | no map, moved furniture: 45% → **90%** |
 
-**Recommended stacks:** `WAYFINDER_V7_RAW` when a map exists (the ROS 2 bridge default); `WAYFINDER_V11` (lidar SLAM) when there is no map, which also works from uncalibrated wheels. Sonar-only SLAM (`WAYFINDER_V8`) is only reliable on wheels it was calibrated on.
+**Recommended stacks:** `WAYFINDER_V7_RAW` when a map exists (the ROS 2 bridge default); `WAYFINDER_V12` (lidar SLAM + lidar safety) when there is no map, which also works from uncalibrated wheels. The ROS 2 bridge runs either (`-p stack:=v0.7` or `v1.2`). Sonar-only SLAM (`WAYFINDER_V8`) is only reliable on wheels it was calibrated on.
 
 ## Quick start
 
 ```bash
 pip install -e ".[gym,test]"     # or: pip install -r requirements.txt
-pytest                                    # 99 tests: eqs (1)-(11), report tables, simulator, steps 2-11
+pytest                                    # 106 tests: eqs (1)-(11), report tables, simulator, steps 2-12
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -64,6 +65,7 @@ python scripts/step8_slam_offline.py      # step 8: SLAM pose accuracy and map q
 python scripts/step9_evaluation.py        # step 9: 240 missions, lost-aware safety (~1.5 h, resumable)
 python scripts/step10_lidar_offline.py    # step 10: lidar vs sonar SLAM on the same drives (~15 min)
 python scripts/step11_evaluation.py       # step 11: 300 full missions with lidar SLAM (~50 min, resumable)
+python scripts/step12_evaluation.py       # step 12: 240 stress missions, lidar safety (~1.5 h, resumable)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -563,6 +565,32 @@ Recall is measured on one common reference (the real surfaces a lidar could see 
 - **Without the wheel problem**, lidar matches having the map (100% vs 95% on the hard mission, not a significant difference).
 - **Limits:** the lidar is simulated (no glass, dark surfaces or thin chair legs) and the person and furniture are simple cylinders; 20 runs per cell.
 
+## Step 12: the lidar for safety too ✅
+
+**The question.** Step 11's lidar stack (v1.1) only used the lidar to build its map. In the step 6 stress tests, half its tuning missions failed when the furniture had been moved. Two failures, both found by tracing tuning runs 100-105:
+- **A standoff.** The robot stopped for an unexplained echo within 0.5 m in the person's direction (the report's eq. 4 stop), but it was moved furniture. The real person, waiting whenever the robot is more than 2.5 m behind, waited too. Map-based stacks avoid this because step 6's evidence grid recognises the furniture.
+- **A dead end.** The robot spun in place for minutes in front of a gap narrower than itself. The safety envelope blocked every forward move, and the sonar can't see behind, so it never backed out.
+
+**What was built** (`mission.py`, stack `WAYFINDER_V12`):
+- **Stale-echo rule:** the person walks on whenever the robot is close, so an echo that stays at the same range for 10 s while the robot waits behind it is not the person. It is remembered as furniture, and the pilot drives round it.
+- **Lidar safety:** the swept-path check uses the live 360° scan, which is exact and doesn't depend on the position estimate, instead of remembered sonar echoes. If the way forward stays blocked for 10 s and the lidar shows the space behind is clear, the robot backs out.
+- **Tried and dropped:** an A* path planner over the lidar map. It found sensible routes, but following them meant turning away from the person, and the camera then lost them. It made no difference on the tuning runs, so it isn't included.
+- Design frozen (commit `3be0c10`), then evaluated on **new held-out runs 800-819** (240 missions).
+
+![step 12](results/step12_evaluation.png)
+
+| Missions completed (no collisions in any run) | Hard mission | Hard + unseen wheels | Furniture moved 0.5 m | All step-5 stresses |
+|---|---|---|---|---|
+| v0.7, given the map | 100% | 95% | 90% | 100% |
+| v1.1 lidar SLAM | 95% | 90% | 45% | 70% |
+| **v1.2 lidar SLAM + lidar safety** | **100%** | **100%** | **90%** | **85%** |
+
+**What this shows:**
+- **With moved furniture, success doubles: 45% → 90%** (Fisher p = 0.006), matching the stack that is given the map.
+- **Under all the step 5 stresses at once, 70% → 85%.** That is not statistically significant (p = 0.45), and it is still below the given-map stack's 100% (p = 0.23). With wheel errors, sonar noise and moved furniture together, its position error is ~0.4 m, against 0.1 m with a map.
+- **Nothing got worse**, and none of the 240 missions collided.
+- **So without a map, v1.2 is the stack to use.** With a good map, v0.7 is still slightly better under heavy stress.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -579,14 +607,15 @@ Recall is measured on one common reference (the real surfaces a lidar could see 
 | 9 ❌ | **Lost-aware safety**: pose-free sonar guard, sonar-vs-map lost detector, safe abort | Negative result: without a given map the robot can't tell it is lost (0 aborts, 1 collision); not adopted |
 | 10 ✅ | **2-D lidar SLAM** (offline): simulated 360-ray lidar, narrow-beam mapping, same drives as sonar | Raw-odometry error 595 → 94 mm (sonar: 364 mm); map recall 0.45 → 0.88; SLAM now helps good odometry too |
 | 11 ✅ | **Full missions with lidar SLAM**, heading noise 0.1, progress watchdog | No map + unseen wheels: 5% → **90%**, 0 collisions; 85% even from raw odometry |
-| next | Lidar for obstacle avoidance too; scan-matching proposals; **real-camera fine-tuning** of the CNN; **PPO / SAC** with a deep-learning framework; run the ROS 2 bridge on a real P3-DX | See "What was not done, and why" |
+| 12 ✅ | **Lidar for safety** (live-scan envelope, backing out) + stale-echo rule; ROS 2 `/scan` input | Moved furniture 45% → **90%**; all stresses 70% → 85%; 0 collisions in 240 missions |
+| next | Lidar-based person detection (legs) to keep tracking during detours; scan-matching proposals; **real-camera fine-tuning** of the CNN; **PPO / SAC** with a deep-learning framework; run the ROS 2 bridge on a real P3-DX | See "What was not done, and why" |
 
 ## What was not done, and why
 
 - **No real P3-DX.** Everything is simulated. The ROS 2 bridge (`ros2/`) compiles against the standard message types and its conversions are unit-tested, but it has never driven real hardware. Expect re-tuning of sonar noise, scrub and timing on a real robot.
 - **The CNN was never trained on real camera images.** It learned from rendered frames with varied lighting and look-alikes; real frames (motion blur, auto-exposure, other colours) need fine-tuning on a small labelled set.
 - **No PPO / SAC / deep-learning framework.** PyTorch could not be installed in the build environment (its CUDA wheels are ~3 GB and the CPU index was unreachable), so policies are trained with evolution strategies and networks are hand-written NumPy with gradient-checked backprop. ES worked well at this scale; a gradient-based RL comparison is still open.
-- **The lidar is simulated** (steps 10-11), and the ROS 2 bridge does not yet subscribe to a `/scan` topic.
+- **The lidar is simulated** (steps 10-12). The ROS 2 bridge now takes a real `/scan`, and its wiring is tested with fake ROS modules, but it has not run under real ROS 2.
 - **Step 9's lost-aware layer did not work** and is kept only as a documented negative result.
 - Seeds and sample sizes: mission comparisons use 20 held-out runs per cell, so differences under ~25 points are usually not significant (Fisher p values are quoted where it matters).
 
@@ -599,7 +628,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             99 tests: report equations and tables, simulator, steps 2-11 (incl. gradient checks)
+tests/             106 tests: report equations and tables, simulator, steps 2-12 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)
