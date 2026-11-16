@@ -62,3 +62,18 @@ def test_mission_stack_feeds_lidar_to_slam():
     c.reset(Pose(0.0, 0.0, 0.0))
     c.step(obs)
     assert (c.est.L < 0).any()                        # the lidar scan was mapped
+
+
+def test_laserscan_conversion_matches_simulated_lidar():
+    from wayfinder.ros_conversions import laserscan_to_lidar
+    lid = Lidar2D(noise_frac=0.0)
+    w = report_map()
+    z = lid.read(Pose(0, 0, 0), w, np.random.default_rng(0))
+    # a scanner sweeping 0..2pi in 0.5 deg steps, mounted 10 cm forward
+    a = np.arange(720) * np.deg2rad(0.5)
+    r = w.raycast(100.0, 0.0, a, 6000.0) / 1000.0
+    r[r >= 6.0] = np.inf
+    out = laserscan_to_lidar(r, 0.0, np.deg2rad(0.5), mount_xy_m=(0.1, 0.0))
+    near = z < 5000
+    assert np.median(np.abs(out[near] - z[near])) < 30          # same geometry, to a few cm
+    assert (laserscan_to_lidar([np.nan, np.inf, 0.01], 0.0, 0.1) == 6000.0).all()

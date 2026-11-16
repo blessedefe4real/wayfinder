@@ -72,3 +72,23 @@ def image_to_frame(data: bytes | np.ndarray, height: int, width: int, encoding: 
         n = np.diff(xs).clip(min=1)[:, None]
         out[i] = c / n
     return np.clip(out, 0, 1)
+
+
+def laserscan_to_lidar(ranges_m, angle_min, angle_increment, range_min=0.15, range_max=6.0,
+                       mount_xy_m=(0.0, 0.0), mount_yaw=0.0, n_rays=360, max_mm=6000.0, min_mm=150.0):
+    """sensor_msgs/LaserScan -> the (n_rays,) array of mm ranges Wayfinder's lidar SLAM
+    and safety layer expect (rays at linspace(-pi, pi, n_rays), robot centre, x forward).
+
+    Any scanner works: returns are moved from the scanner's mount to the robot centre,
+    binned to 1-degree rays (nearest return per ray), and rays with no valid return
+    (inf / nan / outside [range_min, range_max]) read max_mm, i.e. 'nothing seen'."""
+    r = np.asarray(ranges_m, float)
+    a = angle_min + angle_increment * np.arange(len(r)) + mount_yaw
+    ok = np.isfinite(r) & (r >= range_min) & (r <= range_max)
+    x = mount_xy_m[0] + r[ok] * np.cos(a[ok])
+    y = mount_xy_m[1] + r[ok] * np.sin(a[ok])
+    rng_mm = np.hypot(x, y) * 1000.0
+    k = np.floor((np.arctan2(y, x) + np.pi) / (2 * np.pi) * n_rays + 0.5).astype(int) % n_rays
+    out = np.full(n_rays, max_mm)
+    np.minimum.at(out, k, rng_mm)
+    return np.clip(out, min_mm, max_mm)

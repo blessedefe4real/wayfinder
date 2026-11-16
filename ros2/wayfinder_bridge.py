@@ -11,6 +11,14 @@ tested; this file only wires them to topics. Treat it as a starting point.
         -p sonar_topic:=/sonar_pointcloud2 -p odom_topic:=/pose \\
         -p image_topic:=/camera/image_raw -p cmd_topic:=/cmd_vel
 
+    # with a 2-D lidar (e.g. an RPLIDAR on /scan) and NO map: the step 12 stack
+    python3 ros2/wayfinder_bridge.py --ros-args -p stack:=v1.2 \\
+        -p scan_topic:=/scan -p lidar_x:=0.1 -p lidar_yaw:=0.0
+
+Stacks: "v0.7" (default) needs YOUR room's map and no lidar; "v1.2" needs a lidar and
+no map (lidar SLAM + lidar safety, steps 11-12). Set lidar_x / lidar_y (m) and
+lidar_yaw (rad) to where the scanner sits relative to the robot's centre.
+
 Before running it on a robot:
   * Measure your floor: run calibration drives with ground truth (e.g. motion
     capture) and refit models/odometry_*.npz (wayfinder/ml/odometry_learning.py).
@@ -26,13 +34,14 @@ import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
-from sensor_msgs.msg import Image, PointCloud2
+from sensor_msgs.msg import Image, LaserScan, PointCloud2
 from sensor_msgs_py import point_cloud2
 
 from wayfinder.interface import Observation
-from wayfinder.mission import WAYFINDER_V7_RAW, MissionController
+from wayfinder.mission import WAYFINDER_V7_RAW, WAYFINDER_V12, MissionController
 from wayfinder.robot import Pose
-from wayfinder.ros_conversions import image_to_frame, pointcloud_to_sonar, twist_to_wheels, wheels_to_twist
+from wayfinder.ros_conversions import (image_to_frame, laserscan_to_lidar, pointcloud_to_sonar, twist_to_wheels,
+                                      wheels_to_twist)
 from wayfinder.world import report_map
 
 
@@ -44,11 +53,21 @@ class WayfinderBridge(Node):
         odom_t = p("odom_topic", "/pose").value
         image_t = p("image_topic", "/camera/image_raw").value
         cmd_t = p("cmd_topic", "/cmd_vel").value
-        self.ctrl = MissionController(WAYFINDER_V7_RAW, report_map())   # replace with YOUR room's map
+        stack = p("stack", "v0.7").value
+        scan_t = p("scan_topic", "/scan").value
+        self.lidar_mount = (p("lidar_x", 0.0).value, p("lidar_y", 0.0).value)
+        self.lidar_yaw = p("lidar_yaw", 0.0).value
+        cfg = {"v0.7": WAYFINDER_V7_RAW, "v1.2": WAYFINDER_V12}[stack]
+        # v0.7 localises in a given map: replace report_map() with YOUR room's map.
+        # v1.2 builds its own map with the lidar; the map argument is only its frame.
+        self.ctrl = MissionController(cfg, report_map())
         self.ctrl.reset(Pose(0.0, 0.0, 0.0))
         self.sonar = np.full(8, 5000.0)
         self.enc = None
         self.image = None
+        self.scan = None
+        if cfg.slam_sensor == "lidar":
+            self.create_subscription(LaserScan, scan_t, self.on_scan, 10)
         self.create_subscription(PointCloud2, sonar_t, self.on_sonar, 10)
         self.create_subscription(Odometry, odom_t, self.on_odom, 10)
         self.create_subscription(Image, image_t, self.on_image, 1)
@@ -60,6 +79,10 @@ class WayfinderBridge(Node):
         pts = np.array([(x, y) for x, y, *_ in point_cloud2.read_points(msg, field_names=("x", "y", "z"))])
         self.sonar = pointcloud_to_sonar(pts)
 
+    def on_scan(self, msg):
+        self.scan = laserscan_to_lidar(msg.ranges, msg.angle_min, msg.angle_increment, msg.range_min,
+                                       msg.range_max, mount_xy_m=self.lidar_mount, mount_yaw=self.lidar_yaw)
+
     def on_odom(self, msg):
         tw = msg.twist.twist
         self.enc = twist_to_wheels(tw.linear.x, tw.angular.z)
@@ -68,7 +91,8 @@ class WayfinderBridge(Node):
         self.image = image_to_frame(msg.data, msg.height, msg.width, msg.encoding)
 
     def tick(self):
-        obs = Observation(self.t, self.sonar.copy(), self.enc, self.image)
+        obs = Observation(self.t, self.sonar.copy(), self.enc, self.image,
+                          None if self.scan is None else self.scan.copy())
         vL, vR = self.ctrl.step(obs)
         v, w = wheels_to_twist(vL, vR)
         msg = Twist()
