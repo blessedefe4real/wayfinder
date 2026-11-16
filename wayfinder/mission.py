@@ -47,6 +47,12 @@ FRONT_STOP_MM = 300.0     # pose-free check: a current front sonar reading below
 SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
 SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
 BODY_R = 260.0
+ESCAPE_AFTER = 100         # step 12: forward blocked this long (10 s) -> back out, if the lidar
+ESCAPE_TICKS = 25          #   shows the space behind is clear (the sonar ring can't see behind)
+ESCAPE_SPEED = 150.0
+STALE_TICKS = 100          # step 12: held back this long by an unchanging close echo...
+STALE_RANGE_MM = 100.0     # ...whose range moved less than this -> it's not the (walking) person
+STATIC_RADIUS = 350.0      # echoes ending this close to a remembered static point are explained
 WATCHDOG_RANGE = 1500.0    # step 11: within this of a waypoint, the pilot must keep making progress...
 WATCHDOG_TICKS = 300       # ...at least WATCHDOG_GAIN closer every 30 s, or the waypoint counts as blocked
 WATCHDOG_GAIN = 100.0
@@ -69,6 +75,8 @@ class StackConfig:
     calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
     slam_model: str = "raw"          # step 8 (localisation="slam" or "dr_mapping"): "raw" | "lab"
     slam_rot_noise: float = 0.05     # step 11: SLAM particles' extra heading noise (fraction of turn)
+    lidar_safety: bool = False       # step 12: swept-path check on the live lidar scan + reversing out
+    stale_echo: bool = False         # step 12: an unchanging close echo the robot waits behind is furniture
     progress_watchdog: bool = False  # step 11: give up a waypoint the pilot stops making progress towards
     slam_sensor: str = "sonar"       # step 11: what SLAM maps and localises with: "sonar" | "lidar"
     lost_aware: bool = False         # step 9: pose-free safety check + lost detector + safe abort
@@ -111,6 +119,13 @@ WAYFINDER_V11 = _replace(WAYFINDER_V8, name="Wayfinder v1.1 (lidar SLAM, no map)
                          slam_rot_noise=0.1, progress_watchdog=True)
 WAYFINDER_V11_RAW = _replace(WAYFINDER_V11, name="v1.1 lidar SLAM from raw odometry", slam_model="raw")
 WAYFINDER_V8_WD = _replace(WAYFINDER_V8, name="v0.8 sonar SLAM + progress watchdog", progress_watchdog=True)
+# step 12 (design frozen after tuning runs 100-105): the lidar also guards the robot.
+# The swept-path check uses the live scan (exact, all round, independent of the pose
+# estimate) and, blocked for 10 s, the robot backs out if the lidar shows the space
+# behind clear; and a close echo that stays put while the robot waits behind it for
+# 10 s is remembered as furniture (the person walks on whenever the robot is close).
+WAYFINDER_V12 = _replace(WAYFINDER_V11, name="Wayfinder v1.2 (lidar SLAM + lidar safety)",
+                         lidar_safety=True, stale_echo=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -214,6 +229,8 @@ class MissionController:
         self.last_bearing, self.search_goal = None, None
         self.held, self.blocked_nodes, self.envelope_stops, self.detour = 0, [], 0, 0
         self.wd_best, self.wd_ticks, self.watchdog_giveups = np.inf, 0, 0
+        self.static_pts, self.stale_ticks, self.stale_range, self.stale_marks = [], 0, None, 0
+        self.scan, self.blocked_streak, self.reversing, self.escapes = None, 0, 0, 0
         from collections import deque
         self.agree_hist = deque(maxlen=LOST_WINDOW)
         self.lost, self.lost_ticks, self.max_lost, self.aborted, self.posefree_stops = False, 0, 0, False, 0
@@ -223,6 +240,7 @@ class MissionController:
         return self.est.pose
 
     def step(self, obs) -> np.ndarray:
+        self.scan = getattr(obs, "lidar", None) if self.cfg.lidar_safety else None
         injected = getattr(self.est, "injected", 0)
         if obs.encoders is not None:
             self.est.predict(*obs.encoders, DT)
@@ -299,15 +317,58 @@ class MissionController:
             return cmd - v * (1 - LOST_SPEED)
         return cmd
 
+    def _echo_point(self, pose, angle_deg, r):
+        a = pose.th + np.deg2rad(angle_deg)
+        return pose.x + r * np.cos(a), pose.y + r * np.sin(a)
+
+    def _near_static(self, pose, angle_deg, r):
+        x, y = self._echo_point(pose, angle_deg, r)
+        return any(np.hypot(x - sx, y - sy) < STATIC_RADIUS for sx, sy in self.static_pts)
+
+    def _stale_check(self, near, pose, sonar_mm, cand):
+        """Step 12: the person walks on whenever the robot is within 2.5 m, so a close
+        echo that stays put while the robot waits behind it for 10 s is furniture the
+        map doesn't have. Remember it (so the pilot drives round) and stop waiting."""
+        if not near:
+            self.stale_ticks, self.stale_range = 0, None
+            return near
+        idx = np.nonzero(cand & (sonar_mm < Y_A))[0]
+        r = float(sonar_mm[idx].min())
+        if self.stale_range is None or abs(r - self.stale_range) > STALE_RANGE_MM:
+            self.stale_ticks, self.stale_range = 0, r
+            return near
+        self.stale_ticks += 1
+        if self.stale_ticks < STALE_TICKS:
+            return near
+        for i in idx:
+            self.static_pts.append(self._echo_point(pose, SONAR_ANGLES_DEG[i], sonar_mm[i]))
+        self.stale_ticks, self.stale_range = 0, None
+        self.stale_marks += 1
+        self.detour = DETOUR_TICKS
+        return False
+
     def _envelope(self, cmd, pose):
         """Step 6 safety envelope under every behaviour: no forward motion into the
         swept path ahead (sonar memory, so the blind gaps are covered). Turning on the
         spot is always allowed: the P3-DX's round body sweeps no new space when it
         spins."""
+        if self.reversing > 0:                  # step 12: backing out of a dead end
+            self.reversing -= 1
+            if self._rear_clear(pose):
+                return np.array([-ESCAPE_SPEED, -ESCAPE_SPEED])
+            self.reversing = 0
         v = 0.5 * (cmd[0] + cmd[1])
         if v <= 0:
             return cmd
         blocked, side = self._path_blocked(pose, side=True)
+        if not blocked:
+            self.blocked_streak = 0
+        else:
+            self.blocked_streak += 1
+            if self.scan is not None and self.blocked_streak >= ESCAPE_AFTER and self._rear_clear(pose):
+                self.blocked_streak, self.reversing = 0, ESCAPE_TICKS - 1
+                self.escapes += 1
+                return np.array([-ESCAPE_SPEED, -ESCAPE_SPEED])
         if blocked:
             self.envelope_stops += 1
             self.detour = DETOUR_TICKS          # let the policy finish getting round it
@@ -353,16 +414,33 @@ class MissionController:
         round body within SWEEP_MARGIN_MM of any echo remembered in the last 2 s?
         Obstacles beside or behind the robot do not count. With side=True also return
         which side the blocking echoes are on (+1 left, -1 right)."""
-        P = self.pilot.memory.points()
-        if len(P) == 0:
+        xr, yr = self._obstacles_robot_frame(pose)
+        if len(xr) == 0:
             return (False, 0.0) if side else False
-        dx, dy = P[:, 0] - pose.x, P[:, 1] - pose.y
-        c, s_ = np.cos(pose.th), np.sin(pose.th)
-        xr, yr = c * dx + s_ * dy, -s_ * dx + c * dy
         ahead = (xr > 0) & (xr < BODY_R + SWEEP_AHEAD_MM) & (np.abs(yr) < BODY_R + SWEEP_MARGIN_MM)
         if side:
             return bool(ahead.any()), (float(np.sign(yr[ahead].mean())) if ahead.any() else 0.0)
         return bool(ahead.any())
+
+    def _obstacles_robot_frame(self, pose):
+        """Obstacle points in the robot's frame: the live lidar scan when fitted (step 12:
+        exact, all round, independent of the pose estimate), else the sonar memory."""
+        if self.scan is not None:
+            from .lidar import Lidar2D
+            ang = Lidar2D().angles
+            hit = self.scan < 3000
+            return self.scan[hit] * np.cos(ang[hit]), self.scan[hit] * np.sin(ang[hit])
+        P = self.pilot.memory.points()
+        if len(P) == 0:
+            return np.zeros(0), np.zeros(0)
+        dx, dy = P[:, 0] - pose.x, P[:, 1] - pose.y
+        c, s_ = np.cos(pose.th), np.sin(pose.th)
+        return c * dx + s_ * dy, -s_ * dx + c * dy
+
+    def _rear_clear(self, pose):
+        xr, yr = self._obstacles_robot_frame(pose)
+        behind = (xr < 0) & (xr > -(BODY_R + SWEEP_AHEAD_MM)) & (np.abs(yr) < BODY_R + SWEEP_MARGIN_MM)
+        return not behind.any()
 
     def _route(self, obs, pose):
         node = self.nodes[self.k]
@@ -447,7 +525,13 @@ class MissionController:
             for i in np.nonzero(unexplained & beams)[0]:
                 if self.maintainer.explains(pose, SONAR_ANGLES_DEG[i], obs.sonar_mm[i]):
                     unexplained[i] = False
+        if self.cfg.stale_echo and self.static_pts:    # step 12: remembered furniture explains its echo
+            for i in np.nonzero(unexplained & beams)[0]:
+                if self._near_static(pose, SONAR_ANGLES_DEG[i], obs.sonar_mm[i]):
+                    unexplained[i] = False
         near = beams.any() and (obs.sonar_mm[beams & unexplained] < Y_A).any()
+        if self.cfg.stale_echo:
+            near = self._stale_check(near, pose, obs.sonar_mm, beams & unexplained)
         # safety first: with anything within CLEAR_MM of the body (sonar memory sees all
         # round), the policy drives until clear, even if the person drops out of view
         # for a moment (the Kalman filter predicts where they went)
