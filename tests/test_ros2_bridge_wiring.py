@@ -93,7 +93,7 @@ def test_bridge_default_stack_publishes_twists():
 
 
 def test_bridge_lidar_stack_subscribes_to_scan_and_uses_it():
-    node = _load_bridge({"stack": "v1.2", "lidar_x": 0.1})
+    node = _load_bridge({"stack": "v1.3", "lidar_x": 0.1})
     assert "/scan" in node.subs
     _feed(node, with_scan=True)
     assert node.scan.shape == (360,) and abs(node.scan[180] - 3100.0) < 60    # straight ahead, mount +0.1 m

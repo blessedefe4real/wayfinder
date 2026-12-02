@@ -85,25 +85,31 @@ def main():
 
 
 def figure(summary):
+    """Three panels: missions completed, time to finish, and how much of the room the
+    robot's own map still holds at the end (recall)."""
     style()
     scens = list(SCENARIOS)
-    fig, ax = plt.subplots(figsize=(11, 6.4))
-    y = np.arange(len(scens))
-    h = 0.24
-    for k, name in enumerate(NAMES):
-        vals = [100 * summary[sc][name]["mission_success"] for sc in scens]
-        cols = [summary[sc][name]["collisions"] for sc in scens]
-        bars = ax.barh(y + (k - 0.5) * h * 1.08, vals, height=h, color=COLORS[name], label=name)
-        for b, v, c in zip(bars, vals, cols):
-            ax.text(v + 1, b.get_y() + b.get_height() / 2,
-                    f"{v:.0f}%" + (f"  ({c} collision{'s' if c != 1 else ''})" if c else ""),
-                    va="center", fontsize=7.5, color=INK)
-    ax.set_yticks(y); ax.set_yticklabels(scens); ax.invert_yaxis()
-    ax.set_xlim(0, 135); ax.set_xticks(range(0, 101, 20)); ax.grid(axis="y", visible=False)
-    ax.set_xlabel("missions completed, % of 20 held-out runs (900-919)")
-    ax.set_title("Step 13: person tracking in the lidar, held-out runs 900-919 (collisions in brackets)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=8.5)
-    fig.tight_layout()
+    short = ["Hard", "Unseen\nwheels", "Furniture\nmoved", "All\nstresses"]
+    panels = [("mission_success", 100, "Missions completed (%)", "{:.0f}%"),
+              ("time_s_mean_successful", 1, "Mean time to finish, successful runs (s)", "{:.0f} s"),
+              ("map_recall_mean", 100, "Real surfaces still on the robot's map at the end (%)", "{:.0f}%")]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.2))
+    x = np.arange(len(scens))
+    for ax, (key, scale, title, fmt) in zip(axes, panels):
+        for k, name in enumerate(NAMES):
+            vals = [scale * summary[sc][name][key] for sc in scens]
+            bars = ax.bar(x + (k - 0.5) * 0.38, vals, 0.36, color=COLORS[name], label=name)
+            for b, v in zip(bars, vals):
+                ax.text(b.get_x() + b.get_width() / 2, v, fmt.format(v), ha="center", va="bottom", fontsize=8.5, color=INK)
+        ax.set_xticks(x, short, fontsize=9.5)
+        ax.set_title(title, fontsize=10.5, loc="left")
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylim(0, 110); axes[2].set_ylim(0, 100)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=2, fontsize=9.5, frameon=False)
+    fig.suptitle("Step 13: tracking the person in the lidar keeps the map and finishes ~30 s sooner "
+                 "(held-out runs 900-919, 20 per bar)", fontsize=11.5, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig("results/step13_evaluation.png", dpi=150)
 
 

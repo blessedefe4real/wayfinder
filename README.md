@@ -37,14 +37,15 @@ Every number below comes from runs the method was **not tuned on** (held-out see
 | 10 Lidar (offline) | | Simulated 2-D lidar SLAM | error from raw odometry 595 → **94 mm** (sonar: 364 mm) |
 | 11 Lidar missions | | Lidar SLAM in the full mission + progress watchdog | no map, unseen wheels: 5% → **90%**, 0 collisions |
 | 12 Lidar safety | | Live-scan safety envelope, backing out, stale-echo rule | no map, moved furniture: 45% → **90%** |
+| 13 Lidar person tracking | | Person followed in the lidar too, camera-confirmed | map kept while following (37% → 60-84% recall), ~30 s faster |
 
-**Recommended stacks:** `WAYFINDER_V7_RAW` when a map exists (the ROS 2 bridge default); `WAYFINDER_V12` (lidar SLAM + lidar safety) when there is no map, which also works from uncalibrated wheels. The ROS 2 bridge runs either (`-p stack:=v0.7` or `v1.2`). Sonar-only SLAM (`WAYFINDER_V8`) is only reliable on wheels it was calibrated on.
+**Recommended stacks:** `WAYFINDER_V7_RAW` when a map exists (the ROS 2 bridge default); `WAYFINDER_V13` (lidar SLAM, lidar safety and lidar person tracking) when there is no map, which also works from uncalibrated wheels. The ROS 2 bridge runs either (`-p stack:=v0.7` or `v1.3`). Sonar-only SLAM (`WAYFINDER_V8`) is only reliable on wheels it was calibrated on.
 
 ## Quick start
 
 ```bash
 pip install -e ".[gym,test]"     # or: pip install -r requirements.txt
-pytest                                    # 106 tests: eqs (1)-(11), report tables, simulator, steps 2-12
+pytest                                    # 111 tests: eqs (1)-(11), report tables, simulator, steps 2-13
 python scripts/run_report_experiments.py  # re-runs the report's 10+10 trials        (~10 s)
 
 # step 1: learned navigator v1                                                     (~20 min, 2 cores)
@@ -70,6 +71,7 @@ python scripts/step9_evaluation.py        # step 9: 240 missions, lost-aware saf
 python scripts/step10_lidar_offline.py    # step 10: lidar vs sonar SLAM on the same drives (~15 min)
 python scripts/step11_evaluation.py       # step 11: 300 full missions with lidar SLAM (~50 min, resumable)
 python scripts/step12_evaluation.py       # step 12: 240 stress missions, lidar safety (~1.5 h, resumable)
+python scripts/step13_evaluation.py       # step 13: 160 missions, lidar person tracking (~40 min, resumable)
 python scripts/analyse_safety.py          # shield sweep + crash diagnosis         (~1 min)
 python scripts/plot_training.py
 ```
@@ -595,6 +597,28 @@ Recall is measured on one common reference (the real surfaces a lidar could see 
 - **Nothing got worse**, and none of the 240 missions collided.
 - **So without a map, v1.2 is the stack to use.** With a good map, v0.7 is still slightly better under heavy stress.
 
+## Step 13: tracking the person in the lidar ✅
+
+**The problem.** The camera, which tells the person from a look-alike bin, only sees ±30°. So whenever the robot turned away to get round something it lost the person, and it had to keep turning back to face them. While following, its map could only clear space, or the person would become furniture, so furniture faded from the map (visible in the replay video). That is also why step 12's path planner had to be dropped.
+
+**What was built** (`wayfinder/lidar_person.py`, stack `WAYFINDER_V13`):
+- **Finding the person in the scan:** the scan is split at range jumps, and a cluster counts as a person if it is person-sized (120-420 mm across) and stands in front of what is behind it on both sides. Wall fragments fail that test. The simulated person is a 150 mm cylinder; a real robot would look for a pair of legs instead (the classic leg detector).
+- **Identity from the camera:** a lidar track starts only after 3 camera sightings agree on the same cluster, and the camera can correct it later. A constant-velocity Kalman filter on the person's (x, y) then follows them all round, through turns and short occlusions.
+- **Furniture filter:** a track that stays still within 1.5 m of the robot for 5 s is furniture, since the person always walks on when the robot is that close. It is dropped and remembered. This moves step 12's stale-echo idea into the tracker.
+- **Using the track:** the robot follows the person's tracked position without having to face them, stops for them by their measured distance (eq. 4), and **keeps mapping furniture while following**, leaving out only a 0.5 m circle round the person.
+- **Developed in shadow mode first:** on tuning runs 100-105 the tracker ran alongside v1.2 without steering. The final version had no wrong locks in 12 runs; its range to the person was within 6 cm in 95% of ticks.
+- **Tried again, still not adopted:** an A* planner to the tracked person, a pure-pursuit path follower, and driving to where the person was last seen when they disappear. Each fix moved the one failing tuning run's failure somewhere new without changing any other run, so I stopped rather than overfit. It stays in the code behind `planner=False`.
+- Design frozen (commit `669230d`), then evaluated on **new held-out runs 900-919** (160 missions).
+
+![step 13](results/step13_evaluation.png)
+
+**What this shows:**
+- **The map is kept:** at the end of the mission the robot's map holds 60-84% of the real surfaces, against 36-40% (p < 0.0001 in every scenario).
+- **Missions finish about 30 s sooner** (13-17%; p ≤ 0.001 in three scenarios, p = 0.11 under all stresses), because the robot no longer stops to face the person.
+- **Mission success is no worse and may be slightly better:** 72/80 against 67/80 pooled (p = 0.35, not significant).
+- **A correction to step 12:** v1.2's 0 collisions in 240 missions does not hold on these new runs. Both stacks collided once, in the same all-stresses run, while following the person by camera. The lidar track had not started yet, so v1.3 behaved exactly like v1.2 up to that point.
+- **So v1.3 is the recommended map-free stack:** at least as reliable as v1.2, faster, and it ends the mission with a usable map.
+
 ## Roadmap: where AI/ML goes next
 
 | Phase | Improvement | Report weakness it addresses |
@@ -612,7 +636,8 @@ Recall is measured on one common reference (the real surfaces a lidar could see 
 | 10 ✅ | **2-D lidar SLAM** (offline): simulated 360-ray lidar, narrow-beam mapping, same drives as sonar | Raw-odometry error 595 → 94 mm (sonar: 364 mm); map recall 0.45 → 0.88; SLAM now helps good odometry too |
 | 11 ✅ | **Full missions with lidar SLAM**, heading noise 0.1, progress watchdog | No map + unseen wheels: 5% → **90%**, 0 collisions; 85% even from raw odometry |
 | 12 ✅ | **Lidar for safety** (live-scan envelope, backing out) + stale-echo rule; ROS 2 `/scan` input | Moved furniture 45% → **90%**; all stresses 70% → 85%; 0 collisions in 240 missions |
-| next | Lidar-based person detection (legs) to keep tracking during detours; scan-matching proposals; **real-camera fine-tuning** of the CNN; **PPO / SAC** with a deep-learning framework; run the ROS 2 bridge on a real P3-DX | See "What was not done, and why" |
+| 13 ✅ | **Person tracking in the lidar**, camera-confirmed; map kept while following | Map recall at the end 37% → 60-84%; missions ~30 s faster; success 84% → 90% pooled (n.s.) |
+| next | Real leg detection on real scans; closing the all-stresses gap (80% vs 100% with a map); scan-matching proposals; **real-camera fine-tuning** of the CNN; **PPO / SAC** with a deep-learning framework; run the ROS 2 bridge on a real P3-DX | See "What was not done, and why" |
 
 ## What was not done, and why
 
@@ -632,7 +657,7 @@ wayfinder/         world, robot, sensors, behaviours (eqs 1-8), stats (eqs 9-11)
 wayfinder/ml/     nav_env (Gymnasium), policies (subsumption pilot, NumPy MLP), es (trainer),
                    sonar_memory, safety (risk critic + shield), mlp, odometry_learning
 scripts/           reproduce report, train policy / critic, benchmark, safety analysis, plots
-tests/             106 tests: report equations and tables, simulator, steps 2-12 (incl. gradient checks)
+tests/             111 tests: report equations and tables, simulator, steps 2-13 (incl. gradient checks)
 models/            es_nav_policy.npz (v1, 1,570 params), es_nav_policy_v2.npz (v2, 1,954 params),
                    safety_critic_v2.npz, odometry_default.npz / odometry_realistic.npz (step 3),
                    target_cnn.npz (step 4, 9,994 params)

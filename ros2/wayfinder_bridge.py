@@ -12,11 +12,12 @@ tested; this file only wires them to topics. Treat it as a starting point.
         -p image_topic:=/camera/image_raw -p cmd_topic:=/cmd_vel
 
     # with a 2-D lidar (e.g. an RPLIDAR on /scan) and NO map: the step 12 stack
-    python3 ros2/wayfinder_bridge.py --ros-args -p stack:=v1.2 \\
+    python3 ros2/wayfinder_bridge.py --ros-args -p stack:=v1.3 \\
         -p scan_topic:=/scan -p lidar_x:=0.1 -p lidar_yaw:=0.0
 
-Stacks: "v0.7" (default) needs YOUR room's map and no lidar; "v1.2" needs a lidar and
-no map (lidar SLAM + lidar safety, steps 11-12). Set lidar_x / lidar_y (m) and
+Stacks: "v0.7" (default) needs YOUR room's map and no lidar; "v1.3" (recommended with a
+lidar) and "v1.2" need a lidar and no map (lidar SLAM + lidar safety, steps 11-12; v1.3
+also tracks the person in the lidar, step 13). Set lidar_x / lidar_y (m) and
 lidar_yaw (rad) to where the scanner sits relative to the robot's centre.
 
 Before running it on a robot:
@@ -38,7 +39,7 @@ from sensor_msgs.msg import Image, LaserScan, PointCloud2
 from sensor_msgs_py import point_cloud2
 
 from wayfinder.interface import Observation
-from wayfinder.mission import WAYFINDER_V7_RAW, WAYFINDER_V12, MissionController
+from wayfinder.mission import WAYFINDER_V7_RAW, WAYFINDER_V12, WAYFINDER_V13, MissionController
 from wayfinder.robot import Pose
 from wayfinder.ros_conversions import (image_to_frame, laserscan_to_lidar, pointcloud_to_sonar, twist_to_wheels,
                                       wheels_to_twist)
@@ -57,7 +58,7 @@ class WayfinderBridge(Node):
         scan_t = p("scan_topic", "/scan").value
         self.lidar_mount = (p("lidar_x", 0.0).value, p("lidar_y", 0.0).value)
         self.lidar_yaw = p("lidar_yaw", 0.0).value
-        cfg = {"v0.7": WAYFINDER_V7_RAW, "v1.2": WAYFINDER_V12}[stack]
+        cfg = {"v0.7": WAYFINDER_V7_RAW, "v1.2": WAYFINDER_V12, "v1.3": WAYFINDER_V13}[stack]
         # v0.7 localises in a given map: replace report_map() with YOUR room's map.
         # v1.2 builds its own map with the lidar; the map argument is only its frame.
         self.ctrl = MissionController(cfg, report_map())

@@ -1,0 +1,122 @@
+{
+ "summary": {
+  "Hard mission": {
+   "v1.2 camera tracking": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 133.67807812989423,
+    "time_s_mean_successful": 204.05555555555554,
+    "map_precision_mean": 0.9536635611438941,
+    "map_recall_mean": 0.3786509559738355
+   },
+   "v1.3 + lidar person tracking": {
+    "runs": 20,
+    "mission_success": 1.0,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 133.67807812989423,
+    "time_s_mean_successful": 174.12000000000003,
+    "map_precision_mean": 0.9520809054186273,
+    "map_recall_mean": 0.8348122723745675
+   }
+  },
+  "Hard mission, unseen wheels": {
+   "v1.2 camera tracking": {
+    "runs": 20,
+    "mission_success": 0.9,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 348.3646385424305,
+    "time_s_mean_successful": 218.27222222222224,
+    "map_precision_mean": 0.8289455247239506,
+    "map_recall_mean": 0.3629222581728022
+   },
+   "v1.3 + lidar person tracking": {
+    "runs": 20,
+    "mission_success": 0.95,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 348.3646385424305,
+    "time_s_mean_successful": 179.91052631578947,
+    "map_precision_mean": 0.7661250304231368,
+    "map_recall_mean": 0.6410500734834925
+   }
+  },
+  "Furniture moved 0.5 m": {
+   "v1.2 camera tracking": {
+    "runs": 20,
+    "mission_success": 0.85,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 140.43935120026947,
+    "time_s_mean_successful": 192.83529411764704,
+    "map_precision_mean": 0.9445652249905514,
+    "map_recall_mean": 0.39516546115709794
+   },
+   "v1.3 + lidar person tracking": {
+    "runs": 20,
+    "mission_success": 0.85,
+    "route_completed": 1.0,
+    "collisions": 0,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 140.43935120026947,
+    "time_s_mean_successful": 164.77058823529413,
+    "map_precision_mean": 0.9461636495493388,
+    "map_recall_mean": 0.8413151067257074
+   }
+  },
+  "All step-5 stresses": {
+   "v1.2 camera tracking": {
+    "runs": 20,
+    "mission_success": 0.7,
+    "route_completed": 1.0,
+    "collisions": 1,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 456.83935826016835,
+    "time_s_mean_successful": 237.20714285714286,
+    "map_precision_mean": 0.7623061322564917,
+    "map_recall_mean": 0.3661597354495063
+   },
+   "v1.3 + lidar person tracking": {
+    "runs": 20,
+    "mission_success": 0.8,
+    "route_completed": 1.0,
+    "collisions": 1,
+    "aborted_safely": 0,
+    "true_error_at_n5_median_mm": 456.83935826016835,
+    "time_s_mean_successful": 207.90625,
+    "map_precision_mean": 0.6997045631637056,
+    "map_recall_mean": 0.6034518687651931
+   }
+  }
+ },
+ "held_out_runs": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907,
+  908,
+  909,
+  910,
+  911,
+  912,
+  913,
+  914,
+  915,
+  916,
+  917,
+  918,
+  919
+ ]
+}

@@ -25,8 +25,8 @@
 2. **Map your room, or fit a lidar.** MCL and the person-vs-furniture test need walls
    and furniture as segments / circles: replace `report_map()` in the node. **No map?**
    Fit a 2-D lidar (an RPLIDAR-class scanner on `/scan`) and start the node with
-   `-p stack:=v1.2`: it builds its own map with the lidar and uses it for safety too
-   (steps 11-12). In simulation, with no map and wheels it was never calibrated on, it
+   `-p stack:=v1.3`: it builds its own map with the lidar, uses it for safety, and tracks
+   the person in it too (steps 11-13). In simulation, with no map and wheels it was never calibrated on, it
    completed 90% of held-out hard missions with no collisions; sonar-only SLAM managed
    5%. Set `lidar_x`, `lidar_y`, `lidar_yaw` to the scanner's mounting position.
    Sonar-only SLAM (`WAYFINDER_V8`) is only worth trying on wheels it was calibrated on.
