@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .behaviours import OdometryGoTo, Subsumption, euclidean
-from .estimation import MCL, OdometryEstimator, RawOdometry, expected_sonar
+from .estimation import AXLE, MCL, OdometryEstimator, RawOdometry, expected_sonar
 from .ml.cnn import CNNDetector, TargetCNN
 from .ml.nav_env import ROOM, SONAR_CLIP, V_MAX
 from .ml.odometry_learning import load_models
@@ -47,6 +47,11 @@ FRONT_STOP_MM = 300.0     # pose-free check: a current front sonar reading below
 SWEEP_AHEAD_MM = 150.0    # step 6: forward motion must leave this much free path ahead...
 SWEEP_MARGIN_MM = 40.0    # ...in a strip this much wider than the body on each side
 BODY_R = 260.0
+SEEK_TICKS = 200           # step 13: at most 20 s going to where the person was last seen
+PLAN_EVERY = 10            # step 13: replan once a second
+PERSON_SKIP_MM = 500.0     # step 13: lidar hits this close to the tracked person are not mapped
+PERSON_R_MM = 150.0        # the person's radius; SONAR_MOUNT_MM: sonar ring radius, for eq. (4)'s y_a
+SONAR_MOUNT_MM = 200.0
 ESCAPE_AFTER = 100         # step 12: forward blocked this long (10 s) -> back out, if the lidar
 ESCAPE_TICKS = 25          #   shows the space behind is clear (the sonar ring can't see behind)
 ESCAPE_SPEED = 150.0
@@ -75,6 +80,8 @@ class StackConfig:
     calib_map_gate: bool = False     # step 7: learn only from windows where sonar agrees with the map
     slam_model: str = "raw"          # step 8 (localisation="slam" or "dr_mapping"): "raw" | "lab"
     slam_rot_noise: float = 0.05     # step 11: SLAM particles' extra heading noise (fraction of turn)
+    lidar_person: bool = False       # step 13: track the person in the lidar scan too
+    planner: bool = False            # step 13: A* round obstacles to the lidar-tracked person
     lidar_safety: bool = False       # step 12: swept-path check on the live lidar scan + reversing out
     stale_echo: bool = False         # step 12: an unchanging close echo the robot waits behind is furniture
     progress_watchdog: bool = False  # step 11: give up a waypoint the pilot stops making progress towards
@@ -126,6 +133,10 @@ WAYFINDER_V8_WD = _replace(WAYFINDER_V8, name="v0.8 sonar SLAM + progress watchd
 # 10 s is remembered as furniture (the person walks on whenever the robot is close).
 WAYFINDER_V12 = _replace(WAYFINDER_V11, name="Wayfinder v1.2 (lidar SLAM + lidar safety)",
                          lidar_safety=True, stale_echo=True)
+WAYFINDER_V13 = _replace(WAYFINDER_V12, name="Wayfinder v1.3 (+ lidar person tracking)", lidar_person=True)
+# tried and not adopted (step 13): A* to the lidar-tracked person + pure pursuit, and
+# seeking the person's last lidar position when lost. No gain on tuning runs 100-105.
+WAYFINDER_V13_PLAN = _replace(WAYFINDER_V13, name="v1.3 + planner (not adopted)", planner=True)
 ABLATIONS = [
     StackConfig("odometry", "learned", "cnn", "kalman", "Wayfinder without MCL"),
     StackConfig("mcl", "subsumption", "cnn", "kalman", "Wayfinder without learned navigation"),
@@ -231,6 +242,11 @@ class MissionController:
         self.wd_best, self.wd_ticks, self.watchdog_giveups = np.inf, 0, 0
         self.static_pts, self.stale_ticks, self.stale_range, self.stale_marks = [], 0, None, 0
         self.scan, self.blocked_streak, self.reversing, self.escapes = None, 0, 0, 0
+        from .lidar_person import LidarPersonTracker
+        self.ptrack = LidarPersonTracker()
+        self.lidar_person_ticks = 0
+        self.path, self.path_age, self.plans, self.planned_ticks = None, 0, 0, 0
+        self.last_person, self.seek_ticks = None, 0
         from collections import deque
         self.agree_hist = deque(maxlen=LOST_WINDOW)
         self.lost, self.lost_ticks, self.max_lost, self.aborted, self.posefree_stops = False, 0, 0, False, 0
@@ -253,6 +269,12 @@ class MissionController:
         pose = self.est.pose
         if self.cfg.localisation in ("slam", "dr_mapping"):   # step 8: the map is the robot's own
             self.est.map_occupied = self.phase == "route"
+            if self.cfg.lidar_person and self.phase == "track" and self.ptrack.valid:
+                # step 13: keep mapping furniture while following; only the person is left out
+                px, py = self.ptrack.position()
+                self.est.map_occupied, self.est.skip_circle = True, (px, py, PERSON_SKIP_MM)
+            elif hasattr(self.est, "skip_circle"):
+                self.est.skip_circle = None
             self.map = self.est.map
         if self.calib is not None:            # step 7: learn the wheel errors from MCL
             usable = self._confident() and self.est.injected == injected
@@ -316,6 +338,44 @@ class MissionController:
         if self.lost:
             return cmd - v * (1 - LOST_SPEED)
         return cmd
+
+    def _follow_lidar(self, obs, pose):
+        """Step 13: follow the person's lidar track. Their distance is measured, so
+        eq. (4) stops for the person only, and the robot need not keep facing them
+        (the lidar sees all round), so the pilot can go round obstacles freely."""
+        px, py = self.ptrack.position()
+        d = np.hypot(px - pose.x, py - pose.y)
+        phi = np.arctan2(py - pose.y, px - pose.x)
+        rel = float(wrap_pi(phi - pose.th))
+        self.last_bearing, self.search_goal = phi, None
+        self.pilot.memory.update(pose, obs.sonar_mm)
+        if d - PERSON_R_MM - SONAR_MOUNT_MM < Y_A:          # eq. (4): close enough, face them and stop
+            w = float(np.clip(2.0 * rel, -200.0 / AXLE, 200.0 / AXLE)) if abs(rel) > np.deg2rad(3) else 0.0
+            return np.array([-w * AXLE / 2, w * AXLE / 2])
+        carrot = (pose.x + 1500 * np.cos(phi), pose.y + 1500 * np.sin(phi))
+        if self.cfg.planner:                # step 13: plan round what the map shows, then pursue the path
+            target = self._planned_target(pose, (px, py))
+            if target is not None:
+                self.planned_ticks += 1
+                return self._pursue(pose, target)
+        return self.pilot.act(obs.sonar_mm, pose, carrot) * (100.0 / V_MAX) * 1.5
+
+    def _planned_target(self, pose, goal):
+        """A point 0.7 m along an A* path to the person (replanned each second), or None."""
+        from .planning import lookahead, plan_path
+        self.path_age += 1
+        if self.path is None or self.path_age >= PLAN_EVERY:
+            self.path = plan_path(self.map, (pose.x, pose.y), goal, radius_mm=BODY_R + 40.0)
+            self.path_age, self.plans = 0, self.plans + 1
+        return None if self.path is None else lookahead(self.path, (pose.x, pose.y))
+
+    @staticmethod
+    def _pursue(pose, target, v_max=150.0):
+        """Pure pursuit: turn towards the target, drive once roughly facing it."""
+        rel = float(wrap_pi(np.arctan2(target[1] - pose.y, target[0] - pose.x) - pose.th))
+        w = float(np.clip(2.0 * rel, -200.0 / AXLE, 200.0 / AXLE))
+        v = v_max * np.cos(rel) ** 2 if abs(rel) < np.deg2rad(45) else 0.0
+        return np.array([v - w * AXLE / 2, v + w * AXLE / 2])
 
     def _echo_point(self, pose, angle_deg, r):
         a = pose.th + np.deg2rad(angle_deg)
@@ -494,6 +554,25 @@ class MissionController:
     # ------------------------------------------------------------------ phase 2
     def _track(self, obs, pose):
         cmd = self.tracker.act(obs.image, obs.sonar_mm, pose)
+        if self.cfg.lidar_person and getattr(obs, "lidar", None) is not None:
+            kf = self.tracker.kf.x
+            self.ptrack.update(obs.lidar, pose, None if kf is None else float(kf[0]),
+                               kf is not None and self.tracker.misses < 5,
+                               is_static=lambda q: self.map.clearance(q[0], q[1]) < 120)
+            if self.ptrack.valid and self.pilot:
+                self.lidar_person_ticks += 1
+                self.last_person, self.seek_ticks = self.ptrack.position(), 0
+                return self._follow_lidar(obs, pose)
+            if self.cfg.planner and self.last_person is not None and self.pilot:
+                # step 13: lost them (hidden behind something): go to where the lidar last
+                # saw them, round obstacles, instead of spinning on the spot
+                lx, ly = self.last_person
+                self.seek_ticks += 1
+                if np.hypot(lx - pose.x, ly - pose.y) > 800 and self.seek_ticks < SEEK_TICKS:
+                    target = self._planned_target(pose, (lx, ly))
+                    if target is not None:
+                        return self._pursue(pose, target)
+                self.last_person = None
         learned_kalman = self.pilot and isinstance(self.tracker, KalmanController)
         if learned_kalman and self.tracker.kf.x is None:
             # track lost: first go to where the person was last heading (1.5 m out along
@@ -577,6 +656,7 @@ class MissionResult:
     person_path: np.ndarray
     phase_at_end: str
     aborted: bool = False              # step 9: stopped safely because it was lost
+    map_quality: dict | None = None    # step 13: SLAM stacks: the robot's own map vs the real room at the end
 
 
 def mission_world(distractors=True, obstacles=True) -> World:
@@ -723,6 +803,12 @@ def run_mission(cfg: StackConfig, seed: int, floor="realistic", lighting_strengt
             if still >= 10:
                 success = True
                 break
+    mq = None
+    if cfg.localisation == "slam":
+        from .slam import map_quality, true_occupancy
+        g = ctrl.est.map
+        L = ctrl.est.L[ctrl.est.best]
+        mq = map_quality(g.occupied, true_occupancy(sim.world, g), np.abs(L) > 0.3)
     return MissionResult(route_time is not None, route_time or float("nan"), err_n5, success, collided,
                          round(sim.t, 1), np.array(path), np.array(ppath), ctrl.phase,
-                         aborted=getattr(ctrl, "aborted", False))
+                         aborted=getattr(ctrl, "aborted", False), map_quality=mq)

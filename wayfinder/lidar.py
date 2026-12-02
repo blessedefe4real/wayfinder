@@ -57,6 +57,7 @@ class LidarSLAM(GridSLAM):
         self.w_idx = np.linspace(0, self.lidar.n_rays, weight_rays, endpoint=False).astype(int)
         self.m_idx = np.linspace(0, self.lidar.n_rays, map_rays, endpoint=False).astype(int)
         self.l_free, self.l_occ = l_free, l_occ
+        self.skip_circle = None      # step 13: (x, y, r) whose hits are not mapped (the tracked person)
 
     def correct(self, scan):
         if self.ticks % self.update_every:
@@ -96,7 +97,11 @@ class LidarSLAM(GridSLAM):
             hx = self.P[:, 0:1] + r[hit] * np.cos(a)
             hy = self.P[:, 1:2] + r[hit] * np.sin(a)
             hp = np.broadcast_to(np.arange(self.n)[:, None], hx.shape)
-            flat[self._cells(hx.ravel(), hy.ravel(), hp.ravel())] += self.l_occ
+            keep = np.ones(hx.shape, bool)
+            if self.skip_circle is not None:
+                cx, cy, cr = self.skip_circle
+                keep = np.hypot(hx - cx, hy - cy) > cr
+            flat[self._cells(hx[keep], hy[keep], hp[keep])] += self.l_occ
         np.clip(self.L, -5, 5, out=self.L)
 
     # -------------------------------------------------------------- weighting
