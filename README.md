@@ -20,6 +20,10 @@ The simulator (`robot.py`, `sensors.py`, `world.py`) models the P3-DX's differen
 
 *v1.2 on held-out run 801: no map given, furniture moved. Left, what is really there (blue = true pose, dashed orange = the robot's estimate); right, the map the robot builds with its lidar. Full-quality video: [`docs/media/wayfinder_mission.mp4`](docs/media/wayfinder_mission.mp4); made by `scripts/replay_record.py` + `scripts/replay_render.py`.*
 
+## Paper
+
+A preprint draft is in [`paper/main.pdf`](paper/main.pdf) (LaTeX source in `paper/`): *What Does a Classic Mobile-Robot Mission Need? A Held-Out Simulation Study of Learned and Probabilistic Components for a Pioneer P3-DX.* Build it with `cd paper && latexmk -pdf main.tex`. If you use this work, see [`CITATION.cff`](CITATION.cff).
+
 ## Results at a glance
 
 Every number below comes from runs the method was **not tuned on** (held-out seeds or unseen rooms); details are in each step's section.

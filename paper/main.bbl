@@ -1,0 +1,185 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Brooks(1986)]{brooks1986}
+Rodney~A. Brooks.
+\newblock A robust layered control system for a mobile robot.
+\newblock \emph{IEEE Journal on Robotics and Automation}, 2\penalty0
+  (1):\penalty0 14--23, 1986.
+\newblock \doi{10.1109/JRA.1986.1087032}.
+
+\bibitem[Fox et~al.(1997)Fox, Burgard, and Thrun]{fox1997dwa}
+Dieter Fox, Wolfram Burgard, and Sebastian Thrun.
+\newblock The dynamic window approach to collision avoidance.
+\newblock \emph{IEEE Robotics \& Automation Magazine}, 4\penalty0 (1):\penalty0
+  23--33, 1997.
+\newblock \doi{10.1109/100.580977}.
+
+\bibitem[Macenski et~al.(2020)Macenski, Mart{\'i}n, White, and
+  Gin{\'e}s~Clavero]{macenski2020}
+Steve Macenski, Francisco Mart{\'i}n, Ruffin White, and Jonatan
+  Gin{\'e}s~Clavero.
+\newblock The {Marathon} 2: A navigation system.
+\newblock In \emph{Proc. IEEE/RSJ International Conference on Intelligent
+  Robots and Systems (IROS)}, pages 2718--2725, 2020.
+\newblock \doi{10.1109/IROS45743.2020.9341207}.
+
+\bibitem[Tai et~al.(2017)Tai, Paolo, and Liu]{tai2017}
+Lei Tai, Giuseppe Paolo, and Ming Liu.
+\newblock Virtual-to-real deep reinforcement learning: Continuous control of
+  mobile robots for mapless navigation.
+\newblock In \emph{Proc. IEEE/RSJ International Conference on Intelligent
+  Robots and Systems (IROS)}, pages 31--36, 2017.
+\newblock \doi{10.1109/IROS.2017.8202134}.
+
+\bibitem[Pfeiffer et~al.(2017)Pfeiffer, Schaeuble, Nieto, Siegwart, and
+  Cadena]{pfeiffer2017}
+Mark Pfeiffer, Michael Schaeuble, Juan Nieto, Roland Siegwart, and Cesar
+  Cadena.
+\newblock From perception to decision: A data-driven approach to end-to-end
+  motion planning for autonomous ground robots.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 1527--1533, 2017.
+\newblock \doi{10.1109/ICRA.2017.7989182}.
+
+\bibitem[Salimans et~al.(2017)Salimans, Ho, Chen, Sidor, and
+  Sutskever]{salimans2017}
+Tim Salimans, Jonathan Ho, Xi~Chen, Szymon Sidor, and Ilya Sutskever.
+\newblock Evolution strategies as a scalable alternative to reinforcement
+  learning.
+\newblock arXiv:1703.03864, 2017.
+
+\bibitem[Mania et~al.(2018)Mania, Guy, and Recht]{mania2018}
+Horia Mania, Aurelia Guy, and Benjamin Recht.
+\newblock Simple random search provides a competitive approach to reinforcement
+  learning.
+\newblock arXiv:1803.07055, 2018.
+
+\bibitem[Borenstein and Feng(1996)]{borenstein1996}
+Johann Borenstein and Liqiang Feng.
+\newblock Measurement and correction of systematic odometry errors in mobile
+  robots.
+\newblock \emph{IEEE Transactions on Robotics and Automation}, 12\penalty0
+  (6):\penalty0 869--880, 1996.
+\newblock \doi{10.1109/70.544770}.
+
+\bibitem[Roy and Thrun(1999)]{roy1999}
+Nicholas Roy and Sebastian Thrun.
+\newblock Online self-calibration for mobile robots.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, volume~3, pages 2292--2297, 1999.
+\newblock \doi{10.1109/ROBOT.1999.770447}.
+
+\bibitem[Brossard and Bonnabel(2019)]{brossard2019}
+Martin Brossard and Silv{\`e}re Bonnabel.
+\newblock Learning wheel odometry and {IMU} errors for localization.
+\newblock In \emph{Proc. International Conference on Robotics and Automation
+  (ICRA)}, pages 291--297, 2019.
+\newblock \doi{10.1109/ICRA.2019.8794237}.
+
+\bibitem[Dellaert et~al.(1999)Dellaert, Fox, Burgard, and Thrun]{dellaert1999}
+Frank Dellaert, Dieter Fox, Wolfram Burgard, and Sebastian Thrun.
+\newblock Monte {Carlo} localization for mobile robots.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, volume~2, pages 1322--1328, 1999.
+\newblock \doi{10.1109/ROBOT.1999.772544}.
+
+\bibitem[Thrun et~al.(2005)Thrun, Burgard, and Fox]{thrun2005}
+Sebastian Thrun, Wolfram Burgard, and Dieter Fox.
+\newblock \emph{Probabilistic Robotics}.
+\newblock MIT Press, Cambridge, MA, 2005.
+
+\bibitem[Moravec and Elfes(1985)]{moravec1985}
+Hans Moravec and Alberto Elfes.
+\newblock High resolution maps from wide angle sonar.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, volume~2, pages 116--121, 1985.
+\newblock \doi{10.1109/ROBOT.1985.1087316}.
+
+\bibitem[Elfes(1989)]{elfes1989}
+Alberto Elfes.
+\newblock Using occupancy grids for mobile robot perception and navigation.
+\newblock \emph{Computer}, 22\penalty0 (6):\penalty0 46--57, 1989.
+\newblock \doi{10.1109/2.30720}.
+
+\bibitem[Montemerlo and Thrun(2003)]{montemerlo2003}
+Michael Montemerlo and Sebastian Thrun.
+\newblock Simultaneous localization and mapping with unknown data association
+  using {FastSLAM}.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 1985--1991, 2003.
+\newblock \doi{10.1109/ROBOT.2003.1241885}.
+
+\bibitem[Grisetti et~al.(2007)Grisetti, Stachniss, and Burgard]{grisetti2007}
+Giorgio Grisetti, Cyrill Stachniss, and Wolfram Burgard.
+\newblock Improved techniques for grid mapping with {Rao-Blackwellized}
+  particle filters.
+\newblock \emph{IEEE Transactions on Robotics}, 23\penalty0 (1):\penalty0
+  34--46, 2007.
+\newblock \doi{10.1109/TRO.2006.889486}.
+
+\bibitem[Hess et~al.(2016)Hess, Kohler, Rapp, and Andor]{hess2016}
+Wolfgang Hess, Damon Kohler, Holger Rapp, and Daniel Andor.
+\newblock Real-time loop closure in {2D} {LIDAR} {SLAM}.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 1271--1278, 2016.
+\newblock \doi{10.1109/ICRA.2016.7487258}.
+
+\bibitem[Fox et~al.(1999)Fox, Burgard, and Thrun]{fox1999markov}
+Dieter Fox, Wolfram Burgard, and Sebastian Thrun.
+\newblock Markov localization for mobile robots in dynamic environments.
+\newblock \emph{Journal of Artificial Intelligence Research}, 11:\penalty0
+  391--427, 1999.
+\newblock \doi{10.1613/jair.616}.
+
+\bibitem[Arras et~al.(2007)Arras, Mart{\'i}nez~Mozos, and Burgard]{arras2007}
+Kai~O. Arras, {\'O}scar Mart{\'i}nez~Mozos, and Wolfram Burgard.
+\newblock Using boosted features for the detection of people in {2D} range
+  data.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 3402--3407, 2007.
+\newblock \doi{10.1109/ROBOT.2007.363998}.
+
+\bibitem[Leigh et~al.(2015)Leigh, Pineau, Olmedo, and Zhang]{leigh2015}
+Angus Leigh, Joelle Pineau, Nicolas Olmedo, and Hong Zhang.
+\newblock Person tracking and following with {2D} laser scanners.
+\newblock In \emph{Proc. IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 726--733, 2015.
+\newblock \doi{10.1109/ICRA.2015.7139259}.
+
+\bibitem[Islam et~al.(2019)Islam, Hong, and Sattar]{islam2019}
+Md~Jahidul Islam, Jungseok Hong, and Junaed Sattar.
+\newblock Person-following by autonomous robots: A categorical overview.
+\newblock \emph{The International Journal of Robotics Research}, 38\penalty0
+  (14):\penalty0 1581--1618, 2019.
+\newblock \doi{10.1177/0278364919881683}.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018}
+Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup,
+  and David Meger.
+\newblock Deep reinforcement learning that matters.
+\newblock In \emph{Proc. AAAI Conference on Artificial Intelligence},
+  volume~32, 2018.
+\newblock \doi{10.1609/aaai.v32i1.11694}.
+
+\bibitem[K{\"u}mmerle et~al.(2009)K{\"u}mmerle, Steder, Dornhege, Ruhnke,
+  Grisetti, Stachniss, and Kleiner]{kummerle2009}
+Rainer K{\"u}mmerle, Bastian Steder, Christian Dornhege, Michael Ruhnke,
+  Giorgio Grisetti, Cyrill Stachniss, and Alexander Kleiner.
+\newblock On measuring the accuracy of {SLAM} algorithms.
+\newblock \emph{Autonomous Robots}, 27\penalty0 (4):\penalty0 387--407, 2009.
+\newblock \doi{10.1007/s10514-009-9155-6}.
+
+\bibitem[Bonsignorio and del Pobil(2015)]{bonsignorio2015}
+Fabio Bonsignorio and Angel~P. del Pobil.
+\newblock Toward replicable and measurable robotics research.
+\newblock \emph{IEEE Robotics \& Automation Magazine}, 22\penalty0
+  (3):\penalty0 32--35, 2015.
+\newblock \doi{10.1109/MRA.2015.2452073}.
+
+\end{thebibliography}

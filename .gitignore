@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 *.egg-info/
 results/replay_mission.pkl
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
