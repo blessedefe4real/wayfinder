@@ -5,10 +5,9 @@ version: 1.3.0
 date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/blessedefe4real/wayfinder"
-# TODO (author): replace the placeholder name below (and in LICENSE and paper/main.tex).
 authors:
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
+  - family-names: "Jegbefumwen"
+    given-names: "Blessed"
 keywords:
   - mobile robotics
   - Pioneer P3-DX
