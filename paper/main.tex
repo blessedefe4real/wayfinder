@@ -14,9 +14,9 @@
 %  2. read and confirm (or edit) the "Use of AI tools" statement at the end;
 %  3. make the code repository public and put its final URL / archive DOI in
 %     the "Code and data" section.
-% Citation notes: every reference's DOI was checked against Crossref; none of the
-% cited papers was read in full for this draft (marked "% not read in full" at each
-% \cite). The paper's results do not depend on them; they place the work in context.
+% Citation notes: every reference's DOI was checked against Crossref. Roy & Thrun 1999
+% and Leigh et al. 2015 were read in full (author-hosted PDFs); the others were not
+% (marked "% not read in full" at each \cite). The results do not depend on them.
 % ---------------------------------------------------------------------------------
 
 \title{What Does a Classic Mobile-Robot Mission Need?\\
@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-A coursework-style mobile-robot mission (a Pioneer P3-DX following odometry waypoints, then tracking a person by colour, with reactive sonar avoidance) completes in benign simulation but fails under realistic conditions. We rebuild that robot in an open Python simulator with ground truth and add, one at a time, the learned and probabilistic components such a mission is usually given: an evolution-strategies navigation policy with a short sonar memory, learned odometry with Monte Carlo localisation, a convolutional target detector with a Kalman tracker, a swept-path safety envelope, online self-calibration, occupancy-grid SLAM, and a simulated 2-D lidar used for mapping, safety and person tracking. Every design is frozen before it is evaluated once on fresh held-out seeds, with 20 missions per condition and Fisher exact tests. On hard missions the original stack completes 0\% and the full stack 100\% with a given map; without a map, sonar SLAM fails on wheels it was not calibrated on (5\%), while lidar SLAM completes 90--100\%. We report five negative results, and argue that three share one cause: a robot cannot calibrate itself, or detect that it is lost, against a reference built from its own errors. All code, models and evaluation scripts are released. All results are from simulation.
+A coursework-style mobile-robot mission (a Pioneer P3-DX following odometry waypoints, then tracking a person by colour, with reactive sonar avoidance) completes in benign simulation but fails under realistic conditions. We rebuild that robot in an open Python simulator with ground truth and add, one at a time, the learned and probabilistic components such a mission is usually given: an evolution-strategies navigation policy with a short sonar memory, learned odometry with Monte Carlo localisation, a convolutional target detector with a Kalman tracker, a swept-path safety envelope, online self-calibration, occupancy-grid SLAM, and a simulated 2-D lidar used for mapping, safety and person tracking. Every design is frozen before it is evaluated once on fresh held-out seeds, with 20 missions per condition and Fisher exact tests. On hard missions the original stack completes 0\% and the full stack 100\% with a given map; without a map, sonar SLAM fails on wheels it was not calibrated on (5\%), while lidar SLAM completes 90--100\%. We report five negative results, and argue that three share one cause: with sonar alone, the robot's own map accumulates the same drift as its path, so it cannot serve as a reference for calibrating the robot or for detecting that it is lost. All code, models and evaluation scripts are released. All results are from simulation.
 \end{abstract}
 
 \section{Introduction}
@@ -40,7 +40,7 @@ This paper takes one such mission (Section~\ref{sec:system}) and answers that qu
 \begin{enumerate}
 \item \textbf{An open, reproducible benchmark} of a classic P3-DX mission (route following, then person following) in a Python/NumPy simulator with ground truth, randomised clutter, lighting, look-alike objects, wheel errors and moved furniture, together with a held-out evaluation protocol: develop on tuning seeds, freeze the design in version control, evaluate once on fresh seeds (Section~\ref{sec:protocol}).
 \item \textbf{An incremental component study}: thirteen additions, each with ablations, measuring which components the mission needs and under which conditions (Section~\ref{sec:results}).
-\item \textbf{Documented negative results} (Section~\ref{sec:negative}): a learned safety critic, adaptive motion noise, self-calibration against a SLAM map, a self-referenced ``lost'' detector, and a global planner. We argue that three of them fail for the same reason.
+\item \textbf{Documented negative results} (Section~\ref{sec:negative}): a learned safety critic, adaptive motion noise, self-calibration against a sonar SLAM map, a self-referenced ``lost'' detector, and a global planner. We argue that three of them fail for the same reason, and say how that reason is bounded by prior work.
 \end{enumerate}
 
 \section{Related work}\label{sec:related}
@@ -55,8 +55,7 @@ This paper takes one such mission (Section~\ref{sec:system}) and answers that qu
  optimise a policy from episode returns alone and need no gradient through the environment.
 
 \paragraph{Odometry calibration and self-calibration.} Systematic odometry errors are classically measured with a calibration path such as UMBmark~\cite{borenstein1996}. % not read in full
- Roy and Thrun calibrate odometry online with an incremental maximum-likelihood method instead~\cite{roy1999}, % not read in full
- and learned corrections of wheel odometry have since been proposed~\cite{brossard2019}. % not read in full
+ Roy and Thrun calibrate odometry online instead, without a given map: an incremental maximum-likelihood estimate of translational and rotational drift, scored by how well each new laser scan matches a map built from the previous one, reduced odometric error by about 83\% over museum paths of 269 and \SI{741}{m}~\cite{roy1999}; learned corrections of wheel odometry have since been proposed~\cite{brossard2019}. % not read in full
  Our self-calibration (Section~\ref{sec:loc}) is a Kalman filter over four physical parameters, supervised by Monte Carlo localisation in a given map; Section~\ref{sec:negative} reports what happens when that map is replaced by the robot's own.
 
 \paragraph{Localisation and mapping.} We use Monte Carlo localisation~\cite{dellaert1999,thrun2005}, % not read in full
@@ -65,10 +64,8 @@ This paper takes one such mission (Section~\ref{sec:system}) and answers that qu
  lidar SLAM systems such as Cartographer~\cite{hess2016} % not read in full
  add loop closure, which ours lacks. Detecting that localisation has failed (the ``kidnapped robot'' problem) is discussed by~\cite{fox1999markov,thrun2005}. % not read in full
 
-\paragraph{People detection and following.} Arras et al.\ detect people in 2-D range data with boosted features~\cite{arras2007}, % not read in full
- and Leigh et al.\ track and follow people with 2-D laser scanners~\cite{leigh2015}; % not read in full
- Islam et al.\ survey person-following robots~\cite{islam2019}. % not read in full
- Our tracker is simpler (person-sized foreground clusters, confirmed by a camera CNN) because the simulated person is a cylinder.
+\paragraph{People detection and following.} Arras et al.\ detect people in 2-D range data with boosted features~\cite{arras2007}. % not read in full
+Leigh et al.\ classify leg clusters with a random forest over geometric features, track each person with a constant-velocity Kalman filter and global nearest-neighbour association, and keep a local occupancy grid built only from non-human clusters, which keeps person tracks out of occupied space; they follow the selected person indoors and outdoors with two PID controllers~\cite{leigh2015}. Our tracker follows the same pattern in a simplified form, and we claim no novelty for it: person-sized foreground clusters in place of a leg classifier (the simulated person is a cylinder), identity from a camera CNN, and the robot's SLAM map in place of a separate local grid. Islam et al.\ survey person-following robots~\cite{islam2019}. % not read in full
 
 \paragraph{Evaluation practice.} Reinforcement-learning results vary strongly with seeds and evaluation choices~\cite{henderson2018}; % not read in full
  SLAM accuracy needs agreed metrics~\cite{kummerle2009}; % not read in full
@@ -163,7 +160,9 @@ A* planner with pure pursuit & Without lidar tracking, detours lost the person f
 \caption{Additions that did not help.}\label{tab:negative}
 \end{table}
 
-Table~\ref{tab:negative} lists the additions that did not help. Three of them (self-calibration against the SLAM map, the lost detector, and map-free operation on unseen wheels) fail for one reason: \emph{the robot checks itself against a reference built from its own errors}. A map drawn at drifting poses agrees with those poses, so it can neither teach the motion model nor reveal that the robot is lost. Every fix that worked introduced independent information: a given map, or a sensor informative enough (the lidar) that the map constrains the path rather than following it.
+Table~\ref{tab:negative} lists the additions that did not help. Three of them (self-calibration against the SLAM map, the lost detector, and map-free operation on unseen wheels) fail for one reason: \emph{with sonar alone, the robot checks itself against a map that has accumulated the same drift as its path}. A map drawn at drifting poses agrees with those poses, so it can neither teach the motion model nor reveal that the robot is lost.
+
+This is not a claim that self-referenced checks cannot work. Roy and Thrun calibrate odometry with no given map by matching each laser scan against the previous one~\cite{roy1999}: a reference that is local (one step old) and comes from an informative sensor carries almost none of the accumulated drift. Our results agree. Every fix that worked here gave the robot information that does not share its accumulated error: a given map, or a sensor informative enough (the lidar) that the map constrains the path instead of following it. Eight sonar cones are not.
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
@@ -176,7 +175,7 @@ Table~\ref{tab:negative} lists the additions that did not help. Three of them (s
 \end{itemize}
 
 \section{Conclusion}
-For this mission, learned components fixed what hand-written rules did badly (navigation in clutter, recognition under look-alikes), probabilistic estimation fixed what the robot could not perceive about itself, and a low-cost lidar removed the limit that sonar placed on map-free operation. The negative results point to a design rule: self-checks need a reference that does not share the robot's errors. Future work is validation in a standard simulator and on hardware, comparisons with the ROS~2 navigation stack and gradient-based reinforcement learning, and leg detection on real scans.
+For this mission, learned components fixed what hand-written rules did badly (navigation in clutter, recognition under look-alikes), probabilistic estimation fixed what the robot could not perceive about itself, and a low-cost lidar removed the limit that sonar placed on map-free operation. The negative results point to a design rule: a self-check is only as good as the independence of its reference, and a sparse sonar map built along the robot's own path is not independent of the path's drift. Future work is validation in a standard simulator and on hardware, comparisons with the ROS~2 navigation stack and gradient-based reinforcement learning, and leg detection on real scans.
 
 \section*{Code and data}
 Code, trained models, evaluation scripts, cached results and figures: \url{https://github.com/blessedefe4real/wayfinder} [to be made public; archive DOI to be added]. Every number in this paper is regenerated by a script in \texttt{scripts/}; 111 automated tests check the report's equations, the simulator and each component.

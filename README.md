@@ -37,7 +37,7 @@ Every number below comes from runs the method was **not tuned on** (held-out see
 | 6 Safety + map upkeep | 49 collisions under stress | Swept-path envelope, evidence-grid map, robust MCL | stress missions 10% → **85%**, **0** collisions |
 | 7 Self-calibration | Needs a lab | Motion model learned online from MCL | uncalibrated start matches lab-calibrated (93% vs 93%) |
 | 8 SLAM | Needs a given map | Sonar occupancy-grid SLAM | **80%** of hard missions with no map (95% with one) |
-| 9 Lost-aware safety | | Pose-free guard + lost detector | ❌ didn't help: can't detect being lost without a reference |
+| 9 Lost-aware safety | | Pose-free guard + lost detector | ❌ didn't help: with sonar alone, its own map drifts with it |
 | 10 Lidar (offline) | | Simulated 2-D lidar SLAM | error from raw odometry 595 → **94 mm** (sonar: 364 mm) |
 | 11 Lidar missions | | Lidar SLAM in the full mission + progress watchdog | no map, unseen wheels: 5% → **90%**, 0 collisions |
 | 12 Lidar safety | | Live-scan safety envelope, backing out, stale-echo rule | no map, moved furniture: 45% → **90%** |
@@ -512,7 +512,7 @@ The first version of the detector raised false alarms on every SLAM tuning run; 
 | v0.9 SLAM (no map, lost-aware) | 100% | 85% | 0%, **1 collision**, 0 safe aborts |
 
 **What this shows, honestly: it didn't work.**
-- **The lost detector never fired when it mattered.** With unseen wheels the SLAM robot was 2.8 m from where it thought it was at n5, yet no run aborted. The reason is the step 8 finding in another form: without a given map, the robot compares its sonar against *its own map*, which was drawn at the same wrong poses, so the two agree. **A robot can't detect it is lost without an outside reference** (a given map, a beacon, a loop closure).
+- **The lost detector never fired when it mattered.** With unseen wheels the SLAM robot was 2.8 m from where it thought it was at n5, yet no run aborted. The reason is the step 8 finding in another form: without a given map, the robot compares its sonar against *its own map*, which was drawn at the same wrong poses, so the two agree. **With sonar alone, the robot's own map carries the same drift as its path, so it can't reveal that the robot is lost.** It needs information that doesn't share that drift: a given map, a beacon, a loop closure, or a sensor informative enough that the map constrains the path. Self-referenced checks can work with a good sensor: Roy and Thrun (ICRA 1999) calibrated odometry with no given map by matching consecutive laser scans; steps 10-13 show the lidar doing the same job here.
 - **The pose-free guard didn't remove collisions** (1 vs 0; on these seeds even v0.8 didn't collide, so step 8's 2-9 collisions were partly seed luck). Four front sonars at 300 mm don't cover a flank that swings into a table leg while turning.
 - **It cost a little**: 85% vs 95% on the hard mission (p = 0.6, not significant), from slowing near obstacles the map did not show.
 - With a given map the layer is harmless (identical results) but there was nothing to fix there.
