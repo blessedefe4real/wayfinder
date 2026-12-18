@@ -23,15 +23,24 @@
 \maketitle
 
 \begin{abstract}
-A coursework-style mobile-robot mission (a Pioneer P3-DX following odometry waypoints, then tracking a person by colour, with reactive sonar avoidance) completes in benign simulation but fails under realistic conditions. We rebuild that robot in an open Python simulator with ground truth and add, one at a time, the learned and probabilistic components such a mission is usually given: an evolution-strategies navigation policy with a short sonar memory, learned odometry with Monte Carlo localisation, a convolutional target detector with a Kalman tracker, a swept-path safety envelope, online self-calibration, occupancy-grid SLAM, and a simulated 2-D lidar used for mapping, safety and person tracking. Every design is frozen before it is evaluated once on fresh held-out seeds, with 20 missions per condition and Fisher exact tests. On hard missions the original stack completes 0\% and the full stack 100\% with a given map; without a map, sonar SLAM fails on wheels it was not calibrated on (5\%), while lidar SLAM completes 90--100\%. We report five negative results, and argue that three share one cause: with sonar alone, the robot's own map accumulates the same drift as its path, so it cannot serve as a reference for calibrating the robot or for detecting that it is lost. All code, models and evaluation scripts are released. All results are from simulation.
+A coursework robot mission (a Pioneer P3-DX that follows odometry waypoints, then a colour-tracked person, with sonar avoidance) works in benign simulation but completes none of ten realistic missions. On a realistic floor the robot stops where it believes the goal is, on average \SI{63}{cm} away from it. We rebuild the robot in an open Python simulator with ground truth, add thirteen learned and probabilistic components one at a time, and evaluate each frozen design once on held-out seeds. Given a map, the full stack completes every hard mission. Without one, the sensor decides: on wheels it was not calibrated on, sonar SLAM completes 5\% of missions and lidar SLAM 90\%. Three of our negative results share one cause, which we call \emph{shared drift}: with sonar alone, the robot's map carries the same error as its path, so the map can neither calibrate the robot nor tell it that it is lost. All results are from simulation; code, models and scripts are released.
 \end{abstract}
 
 \section{Introduction}
 
-Teaching and coursework robots are usually built from hand-written behaviours: dead-reckoned waypoints, a colour-threshold tracker, and a reactive avoidance layer arbitrated by subsumption~\cite{brooks1986}. % not read in full
-Such stacks are evaluated in benign conditions and logged from the robot's own belief, so their failures stay invisible. The literature offers many replacements (learned navigation, probabilistic localisation, SLAM, learned perception), but it is rarely shown, for one concrete mission, which of them are necessary, under which conditions, and at what cost.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/fig1_belief.png}
+\caption{The problem in one run. The report's odometry route on the realistic floor (run 0). (a) Navigating by wheel odometry, the robot stops when it believes it is within \SI{10}{cm} of $n_5$ (dashed); it is really \SI{58}{cm} away (solid). Its own log, which records the dashed line, shows nothing wrong. (b) With Monte Carlo localisation over learned odometry, belief and truth coincide and the robot stops \SI{10}{cm} from $n_5$. Grey discs are obstacles.}\label{fig:hook}
+\end{figure}
 
-This paper takes one such mission (Section~\ref{sec:system}) and answers that question under a strict protocol. Our contributions are:
+A robot drives five waypoints across a cluttered room, stops, and reports that it has arrived. By its own estimate it is \SI{9}{cm} from the goal. It is \SI{58}{cm} away (Figure~\ref{fig:hook}a), and nothing in its log shows it, because the log records what the robot believes.
+
+This is a typical coursework mission: a Pioneer P3-DX follows dead-reckoned waypoints, then tracks a person by colour, while a reactive sonar layer arbitrated by subsumption avoids obstacles~\cite{brooks1986}. % not read in full
+In benign simulation it works. With realistic wheel errors, look-alike objects, varied lighting and extra obstacles, it completed none of ten missions. The literature offers many replacements (learned navigation, probabilistic localisation, SLAM, learned perception), but rarely shows, for one concrete mission, which are needed, under which conditions, and at what cost.
+
+We rebuild the robot in an open simulator that knows the true pose, add thirteen components one at a time, and test each frozen design once on fresh seeds. With all of them, the robot completes every hard mission. The most useful finding, though, is a failure that kept recurring. We call it \textbf{shared drift}: \emph{a robot cannot check itself against a reference built from its own drifting estimates.} With sonar alone, the map the robot draws carries the same error as its path, so calibrating against that map, detecting ``lost'' from it, and running without a given map on unfamiliar wheels all failed for the same reason. Each was fixed only by a reference that does not share the drift: a given map, or a lidar informative enough that the map pins down the path instead of following it.
+
+Section~\ref{sec:system} describes the mission. Our contributions are:
 \begin{enumerate}
 \item \textbf{An open, reproducible benchmark} of a classic P3-DX mission (route following, then person following) in a Python/NumPy simulator with ground truth, randomised clutter, lighting, look-alike objects, wheel errors and moved furniture, together with a held-out evaluation protocol: develop on tuning seeds, freeze the design in version control, evaluate once on fresh seeds (Section~\ref{sec:protocol}).
 \item \textbf{An incremental component study}: thirteen additions, each with ablations, measuring which components the mission needs and under which conditions (Section~\ref{sec:results}).
@@ -155,7 +164,9 @@ A* planner with pure pursuit & Without lidar tracking, detours lost the person f
 \caption{Additions that did not help.}\label{tab:negative}
 \end{table}
 
-Table~\ref{tab:negative} lists the additions that did not help. Three of them (self-calibration against the SLAM map, the lost detector, and map-free operation on unseen wheels) fail for one reason: \emph{with sonar alone, the robot checks itself against a map that has accumulated the same drift as its path}. A map drawn at drifting poses agrees with those poses, so it can neither teach the motion model nor reveal that the robot is lost.
+Table~\ref{tab:negative} lists the additions that did not help.
+
+\paragraph{Shared drift.} Three of them (self-calibration against the SLAM map, the lost detector, and map-free operation on unseen wheels) fail for one reason: \emph{with sonar alone, the robot checks itself against a map that has accumulated the same drift as its path}. A map drawn at drifting poses agrees with those poses, so it can neither teach the motion model nor reveal that the robot is lost.
 
 This is not a claim that self-referenced checks cannot work. Roy and Thrun calibrate odometry with no given map by matching each laser scan against the previous one~\cite{roy1999}: a reference that is local (one step old) and comes from an informative sensor carries almost none of the accumulated drift. Our results agree. Every fix that worked here gave the robot information that does not share its accumulated error: a given map, or a sensor informative enough (the lidar) that the map constrains the path instead of following it. Eight sonar cones are not.
 
@@ -170,7 +181,7 @@ This is not a claim that self-referenced checks cannot work. Roy and Thrun calib
 \end{itemize}
 
 \section{Conclusion}
-For this mission, learned components fixed what hand-written rules did badly (navigation in clutter, recognition under look-alikes), probabilistic estimation fixed what the robot could not perceive about itself, and a low-cost lidar removed the limit that sonar placed on map-free operation. The negative results point to a design rule: a self-check is only as good as the independence of its reference, and a sparse sonar map built along the robot's own path is not independent of the path's drift. Future work is validation in a standard simulator and on hardware, comparisons with the ROS~2 navigation stack and gradient-based reinforcement learning, and leg detection on real scans.
+For this mission, learned components fixed what hand-written rules did badly (navigation in clutter, recognition under look-alikes), probabilistic estimation fixed what the robot could not perceive about itself, and a low-cost lidar removed the limit that sonar placed on map-free operation. The negative results point to a design rule, which we called shared drift: a self-check is only as good as the independence of its reference, and a sparse sonar map built along the robot's own path is not independent of the path's drift. Future work is validation in a standard simulator and on hardware, comparisons with the ROS~2 navigation stack and gradient-based reinforcement learning, and leg detection on real scans.
 
 \section*{Acknowledgements}
 This work extends the author's mini-project for the MSc in Advanced Control Systems at the University of Salford. The mission, the original control stack and equations (1)--(11) come from that project's report. The extension described here was carried out independently after the course.
